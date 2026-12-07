@@ -3,50 +3,58 @@ import type { AdonisEndpoint } from '@tuyau/core/types'
 import type { Registry } from './schema.d.ts'
 import type { ApiDefinition } from './tree.d.ts'
 
+export type { Route, Path } from './schema.d.ts'
+
 const placeholder: any = {}
 
 const routes = {
   'home': {
     methods: ["GET","HEAD"],
     pattern: '/',
-    tokens: [{"old":"/","type":0,"val":"/","end":""}],
+    tokens: [[0,"/"]],
     types: placeholder as Registry['home']['types'],
   },
-  'new_account.create': {
+  'analyze': {
+    methods: ["GET","HEAD"],
+    pattern: '/analyze',
+    tokens: [[0,"analyze"]],
+    types: placeholder as Registry['analyze']['types'],
+  },
+  'signup': {
     methods: ["GET","HEAD"],
     pattern: '/signup',
-    tokens: [{"old":"/signup","type":0,"val":"signup","end":""}],
-    types: placeholder as Registry['new_account.create']['types'],
+    tokens: [[0,"signup"]],
+    types: placeholder as Registry['signup']['types'],
   },
   'new_account.store': {
     methods: ["POST"],
     pattern: '/signup',
-    tokens: [{"old":"/signup","type":0,"val":"signup","end":""}],
+    tokens: [[0,"signup"]],
     types: placeholder as Registry['new_account.store']['types'],
   },
-  'session.create': {
+  'login': {
     methods: ["GET","HEAD"],
     pattern: '/login',
-    tokens: [{"old":"/login","type":0,"val":"login","end":""}],
-    types: placeholder as Registry['session.create']['types'],
+    tokens: [[0,"login"]],
+    types: placeholder as Registry['login']['types'],
   },
   'session.store': {
     methods: ["POST"],
     pattern: '/login',
-    tokens: [{"old":"/login","type":0,"val":"login","end":""}],
+    tokens: [[0,"login"]],
     types: placeholder as Registry['session.store']['types'],
   },
-  'dashboard': {
+  'projects.index': {
     methods: ["GET","HEAD"],
-    pattern: '/dashboard',
-    tokens: [{"old":"/dashboard","type":0,"val":"dashboard","end":""}],
-    types: placeholder as Registry['dashboard']['types'],
+    pattern: '/projects',
+    tokens: [[0,"projects"]],
+    types: placeholder as Registry['projects.index']['types'],
   },
-  'session.destroy': {
+  'logout': {
     methods: ["POST"],
     pattern: '/logout',
-    tokens: [{"old":"/logout","type":0,"val":"logout","end":""}],
-    types: placeholder as Registry['session.destroy']['types'],
+    tokens: [[0,"logout"]],
+    types: placeholder as Registry['logout']['types'],
   },
 } as const satisfies Record<string, AdonisEndpoint>
 
