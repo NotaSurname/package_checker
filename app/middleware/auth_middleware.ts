@@ -2,14 +2,13 @@ import type { HttpContext } from '@adonisjs/core/http'
 import type { NextFn } from '@adonisjs/core/types/http'
 import type { Authenticators } from '@adonisjs/auth/types'
 
+export const INTENDED_URL_KEY = 'intended_url'
+
 /**
- * Auth middleware is used authenticate HTTP requests and deny
- * access to unauthenticated users.
+ * Refuse l'accès aux visiteurs non connectés et les renvoie vers /login.
+ * L'URL demandée est gardée en session pour y revenir après la connexion.
  */
 export default class AuthMiddleware {
-  /**
-   * The URL to redirect to, when authentication fails
-   */
   redirectTo = '/login'
 
   async handle(
@@ -19,7 +18,15 @@ export default class AuthMiddleware {
       guards?: (keyof Authenticators)[]
     } = {}
   ) {
-    await ctx.auth.authenticateUsing(options.guards, { loginRoute: this.redirectTo })
+    try {
+      await ctx.auth.authenticateUsing(options.guards, { loginRoute: this.redirectTo })
+    } catch (error) {
+      if (ctx.request.method() === 'GET') {
+        ctx.session.put(INTENDED_URL_KEY, ctx.request.url(true))
+      }
+      throw error
+    }
+
     return next()
   }
 }

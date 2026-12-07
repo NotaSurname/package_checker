@@ -1,8 +1,11 @@
 import { useEffect } from 'react'
-import { toast, Toaster } from 'sonner'
+import { toast } from 'sonner'
 import { router, usePage } from '@inertiajs/react'
-import { CircleAlert, CircleCheck } from 'lucide-react'
 
+/**
+ * Affiche les messages flash (`success` / `error`) envoyés par le serveur en toasts.
+ * Le <Toaster /> est monté une seule fois dans `inertia/app.tsx`.
+ */
 export default function FlashToasts() {
   const { flash } = usePage()
 
@@ -15,14 +18,5 @@ export default function FlashToasts() {
     if (flash.success) toast.success(flash.success, { id: 'flash' })
   }, [flash])
 
-  return (
-    <Toaster
-      position="top-center"
-      toastOptions={{ unstyled: true }}
-      icons={{
-        success: <CircleCheck size={18} strokeWidth={1.8} />,
-        error: <CircleAlert size={18} strokeWidth={1.8} />,
-      }}
-    />
-  )
+  return null
 }

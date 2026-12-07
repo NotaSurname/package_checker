@@ -3,14 +3,17 @@ import type { routes } from './index.ts'
 
 export interface ApiDefinition {
   home: typeof routes['home']
+  analyze: typeof routes['analyze']
+  signup: typeof routes['signup']
   newAccount: {
-    create: typeof routes['new_account.create']
     store: typeof routes['new_account.store']
   }
+  login: typeof routes['login']
   session: {
-    create: typeof routes['session.create']
     store: typeof routes['session.store']
-    destroy: typeof routes['session.destroy']
   }
-  dashboard: typeof routes['dashboard']
+  projects: {
+    index: typeof routes['projects.index']
+  }
+  logout: typeof routes['logout']
 }

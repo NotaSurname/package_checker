@@ -1,24 +1,20 @@
-import MarketingLayout from '~/layouts/marketing'
+import { Head } from '@inertiajs/react'
+import Button from '~/ui/components/button'
 
 export default function NotFound() {
   return (
-    <div className="home">
-      <article className="prose-card">
-        <div className="pc-top">
-          <span className="pc-status mono tag" style={{ color: 'var(--subtle)' }}>
-            <span className="dot" /> 404
-          </span>
-        </div>
-        <div className="pc-lead">
-          <span>Not found.</span>
-          <em>That route hasn&apos;t been built yet.</em>
-        </div>
-        <p className="pc-para">
-          The page you tried to reach doesn&apos;t exist. Check the URL or head back home.
-        </p>
-      </article>
-    </div>
+    <main className="flex min-h-full flex-col items-center justify-center gap-3 bg-white px-4 text-center dark:bg-neutral-950">
+      <Head title="Page introuvable" />
+      <p className="font-mono text-sm text-neutral-500 dark:text-stone-500">404</p>
+      <h1 className="text-2xl font-semibold text-neutral-900 sm:text-3xl dark:text-white">
+        Page introuvable
+      </h1>
+      <p className="text-neutral-600 dark:text-stone-400">
+        La page que tu cherches n’existe pas ou a été déplacée.
+      </p>
+      <Button route="home" className="mt-3">
+        Retour à l’accueil
+      </Button>
+    </main>
   )
 }
-
-NotFound.layout = [MarketingLayout]

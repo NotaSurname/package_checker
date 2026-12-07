@@ -1,0 +1,37 @@
+import { useState } from 'react'
+import { Moon, Sun } from 'lucide-react'
+import { usePage } from '@inertiajs/react'
+
+type Theme = 'light' | 'dark'
+
+const COOKIE = 'app_theme'
+const ONE_YEAR = 60 * 60 * 24 * 365
+
+/**
+ * Le thème est lu côté serveur depuis le cookie et posé sur <html data-theme>,
+ * ce qui évite le flash au chargement.
+ */
+export default function ThemeToggle() {
+  const { props } = usePage()
+  const [theme, setTheme] = useState<Theme>(props.preferences?.theme ?? 'light')
+  const isDark = theme === 'dark'
+
+  const toggle = () => {
+    const next: Theme = isDark ? 'light' : 'dark'
+    setTheme(next)
+    document.documentElement.setAttribute('data-theme', next)
+    document.cookie = `${COOKIE}=${next}; path=/; max-age=${ONE_YEAR}; samesite=lax`
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label="Basculer le thème clair/sombre"
+      title={isDark ? 'Passer en thème clair' : 'Passer en thème sombre'}
+      className="flex size-9 cursor-pointer items-center justify-center rounded-lg text-neutral-600 transition-all duration-200 hover:bg-neutral-100 dark:text-stone-300 dark:hover:bg-white/10"
+    >
+      {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+    </button>
+  )
+}

@@ -1,97 +1,107 @@
+import { type FormEvent } from 'react'
+import { Link } from '@adonisjs/inertia/react'
+import { Head, useForm, usePage } from '@inertiajs/react'
 import AuthLayout from '~/layouts/auth'
-import { Form, Link } from '@adonisjs/inertia/react'
+import Input from '~/ui/components/input'
+import Button from '~/ui/components/button'
+import FormAlert from '~/ui/components/form_alert'
+
+const FIELDS = [
+  {
+    name: 'fullName',
+    label: 'Nom',
+    type: 'text',
+    placeholder: 'Ada Lovelace',
+    autoComplete: 'name',
+    required: false,
+  },
+  {
+    name: 'email',
+    label: 'Email',
+    type: 'email',
+    placeholder: 'toi@exemple.com',
+    autoComplete: 'email',
+    required: true,
+  },
+  {
+    name: 'password',
+    label: 'Mot de passe',
+    type: 'password',
+    placeholder: '8 caractères minimum',
+    autoComplete: 'new-password',
+    required: true,
+  },
+  {
+    name: 'passwordConfirmation',
+    label: 'Confirmation du mot de passe',
+    type: 'password',
+    placeholder: '••••••••',
+    autoComplete: 'new-password',
+    required: true,
+  },
+] as const
 
 export default function Signup() {
+  const { flash } = usePage()
+
+  const { data, setData, post, processing, errors, clearErrors, reset } = useForm({
+    fullName: '',
+    email: '',
+    password: '',
+    passwordConfirmation: '',
+  })
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    post('/signup', { onError: () => reset('password', 'passwordConfirmation') })
+  }
+
   return (
     <>
-      <h1 className="auth__title">Create your account</h1>
-      <p className="auth__sub">Start building with the starter kit.</p>
+      <Head title="Créer un compte" />
 
-      <Form route="new_account.store">
-        {({ errors, processing }) => (
-          <div className="auth__form">
-            <div className="field">
-              <label className="field__label" htmlFor="fullName">
-                Full name
-              </label>
-              <input
-                id="fullName"
-                name="fullName"
-                type="text"
-                className="field__input"
-                autoComplete="name"
-                placeholder="Ada Lovelace"
-                aria-invalid={errors.fullName ? 'true' : 'false'}
-              />
-              {errors.fullName && <span className="field__error">{errors.fullName}</span>}
-            </div>
+      <div className="mb-6 text-center">
+        <h1 className="text-2xl font-semibold text-neutral-900 sm:text-3xl dark:text-white">
+          Créer un compte
+        </h1>
+        <p className="mt-2 text-sm text-neutral-500 dark:text-stone-400">
+          Suis tes projets et sois alerté des nouvelles failles.
+        </p>
+      </div>
 
-            <div className="field">
-              <label className="field__label" htmlFor="email">
-                Email
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                className="field__input"
-                autoComplete="email"
-                placeholder="you@example.com"
-                aria-invalid={errors.email ? 'true' : 'false'}
-              />
-              {errors.email && <span className="field__error">{errors.email}</span>}
-            </div>
+      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+        <FormAlert message={flash.error} />
 
-            <div className="field">
-              <label className="field__label" htmlFor="password">
-                Password
-              </label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                className="field__input"
-                autoComplete="new-password"
-                placeholder="••••••••"
-                aria-invalid={errors.password ? 'true' : 'false'}
-              />
-              {errors.password && <span className="field__error">{errors.password}</span>}
-            </div>
+        {FIELDS.map(({ name, label, type, placeholder, autoComplete, required }) => (
+          <Input
+            key={name}
+            id={name}
+            type={type}
+            labelPlaceholder={label}
+            placeholder={placeholder}
+            autoComplete={autoComplete}
+            value={data[name]}
+            onChange={(e) => {
+              setData(name, e.target.value)
+              clearErrors(name)
+            }}
+            error={errors[name]}
+            required={required}
+          />
+        ))}
 
-            <div className="field">
-              <label className="field__label" htmlFor="passwordConfirmation">
-                Confirm password
-              </label>
-              <input
-                id="passwordConfirmation"
-                name="passwordConfirmation"
-                type="password"
-                className="field__input"
-                autoComplete="new-password"
-                placeholder="••••••••"
-                aria-invalid={errors.passwordConfirmation ? 'true' : 'false'}
-              />
-              {errors.passwordConfirmation && (
-                <span className="field__error">{errors.passwordConfirmation}</span>
-              )}
-            </div>
+        <Button type="submit" fullWidth disabled={processing} className="mt-2">
+          {processing ? 'Création...' : 'Créer mon compte'}
+        </Button>
+      </form>
 
-            <button
-              type="submit"
-              className="btn btn--primary btn--block"
-              disabled={processing}
-              style={{ marginTop: 4 }}
-            >
-              {processing ? 'One moment…' : 'Create account'}
-            </button>
-          </div>
-        )}
-      </Form>
-
-      <p className="auth__foot">
-        Already have an account?{' '}
-        <Link route="session.create" className="il">
-          Sign in
+      <p className="mt-6 text-center text-sm text-neutral-500 dark:text-stone-400">
+        Déjà un compte ?{' '}
+        <Link
+          route="login"
+          className="font-medium text-neutral-900 underline underline-offset-4 dark:text-white"
+        >
+          Se connecter
         </Link>
       </p>
     </>
