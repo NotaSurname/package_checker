@@ -29,9 +29,22 @@ export interface Registry {
       paramsTuple: []
       params: {}
       query: {}
-      response: unknown
-      errorResponse: unknown
-      rawResponse: ExtractRawResponse<unknown>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/analysis_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/analysis_controller').default['show']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/analysis_controller').default['show']>>>
+    }
+  }
+  'analyze.store': {
+    methods: ["POST"]
+    pattern: '/analyze'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/analysis').analyzeValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/analysis').analyzeValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/analysis_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/analysis_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/analysis_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'signup': {

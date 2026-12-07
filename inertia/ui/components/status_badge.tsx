@@ -1,5 +1,6 @@
-export type DependencyStatus =
-  'vulnerable' | 'deprecated' | 'major' | 'abandoned' | 'minor' | 'ok' | 'unsupported'
+import type { DependencyStatus } from '~/types'
+
+export type { DependencyStatus }
 
 type Props = {
   status: DependencyStatus
@@ -36,6 +37,10 @@ const STATUS_CONFIG: Record<DependencyStatus, { label: string; className: string
   unsupported: {
     label: 'Non supportée',
     className: 'border-neutral-500/30 bg-neutral-500/10 text-neutral-500',
+  },
+  error: {
+    label: 'Erreur',
+    className: 'border-yellow-500/30 bg-yellow-500/10 text-yellow-700 dark:text-yellow-400',
   },
 }
 
