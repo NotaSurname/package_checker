@@ -20,6 +20,12 @@ const routes = {
     tokens: [[0,"analyze"]],
     types: placeholder as Registry['analyze']['types'],
   },
+  'analyze.store': {
+    methods: ["POST"],
+    pattern: '/analyze',
+    tokens: [[0,"analyze"]],
+    types: placeholder as Registry['analyze.store']['types'],
+  },
   'signup': {
     methods: ["GET","HEAD"],
     pattern: '/signup',

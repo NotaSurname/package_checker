@@ -10,6 +10,41 @@ export type InertiaProps<T extends JSONDataTypes = {}> = PropsWithChildren<Data.
  */
 export type LinkRoute = NonNullable<ComponentProps<typeof Link>['route']>
 
+export type DependencyStatus =
+  'vulnerable' | 'deprecated' | 'major' | 'abandoned' | 'minor' | 'ok' | 'unsupported' | 'error'
+
+export type Severity = 'critical' | 'high' | 'moderate' | 'low' | 'unknown'
+
+/**
+ * Miroir de `AnalysisResult` (app/services/package_analyzer.ts).
+ */
+export type VulnerabilityData = {
+  osvId: string
+  severity: Severity
+  summary: string
+  fixedVersion: string | null
+  url: string
+}
+
+export type AnalyzedDependencyData = {
+  name: string
+  versionRange: string
+  isDev: boolean
+  installedVersion: string | null
+  latestVersion: string | null
+  lastPublishedAt: string | null
+  deprecatedMessage: string | null
+  status: DependencyStatus
+  worstSeverity: Severity | null
+  vulnerabilities: VulnerabilityData[]
+}
+
+export type AnalysisData = {
+  healthScore: number
+  counts: Record<DependencyStatus, number>
+  dependencies: AnalyzedDependencyData[]
+}
+
 /**
  * Bridge the shared props and flash data inferred from the Inertia
  * middleware into the Inertia client, so `usePage().props`, `usePage().flash`,

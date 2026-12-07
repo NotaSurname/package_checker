@@ -12,9 +12,11 @@ import { middleware } from '#start/kernel'
 const SessionController = () => import('#controllers/session_controller')
 const NewAccountController = () => import('#controllers/new_account_controller')
 const ProjectsController = () => import('#controllers/projects_controller')
+const AnalysisController = () => import('#controllers/analysis_controller')
 
 router.on('/').renderInertia('home', {}).as('home')
-router.on('/analyze').renderInertia('analyze', {}).as('analyze')
+router.get('/analyze', [AnalysisController, 'show']).as('analyze')
+router.post('/analyze', [AnalysisController, 'store']).as('analyze.store')
 
 router
   .group(() => {
