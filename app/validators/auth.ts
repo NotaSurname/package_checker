@@ -22,6 +22,8 @@ export const authValidatorMessages = new SimpleMessagesProvider(
     'string': 'Le champ {{ field }} doit être un texte.',
     'minLength': 'Le champ {{ field }} doit contenir au moins {{ min }} caractères.',
     'maxLength': 'Le champ {{ field }} ne doit pas dépasser {{ max }} caractères.',
+    'email': 'Le champ {{ field }} doit être une adresse email valide.',
+    'confirmed': 'Les champs ne correspondent pas.',
 
     'email.required': "L'adresse email est requise.",
     'email.email': "L'adresse email n'est pas valide.",
@@ -30,9 +32,10 @@ export const authValidatorMessages = new SimpleMessagesProvider(
     'password.required': 'Le mot de passe est requis.',
     'password.minLength': 'Le mot de passe doit contenir au moins {{ min }} caractères.',
     'password.maxLength': 'Le mot de passe ne doit pas dépasser {{ max }} caractères.',
-    'password.confirmed': 'Les mots de passe ne correspondent pas.',
 
     'passwordConfirmation.required': 'Confirme ton mot de passe.',
+    // VineJS reports the `confirmed` error on the confirmation field, not on `password`
+    'passwordConfirmation.confirmed': 'Les mots de passe ne correspondent pas.',
   },
   {
     fullName: 'nom',
