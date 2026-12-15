@@ -1,10 +1,7 @@
 import { Link } from '@adonisjs/inertia/react'
 import Logo from '~/ui/components/logo'
 
-/**
- * TODO: remplacer par l'URL du dépôt quand il sera publié.
- */
-const GITHUB_URL = 'https://github.com'
+const GITHUB_URL = 'https://github.com/NotaSurname/package_checker'
 
 const LINKS = [
   { route: 'analyze', label: 'Analyser un package.json' },
