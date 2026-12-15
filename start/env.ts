@@ -43,4 +43,7 @@ export default await Env.create(new URL('../', import.meta.url), {
   GROQ_API_KEY: Env.schema.secret.optional(),
   GROQ_MODEL: Env.schema.string.optional(),
   GITHUB_TOKEN: Env.schema.secret.optional(),
+
+  // Mot de passe du compte de démo créé par `node ace db:seed`
+  DEMO_PASSWORD: Env.schema.secret.optional(),
 })

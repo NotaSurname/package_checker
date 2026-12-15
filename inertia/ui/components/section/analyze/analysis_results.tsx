@@ -197,6 +197,27 @@ export default function AnalysisResults({ result, projectUuid }: Props) {
                     <td className="px-4 py-3 sm:px-6">
                       <div className="flex flex-wrap items-center gap-2">
                         <StatusBadge status={dependency.status} />
+                        {dependency.status === 'unsupported' && (
+                          <span className="group relative inline-flex">
+                            <button
+                              type="button"
+                              aria-describedby={`unsupported-${dependency.name}`}
+                              aria-label="Pourquoi non supportée ?"
+                              className="flex size-6 cursor-help items-center justify-center rounded-full text-muted hover:text-ink dark:text-stone-400 dark:hover:text-white"
+                            >
+                              <Info aria-hidden className="size-4" />
+                            </button>
+                            <span
+                              role="tooltip"
+                              id={`unsupported-${dependency.name}`}
+                              className="pointer-events-none invisible absolute bottom-full right-0 z-10 mb-2 w-64 rounded-lg bg-ink px-3 py-2 text-xs text-white opacity-0 shadow-lg transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 dark:bg-stone-100 dark:text-neutral-950"
+                            >
+                              Sans lockfile, la version installée est déduite de la plage semver.
+                              Une source git, un fichier local, une URL ou un alias npm: ne peut pas
+                              être analysé et ne compte pas dans le score.
+                            </span>
+                          </span>
+                        )}
                         {projectUuid &&
                           dependency.latestVersion &&
                           dependency.installedVersion &&

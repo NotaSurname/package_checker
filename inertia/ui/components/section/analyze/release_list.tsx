@@ -134,6 +134,7 @@ function ReleaseItem({ release, projectUuid }: { release: ReleaseData; projectUu
  */
 export default function ReleaseList({ projectUuid, packageUuid }: Props) {
   const [state, setState] = useState<State>({ status: 'loading' })
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -145,7 +146,7 @@ export default function ReleaseList({ projectUuid, packageUuid }: Props) {
       .then((body) => setState({ status: 'ready', ...body }))
       .catch(() => !controller.signal.aborted && setState({ status: 'error' }))
     return () => controller.abort()
-  }, [projectUuid, packageUuid])
+  }, [projectUuid, packageUuid, attempt])
 
   if (state.status === 'loading') {
     return (
@@ -157,7 +158,27 @@ export default function ReleaseList({ projectUuid, packageUuid }: Props) {
     )
   }
 
-  if (state.status === 'error' || !state.available) {
+  if (state.status === 'error') {
+    return (
+      <div className="flex flex-col items-start gap-2">
+        <p className="text-sm text-muted dark:text-stone-400">
+          Impossible de charger les releases pour le moment.
+        </p>
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={() => {
+            setState({ status: 'loading' })
+            setAttempt((value) => value + 1)
+          }}
+        >
+          Réessayer
+        </Button>
+      </div>
+    )
+  }
+
+  if (!state.available) {
     return (
       <p className="text-sm text-muted dark:text-stone-400">
         Changelog indisponible pour le moment.
