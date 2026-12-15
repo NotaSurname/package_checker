@@ -47,14 +47,16 @@ test.group('Data model', (group) => {
       packageUuid: pkg.uuid,
       osvId: 'GHSA-xxxx-yyyy-zzzz',
       severity: 'high',
-      affectedRanges: [{ introduced: '0', fixed: '0.21.2' }],
+      affectedRanges: [{ introduced: '0', fixed: '0.21.2', lastAffected: null }],
       fixedVersion: '0.21.2',
       summary: 'Faille de test',
       url: 'https://osv.dev/vulnerability/GHSA-xxxx-yyyy-zzzz',
     })
 
     const reloaded = await Vulnerability.findOrFail(vulnerability.uuid)
-    assert.deepEqual(reloaded.affectedRanges, [{ introduced: '0', fixed: '0.21.2' }])
+    assert.deepEqual(reloaded.affectedRanges, [
+      { introduced: '0', fixed: '0.21.2', lastAffected: null },
+    ])
 
     const event = await Event.query().where('packageUuid', pkg.uuid).firstOrFail()
     assert.deepEqual(event.payload, { message: 'Plus maintenu' })

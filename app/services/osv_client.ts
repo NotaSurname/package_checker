@@ -3,11 +3,21 @@ import { fetchJson, mapWithConcurrency } from '#services/http_client'
 
 export type Severity = 'critical' | 'high' | 'moderate' | 'low' | 'unknown'
 
+/**
+ * Plage touchée par une faille : `introduced` inclus, `fixed` exclu, `lastAffected` inclus.
+ */
+export type AffectedRange = {
+  introduced: string | null
+  fixed: string | null
+  lastAffected: string | null
+}
+
 export type Vulnerability = {
   osvId: string
   severity: Severity
   summary: string
   fixedVersion: string | null
+  affectedRanges: AffectedRange[]
   url: string
 }
 
@@ -15,14 +25,17 @@ type OsvQuery = { name: string; version: string }
 
 type OsvBatchResponse = { results: { vulns?: { id: string }[] }[] }
 
-type OsvVuln = {
+export type OsvVuln = {
   id: string
   summary?: string
   details?: string
   database_specific?: { severity?: string }
   affected?: {
     package?: { name: string; ecosystem: string }
-    ranges?: { events: { fixed?: string }[] }[]
+    ranges?: {
+      type?: string
+      events: { introduced?: string; fixed?: string; last_affected?: string }[]
+    }[]
   }[]
 }
 
@@ -45,6 +58,37 @@ function findFixedVersion(vuln: OsvVuln, query: OsvQuery): string | null {
     .sort(semver.compare)
 
   return fixed[0] ?? null
+}
+
+/**
+ * OSV décrit chaque plage comme une suite d'événements (introduced, fixed, last_affected).
+ * On les regroupe en paires pour pouvoir retester une autre version plus tard sans rappeler OSV.
+ */
+export function toAffectedRanges(vuln: OsvVuln, name: string): AffectedRange[] {
+  const ranges: AffectedRange[] = []
+
+  const osvRanges = (vuln.affected ?? [])
+    .filter((affected) => affected.package?.name === name)
+    .flatMap((affected) => affected.ranges ?? [])
+    .filter(({ type }) => type !== 'GIT')
+
+  for (const { events } of osvRanges) {
+    let current: AffectedRange | null = null
+    for (const event of events) {
+      if (event.introduced !== undefined) {
+        current = { introduced: event.introduced, fixed: null, lastAffected: null }
+        ranges.push(current)
+      } else if (current && event.fixed !== undefined) {
+        current.fixed = event.fixed
+        current = null
+      } else if (current && event.last_affected !== undefined) {
+        current.lastAffected = event.last_affected
+        current = null
+      }
+    }
+  }
+
+  return ranges
 }
 
 /**
@@ -80,6 +124,7 @@ export async function fetchVulnerabilities(queries: OsvQuery[]): Promise<Vulnera
         severity: toSeverity(vuln.database_specific?.severity),
         summary: vuln.summary ?? vuln.details?.slice(0, 280) ?? '',
         fixedVersion: findFixedVersion(vuln, query),
+        affectedRanges: toAffectedRanges(vuln, query.name),
         url: `https://osv.dev/vulnerability/${id}`,
       }
     })

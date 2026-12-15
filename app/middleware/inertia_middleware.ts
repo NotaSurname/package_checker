@@ -1,5 +1,6 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import type { NextFn } from '@adonisjs/core/types/http'
+import Project from '#models/project'
 import UserTransformer from '#transformers/user_transformer'
 import BaseInertiaMiddleware from '@adonisjs/inertia/inertia_middleware'
 
@@ -29,6 +30,13 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
       errors: ctx.inertia.always(this.getValidationErrors(ctx)),
       user: ctx.inertia.always(auth?.user ? UserTransformer.transform(auth.user) : undefined),
       preferences: ctx.inertia.always({ theme }),
+      projects: async () => {
+        if (!auth?.user) return []
+        const projects = await Project.query()
+          .where('userUuid', auth.user.uuid)
+          .orderBy('createdAt', 'asc')
+        return projects.map(({ uuid, name, healthScore }) => ({ uuid, name, healthScore }))
+      },
     }
   }
 

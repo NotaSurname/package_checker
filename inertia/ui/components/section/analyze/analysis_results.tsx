@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { Info } from 'lucide-react'
-import type { AnalysisData, DependencyStatus } from '~/types'
+import type { AnalysisData, AnalyzedDependencyData, DependencyStatus } from '~/types'
 import ScoreRing from '~/ui/components/score_ring'
 import StatusBadge, { STATUS_CONFIG } from '~/ui/components/status_badge'
 import StatusDistribution from '~/ui/components/status_distribution'
 import VulnerabilityList from '~/ui/components/section/analyze/vulnerability_list'
+import DependencyPanel from '~/ui/components/section/analyze/dependency_panel'
 
 type Props = {
   result: AnalysisData
@@ -42,6 +43,7 @@ export default function AnalysisResults({ result }: Props) {
   const { healthScore, counts, dependencies } = result
   const [scope, setScope] = useState<Scope>('all')
   const [status, setStatus] = useState<DependencyStatus | null>(null)
+  const [selected, setSelected] = useState<AnalyzedDependencyData | null>(null)
 
   const visible = dependencies.filter(
     (dependency) =>
@@ -73,9 +75,14 @@ export default function AnalysisResults({ result }: Props) {
 
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <h3 className="text-xl font-bold tracking-tight text-ink dark:text-white">
-            Dépendances, de la plus urgente à la moins urgente
-          </h3>
+          <div className="flex flex-col gap-1">
+            <h3 className="text-xl font-bold tracking-tight text-ink dark:text-white">
+              Dépendances, de la plus urgente à la moins urgente
+            </h3>
+            <p className="text-sm text-muted dark:text-stone-400">
+              Clique sur un package pour voir son détail.
+            </p>
+          </div>
 
           <div
             role="group"
@@ -159,7 +166,14 @@ export default function AnalysisResults({ result }: Props) {
                     className="border-b border-line/70 last:border-0 hover:bg-paper/70 dark:border-white/5 dark:hover:bg-white/3"
                   >
                     <th scope="row" className="px-4 py-3 text-left font-normal sm:px-6">
-                      <span className="font-mono text-ink dark:text-white">{dependency.name}</span>
+                      <button
+                        type="button"
+                        onClick={() => setSelected(dependency)}
+                        aria-haspopup="dialog"
+                        className="cursor-pointer rounded text-left font-mono text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ink dark:text-white dark:decoration-white/25 dark:hover:decoration-white"
+                      >
+                        {dependency.name}
+                      </button>
                       {dependency.isDev && (
                         <span className="ml-2 rounded border border-line px-1.5 py-0.5 font-mono text-xs text-muted dark:border-white/10 dark:text-stone-400">
                           dev
@@ -230,6 +244,8 @@ export default function AnalysisResults({ result }: Props) {
       </div>
 
       <VulnerabilityList dependencies={dependencies} />
+
+      <DependencyPanel dependency={selected} onClose={() => setSelected(null)} />
     </section>
   )
 }

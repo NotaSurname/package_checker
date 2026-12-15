@@ -62,7 +62,7 @@ export default function Hero() {
             </p>
 
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Button route="analyze" size="lg">
+              <Button route={props.user ? 'projects.create' : 'analyze'} size="lg">
                 Analyser mon package.json
               </Button>
               {props.user ? (

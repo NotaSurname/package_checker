@@ -3,9 +3,11 @@ import {
   computeHealthScore,
   getFlags,
   getStatus,
+  isAffected,
   parseDependencies,
   resolveInstalledVersion,
   sortByUrgency,
+  toPackageJson,
   type DependencyFacts,
   type DependencyFlags,
 } from '#services/dependency_rules'
@@ -121,6 +123,48 @@ test.group('sortByUrgency', () => {
     assert.deepEqual(
       sorted.map((dep) => dep.name),
       ['critical', 'low', 'deprecated', 'major', 'ok', 'unsupported']
+    )
+  })
+})
+
+test.group('isAffected', () => {
+  const ranges = [
+    { introduced: '0', fixed: '0.21.2', lastAffected: null },
+    { introduced: '1.0.0', fixed: null, lastAffected: '1.6.0' },
+  ]
+
+  test('returns {1} for version {0}')
+    .with([
+      ['0.21.1', true],
+      ['0.21.2', false],
+      ['0.30.0', false],
+      ['1.0.0', true],
+      ['1.6.0', true],
+      ['1.6.1', false],
+    ] as const)
+    .run(({ assert }, [version, expected]) => {
+      assert.equal(isAffected(ranges, version), expected)
+    })
+
+  test('keeps the vulnerability when no range is usable', ({ assert }) => {
+    assert.isTrue(isAffected([], '9.9.9'))
+  })
+})
+
+test.group('toPackageJson', () => {
+  test('splits dependencies and devDependencies back', ({ assert }) => {
+    const packageJson = toPackageJson([
+      { name: 'axios', versionRange: '^0.21.1', isDev: false },
+      { name: 'typescript', versionRange: '~5.6.0', isDev: true },
+    ])
+
+    assert.deepEqual(packageJson, {
+      dependencies: { axios: '^0.21.1' },
+      devDependencies: { typescript: '~5.6.0' },
+    })
+    assert.deepEqual(
+      parseDependencies(packageJson).map(({ name }) => name),
+      ['axios', 'typescript']
     )
   })
 })
