@@ -11,7 +11,7 @@ import Footer from '~/ui/components/section/landing/footer'
 
 export default function Home() {
   return (
-    <div className="min-h-full bg-white dark:bg-neutral-950">
+    <div className="min-h-full">
       <Head title="Veille de dépendances npm" />
       <Navbar />
       <main>

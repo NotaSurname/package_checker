@@ -13,7 +13,7 @@ const RADIUS = 42
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
 export default function ScoreRing({ score, size = 'md' }: Props) {
-  const color = score >= 80 ? 'text-emerald-500' : score >= 50 ? 'text-amber-500' : 'text-red-500'
+  const color = score >= 80 ? 'text-emerald-500' : score >= 50 ? 'text-amber-500' : 'text-red-600'
 
   return (
     <div
@@ -28,7 +28,7 @@ export default function ScoreRing({ score, size = 'md' }: Props) {
           r={RADIUS}
           fill="none"
           strokeWidth="8"
-          className="stroke-neutral-200 dark:stroke-white/10"
+          className="stroke-line dark:stroke-white/10"
         />
         <circle
           cx="50"
@@ -43,7 +43,7 @@ export default function ScoreRing({ score, size = 'md' }: Props) {
           className={color}
         />
       </svg>
-      <span className="absolute inset-0 flex items-center justify-center font-semibold tabular-nums text-neutral-900 dark:text-white">
+      <span className="absolute inset-0 flex items-center justify-center font-bold tabular-nums tracking-tight text-ink dark:text-white">
         {score}
       </span>
     </div>

@@ -36,7 +36,7 @@ router.on('networkError', (event) => {
 })
 
 const TOAST_STYLES =
-  'flex w-full items-center gap-3 rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm text-neutral-900 shadow-lg dark:border-white/10 dark:bg-neutral-900 dark:text-stone-100'
+  'flex w-full items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink shadow-lg dark:border-white/10 dark:bg-neutral-900 dark:text-stone-100'
 
 createInertiaApp({
   title: (title) => (title ? `${title} - ${appName}` : appName),
@@ -70,6 +70,6 @@ createInertiaApp({
     )
   },
   progress: {
-    color: '#10b981',
+    color: '#5a6273',
   },
 })

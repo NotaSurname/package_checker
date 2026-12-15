@@ -5,7 +5,7 @@ import { type LinkRoute } from '~/types'
 type Props = {
   children: ReactNode
   type?: ButtonHTMLAttributes<HTMLButtonElement>['type']
-  variant?: 'primary' | 'secondary' | 'ghost'
+  variant?: 'primary' | 'secondary' | 'ghost' | 'inverse'
   size?: 'sm' | 'md' | 'lg'
   fullWidth?: boolean
   route?: LinkRoute
@@ -15,21 +15,23 @@ type Props = {
 }
 
 const BASE_STYLES =
-  'inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-lg font-medium transition-all disabled:cursor-not-allowed disabled:opacity-50 [&>svg]:shrink-0'
+  'inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-lg font-semibold transition-colors active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 [&>svg]:shrink-0'
 
 const SIZE_STYLES = {
-  sm: 'gap-1.5 px-3 py-1.5 text-sm [&>svg]:size-4',
-  md: 'gap-2 px-4 py-2.5 text-sm sm:text-base [&>svg]:size-4',
-  lg: 'gap-2 px-5 py-3 text-base [&>svg]:size-5',
+  sm: 'min-h-9 gap-1.5 px-3 text-sm [&>svg]:size-4',
+  md: 'min-h-11 gap-2 px-4 text-sm sm:text-base [&>svg]:size-4',
+  lg: 'min-h-12 gap-2 px-5 text-base [&>svg]:size-5',
 }
 
 const VARIANT_STYLES = {
   primary:
-    'bg-neutral-900 text-white hover:bg-neutral-700 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200',
+    'bg-ink text-white hover:bg-ink/85 dark:bg-stone-100 dark:text-neutral-950 dark:hover:bg-white',
   secondary:
-    'border border-neutral-300 bg-transparent text-neutral-900 hover:bg-neutral-100 dark:border-white/15 dark:text-white dark:hover:bg-white/10',
+    'border border-line bg-white text-ink hover:border-ink/30 hover:bg-paper dark:border-white/15 dark:bg-white/5 dark:text-stone-100 dark:hover:bg-white/10',
   ghost:
-    'bg-transparent text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-stone-300 dark:hover:bg-white/10 dark:hover:text-white',
+    'bg-transparent text-muted hover:bg-ink/5 hover:text-ink dark:text-stone-300 dark:hover:bg-white/10 dark:hover:text-white',
+  inverse:
+    'bg-white text-ink hover:bg-white/90 focus-visible:outline-white dark:bg-neutral-950 dark:text-white dark:hover:bg-neutral-800 dark:focus-visible:outline-neutral-950',
 }
 
 export default function Button({

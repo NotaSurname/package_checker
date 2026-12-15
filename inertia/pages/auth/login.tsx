@@ -23,13 +23,11 @@ export default function Login() {
     <>
       <Head title="Connexion" />
 
-      <div className="mb-6 text-center">
-        <h1 className="text-2xl font-semibold text-neutral-900 sm:text-3xl dark:text-white">
+      <div className="mb-8 flex flex-col gap-2">
+        <h1 className="text-3xl font-extrabold tracking-tight text-ink dark:text-white">
           Connexion
         </h1>
-        <p className="mt-2 text-sm text-neutral-500 dark:text-stone-400">
-          Retrouve le suivi de tes projets.
-        </p>
+        <p className="text-muted dark:text-stone-400">Retrouve le suivi de tes projets.</p>
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
@@ -64,15 +62,15 @@ export default function Login() {
         />
 
         <Button type="submit" fullWidth disabled={processing} className="mt-2">
-          {processing ? 'Connexion...' : 'Se connecter'}
+          {processing ? 'Connexion…' : 'Se connecter'}
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-neutral-500 dark:text-stone-400">
+      <p className="mt-8 text-sm text-muted dark:text-stone-400">
         Pas encore de compte ?{' '}
         <Link
           route="signup"
-          className="font-medium text-neutral-900 underline underline-offset-4 dark:text-white"
+          className="rounded font-semibold text-ink underline underline-offset-4 dark:text-white"
         >
           Créer un compte
         </Link>

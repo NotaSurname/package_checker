@@ -12,9 +12,9 @@ export default function DemoLayout({ children }: { children: ReactNode }) {
   const { props } = usePage()
 
   return (
-    <div className="flex min-h-full flex-col bg-neutral-50 dark:bg-neutral-950">
-      <header className="border-b border-neutral-200 dark:border-white/10">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+    <div className="flex min-h-full flex-col">
+      <header className="border-b border-line dark:border-white/10">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Logo />
           <div className="flex items-center gap-2">
             <ThemeToggle />
@@ -23,15 +23,22 @@ export default function DemoLayout({ children }: { children: ReactNode }) {
                 Mon dashboard
               </Button>
             ) : (
-              <Button route="login" variant="secondary" size="sm">
-                Se connecter
-              </Button>
+              <>
+                <Button route="login" variant="ghost" size="sm">
+                  Se connecter
+                </Button>
+                <Button route="signup" size="sm" className="hidden sm:inline-flex">
+                  Créer un compte
+                </Button>
+              </>
             )}
           </div>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6">{children}</main>
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
+        {children}
+      </main>
       <FlashToasts />
     </div>
   )

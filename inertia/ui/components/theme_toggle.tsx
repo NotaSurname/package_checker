@@ -29,7 +29,7 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label="Basculer le thème clair/sombre"
       title={isDark ? 'Passer en thème clair' : 'Passer en thème sombre'}
-      className="flex size-9 cursor-pointer items-center justify-center rounded-lg text-neutral-600 transition-all duration-200 hover:bg-neutral-100 dark:text-stone-300 dark:hover:bg-white/10"
+      className="flex size-10 cursor-pointer items-center justify-center rounded-lg text-muted transition-colors hover:bg-ink/5 hover:text-ink dark:text-stone-300 dark:hover:text-white dark:hover:bg-white/10"
     >
       {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
     </button>

@@ -9,7 +9,7 @@ import FormAlert from '~/ui/components/form_alert'
 const FIELDS = [
   {
     name: 'fullName',
-    label: 'Nom',
+    label: 'Nom (facultatif)',
     type: 'text',
     placeholder: 'Ada Lovelace',
     autoComplete: 'name',
@@ -33,7 +33,7 @@ const FIELDS = [
   },
   {
     name: 'passwordConfirmation',
-    label: 'Confirmation du mot de passe',
+    label: 'Confirme le mot de passe',
     type: 'password',
     placeholder: '••••••••',
     autoComplete: 'new-password',
@@ -60,11 +60,11 @@ export default function Signup() {
     <>
       <Head title="Créer un compte" />
 
-      <div className="mb-6 text-center">
-        <h1 className="text-2xl font-semibold text-neutral-900 sm:text-3xl dark:text-white">
+      <div className="mb-8 flex flex-col gap-2">
+        <h1 className="text-3xl font-extrabold tracking-tight text-ink dark:text-white">
           Créer un compte
         </h1>
-        <p className="mt-2 text-sm text-neutral-500 dark:text-stone-400">
+        <p className="text-muted dark:text-stone-400">
           Suis tes projets et sois alerté des nouvelles failles.
         </p>
       </div>
@@ -91,15 +91,15 @@ export default function Signup() {
         ))}
 
         <Button type="submit" fullWidth disabled={processing} className="mt-2">
-          {processing ? 'Création...' : 'Créer mon compte'}
+          {processing ? 'Création…' : 'Créer mon compte'}
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-neutral-500 dark:text-stone-400">
+      <p className="mt-8 text-sm text-muted dark:text-stone-400">
         Déjà un compte ?{' '}
         <Link
           route="login"
-          className="font-medium text-neutral-900 underline underline-offset-4 dark:text-white"
+          className="rounded font-semibold text-ink underline underline-offset-4 dark:text-white"
         >
           Se connecter
         </Link>
