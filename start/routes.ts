@@ -13,6 +13,9 @@ const SessionController = () => import('#controllers/session_controller')
 const NewAccountController = () => import('#controllers/new_account_controller')
 const ProjectsController = () => import('#controllers/projects_controller')
 const AnalysisController = () => import('#controllers/analysis_controller')
+const AccountController = () => import('#controllers/account_controller')
+
+router.where('uuid', router.matchers.uuid())
 
 router.on('/').renderInertia('home', {}).as('home')
 router.get('/analyze', [AnalysisController, 'show']).as('analyze')
@@ -31,6 +34,17 @@ router
 router
   .group(() => {
     router.get('/projects', [ProjectsController, 'index']).as('projects.index')
+    router.get('/projects/create', [ProjectsController, 'create']).as('projects.create')
+    router.post('/projects/create', [ProjectsController, 'store']).as('projects.store')
+    router.get('/projects/:uuid', [ProjectsController, 'show']).as('projects.show')
+    router.post('/projects/:uuid/rescan', [ProjectsController, 'rescan']).as('projects.rescan')
+    router.get('/projects/:uuid/edit', [ProjectsController, 'edit']).as('projects.edit')
+    router.post('/projects/:uuid/edit', [ProjectsController, 'update']).as('projects.update')
+    router.delete('/projects/:uuid/delete', [ProjectsController, 'destroy']).as('projects.destroy')
+
+    router.get('/account', [AccountController, 'show']).as('account.show')
+    router.post('/account/password', [AccountController, 'updatePassword']).as('account.password')
+    router.delete('/account/delete', [AccountController, 'destroy']).as('account.destroy')
     router.post('/logout', [SessionController, 'destroy']).as('logout')
   })
   .use(middleware.auth())

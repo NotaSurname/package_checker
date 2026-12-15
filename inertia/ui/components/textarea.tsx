@@ -6,6 +6,7 @@ type Props = {
   placeholder?: string
   value: string
   onChange: (e: ChangeEvent<HTMLTextAreaElement>) => void
+  onBlur?: () => void
   error?: string
   hint?: ReactNode
   required?: boolean
@@ -19,6 +20,7 @@ export default function Textarea({
   placeholder,
   value,
   onChange,
+  onBlur,
   error,
   hint,
   required = false,
@@ -44,6 +46,7 @@ export default function Textarea({
         placeholder={placeholder}
         value={value}
         onChange={onChange}
+        onBlur={onBlur}
         spellCheck={false}
         required={required}
         aria-invalid={error ? true : undefined}

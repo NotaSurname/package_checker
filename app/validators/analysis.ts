@@ -49,8 +49,11 @@ const packageJsonRule = vine.createRule(
   { name: 'packageJson' }
 )
 
-export const analyzeValidator = vine.create({
-  content: vine
+/**
+ * Champ partagé entre la démo et la création de projet (mêmes règles, MVP §3.3).
+ */
+export const packageJsonField = () =>
+  vine
     .string()
     .trim()
     .minLength(2)
@@ -60,17 +63,24 @@ export const analyzeValidator = vine.create({
     .transform((value): PackageJson => {
       const { dependencies, devDependencies } = JSON.parse(value)
       return { dependencies, devDependencies }
-    }),
+    })
+
+export const analyzeValidator = vine.create({
+  content: packageJsonField(),
 })
+
+export const PACKAGE_JSON_MESSAGES = {
+  'content.required': 'Colle le contenu de ton package.json.',
+  'content.maxLength': 'Le package.json ne doit pas dépasser 100 Ko.',
+}
 
 export const analysisValidatorMessages = new SimpleMessagesProvider(
   {
-    'required': 'Le champ {{ field }} est requis.',
-    'string': 'Le champ {{ field }} doit être un texte.',
-    'minLength': 'Le champ {{ field }} doit contenir au moins {{ min }} caractères.',
+    required: 'Le champ {{ field }} est requis.',
+    string: 'Le champ {{ field }} doit être un texte.',
+    minLength: 'Le champ {{ field }} doit contenir au moins {{ min }} caractères.',
 
-    'content.required': 'Colle le contenu de ton package.json.',
-    'content.maxLength': 'Le package.json ne doit pas dépasser 100 Ko.',
+    ...PACKAGE_JSON_MESSAGES,
   },
   { content: 'package.json' }
 )

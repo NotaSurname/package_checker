@@ -27,6 +27,7 @@ export type VulnerabilityData = {
 }
 
 export type AnalyzedDependencyData = {
+  packageUuid?: string
   name: string
   versionRange: string
   isDev: boolean
@@ -34,6 +35,7 @@ export type AnalyzedDependencyData = {
   latestVersion: string | null
   lastPublishedAt: string | null
   deprecatedMessage: string | null
+  repositoryUrl: string | null
   status: DependencyStatus
   worstSeverity: Severity | null
   vulnerabilities: VulnerabilityData[]
@@ -43,6 +45,13 @@ export type AnalysisData = {
   healthScore: number
   counts: Record<DependencyStatus, number>
   dependencies: AnalyzedDependencyData[]
+}
+
+export type ProjectData = {
+  uuid: string
+  name: string
+  lastScannedAt: string | null
+  nextRescanAt: string | null
 }
 
 /**
