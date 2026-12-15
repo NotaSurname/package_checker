@@ -1,0 +1,260 @@
+{
+  "common": {
+    "home_label": "package_checker, home",
+    "back_home": "Back to home",
+    "login": "Log in",
+    "signup": "Create an account",
+    "dashboard": "My dashboard",
+    "analyze_package": "Analyze a package.json",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "data_sources": "Data from the npm registry, OSV.dev and GitHub."
+  },
+  "errors": {
+    "http_403": "You don’t have access to this resource.",
+    "http_419": "Your session has expired. Reload the page and try again.",
+    "http_429": "Too many requests. Wait a moment before trying again.",
+    "generic": "Something went wrong. Try again in a few moments.",
+    "network": "Unable to reach the server. Check your connection.",
+    "not_found": {
+      "title": "Page not found",
+      "text": "This address doesn’t match any page. Check the link or start again from the home page."
+    },
+    "server_error": {
+      "title": "Server error",
+      "heading": "Something went wrong",
+      "text": "The server couldn’t process your request. Reload the page in a few moments."
+    }
+  },
+  "theme": {
+    "toggle": "Toggle light/dark theme",
+    "to_light": "Switch to light theme",
+    "to_dark": "Switch to dark theme"
+  },
+  "locale": {
+    "switch": "Passer en français",
+    "short": "FR"
+  },
+  "status": {
+    "vulnerable": "Vulnerable",
+    "deprecated": "Deprecated",
+    "major": "Major behind",
+    "abandoned": "Abandoned",
+    "minor": "Minor",
+    "ok": "Up to date",
+    "unsupported": "Unsupported",
+    "error": "Error"
+  },
+  "severity": {
+    "critical": "Critical severity",
+    "high": "High severity",
+    "moderate": "Moderate severity",
+    "low": "Low severity",
+    "unknown": "Unknown severity"
+  },
+  "score": {
+    "label": "Health score: {score} out of 100"
+  },
+  "app_layout": {
+    "main_nav": "Main navigation",
+    "projects": "My projects",
+    "logout": "Log out"
+  },
+  "auth_layout": {
+    "tagline": "Your projects checked every day. You get notified when something changes.",
+    "alerts_label": "Example alerts",
+    "alerts": {
+      "vulnerable": "New vulnerability in axios in mon-api",
+      "major": "vite 7.0.0 released, you are on 5.4.2",
+      "deprecated": "request is deprecated"
+    }
+  },
+  "login": {
+    "title": "Log in",
+    "subtitle": "Get back to monitoring your projects.",
+    "email": "Email",
+    "email_placeholder": "you@example.com",
+    "password": "Password",
+    "submitting": "Logging in…",
+    "no_account": "No account yet?"
+  },
+  "signup": {
+    "title": "Create an account",
+    "subtitle": "Monitor your projects and get alerted about new vulnerabilities.",
+    "full_name": "Name (optional)",
+    "full_name_placeholder": "Ada Lovelace",
+    "email": "Email",
+    "email_placeholder": "you@example.com",
+    "password": "Password",
+    "password_placeholder": "At least 8 characters",
+    "password_confirmation": "Confirm password",
+    "submitting": "Creating…",
+    "submit": "Create my account",
+    "has_account": "Already have an account?"
+  },
+  "projects": {
+    "title": "My projects",
+    "empty_title": "No projects yet",
+    "empty_text": "Saving projects is coming soon. In the meantime, you can analyze a package.json on demand."
+  },
+  "analyze": {
+    "title": "Analyze a package.json",
+    "intro": "Paste the content of your package.json or drop the file. Nothing is stored and no account is needed.",
+    "file_too_large": "This file is larger than 100 KB. Make sure it is a package.json.",
+    "content_label": "package.json content",
+    "content_hint": "You can also drop the file here. 100 KB and 200 dependencies at most.",
+    "drop_here": "Drop your package.json",
+    "use_sample": "Use an example",
+    "import_file": "Import a file",
+    "submitting": "Analyzing…",
+    "submit": "Analyze",
+    "cta_title": "Track this project over time",
+    "cta_text": "Create an account to save this project and get alerted about new vulnerabilities.",
+    "empty_title": "No analysis yet",
+    "empty_text": "Run an analysis to see the health score and the list of your dependencies, sorted by urgency.",
+    "loading": "Analyzing. We query the npm registry and OSV.dev for each dependency, this takes a few seconds."
+  },
+  "results": {
+    "verdict_good": "Your project is in good health.",
+    "verdict_medium": "A few dependencies need your attention.",
+    "verdict_bad": "Several dependencies should be handled first.",
+    "score_title": "Health score: {score}/100",
+    "analyzed": "{count, plural, one {# dependency analyzed} other {# dependencies analyzed}}.",
+    "list_title": "Dependencies, from most to least urgent",
+    "scope_label": "Dependency type",
+    "scope_all": "All",
+    "status_label": "Filter by status",
+    "all_statuses": "All statuses",
+    "caption": "Analyzed dependencies, sorted by urgency ({count} shown)",
+    "package": "Package",
+    "installed": "Installed",
+    "latest": "Latest",
+    "status": "Status",
+    "no_match": "No dependency matches these filters.",
+    "vulnerability_count": "{count, plural, one {# vulnerability} other {# vulnerabilities}}",
+    "unsupported_note": "<strong>Unsupported.</strong> Without a lockfile, the installed version is inferred from the semver range. Git sources, local files, URLs and <code>npm:</code> aliases cannot be analyzed and do not count toward the score.",
+    "error_note": "<strong>Error.</strong> Data for these packages could not be retrieved (package not found or source unavailable). Run the analysis again in a few minutes. They do not count toward the score.",
+    "vulnerabilities_title": "Known vulnerabilities",
+    "osv_link": "(on OSV.dev, new tab)",
+    "fixed_in": "Fixed in <mono>{version}</mono>",
+    "no_fix": "No fixed version known yet."
+  },
+  "landing": {
+    "title": "npm dependency monitoring",
+    "nav": {
+      "label": "Page sections",
+      "problem": "The problem",
+      "how_it_works": "How it works",
+      "features": "Features",
+      "preview": "Preview"
+    },
+    "hero": {
+      "title": "Are your dependencies up to date and safe?",
+      "intro": "Import your project’s <code>package.json</code>: in a few seconds you see what is vulnerable, outdated or abandoned. Then we let you know when it changes.",
+      "analyze": "Analyze my package.json",
+      "note": "No account needed to try it. Only the package.json is read, never your code.",
+      "example": "Sample analysis",
+      "diagnostics": {
+        "axios": "CVE-2021-3749, fixed in 0.21.2",
+        "request": "Unmaintained since 2020",
+        "react_router": "5.3.4 to 7.1.1",
+        "express": "4.21.2 available",
+        "zod": "Latest version"
+      },
+      "summary": "<strong>Health score 63/100.</strong> Start with axios: a known vulnerability affects your version."
+    },
+    "problem": {
+      "title": "Maintaining dependencies is a job in itself",
+      "description": "An average JavaScript project ships dozens of packages. Tracking them by hand doesn’t hold up over time.",
+      "aging": {
+        "title": "Your dependencies age without warning",
+        "description": "Major versions keep coming while you work on something else. The day you need to upgrade, the backlog has become a project.",
+        "symptom": "react-router-dom 5.3.4, two major versions behind"
+      },
+      "vulnerabilities": {
+        "title": "Vulnerabilities are discovered after the fact",
+        "description": "A CVE is published for a package you use. Without a monitoring tool, you find out weeks later, sometimes from a user.",
+        "symptom": "axios 0.21.1, high severity CVE-2021-3749"
+      },
+      "changelogs": {
+        "title": "Changelogs take too long to read",
+        "description": "Knowing whether an upgrade breaks something means going through dozens of releases, one by one.",
+        "symptom": "next 13 to 15, more than 300 releases to go through"
+      }
+    },
+    "how_it_works": {
+      "title": "Three steps, a few seconds",
+      "import": {
+        "title": "Import your package.json",
+        "description": "Paste its content or drop the file. Nothing else is read."
+      },
+      "read": {
+        "title": "Read the diagnosis",
+        "description": "Each dependency is checked against the npm registry and the OSV vulnerability database. You get a score and a list sorted by urgency."
+      },
+      "notify": {
+        "title": "Get notified of changes",
+        "description": "With an account, we check your projects every day. New vulnerability, new major version or deprecated package: it all lands in your feed."
+      },
+      "alert_title": "New vulnerability in axios",
+      "alert_meta": "mon-api, 2 hours ago"
+    },
+    "features": {
+      "title": "What you know after an analysis",
+      "description": "Data comes from the npm registry, OSV.dev and GitHub. AI is only used to summarize, never to decide.",
+      "score": {
+        "title": "A health score you can explain",
+        "description": "Every project starts at 100. Each issue removes points, devDependencies count for half."
+      },
+      "vulnerabilities": {
+        "title": "The vulnerabilities that affect your version",
+        "description": "Only CVEs that affect the installed version are reported, with their severity and the fixed version."
+      },
+      "major": {
+        "title": "Major versions you are behind on",
+        "description": "You see the gap between your version and the latest release."
+      },
+      "changelogs": {
+        "title": "Summarized changelogs",
+        "description": "AI summarizes releases: breaking changes, recommended action and estimated effort. The data itself always comes from npm, OSV and GitHub."
+      },
+      "feed": {
+        "title": "A “What changed” feed",
+        "description": "New vulnerabilities, major versions and deprecations across all your projects, newest first."
+      },
+      "penalties_caption": "Health score scale",
+      "penalties": {
+        "severe_vulnerability": "Critical or high vulnerability",
+        "mild_vulnerability": "Moderate or low vulnerability",
+        "deprecated": "Deprecated package",
+        "major": "Major version behind",
+        "abandoned": "No release in a year",
+        "minor": "Minor version behind"
+      },
+      "fixed_in": "fixed in 0.21.2",
+      "to": "to",
+      "summary_example": "Upgrade to <mono>1.7.9</mono>, low effort."
+    },
+    "preview": {
+      "title": "A dashboard sorted by urgency",
+      "description": "The most serious issues at the top, so you know what to fix first.",
+      "label": "Dashboard mockup: the mon-api project, score 63, with vulnerable axios at the top of the list.",
+      "new_project": "New project",
+      "feed": "What changed",
+      "projects": "Projects",
+      "last_analysis": "Last analysis 2 hours ago",
+      "rerun": "Run analysis again"
+    },
+    "cta": {
+      "title": "Create your account to monitor your projects",
+      "text": "Your projects are checked every day. You get notified as soon as a vulnerability, a major version or a deprecation affects them.",
+      "try": "Try without an account"
+    },
+    "footer": {
+      "tagline": "Monitoring for your npm dependencies: vulnerable, outdated or abandoned.",
+      "label": "Footer",
+      "github": "Source code on GitHub",
+      "copyright": "© {year} package_checker. Data: npm registry, OSV.dev, GitHub."
+    }
+  }
+}

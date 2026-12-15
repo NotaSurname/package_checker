@@ -1,0 +1,260 @@
+{
+  "common": {
+    "home_label": "package_checker, accueil",
+    "back_home": "Retour à l’accueil",
+    "login": "Se connecter",
+    "signup": "Créer un compte",
+    "dashboard": "Mon dashboard",
+    "analyze_package": "Analyser un package.json",
+    "open_menu": "Ouvrir le menu",
+    "close_menu": "Fermer le menu",
+    "data_sources": "Données issues du registre npm, d’OSV.dev et de GitHub."
+  },
+  "errors": {
+    "http_403": "Tu n’as pas accès à cette ressource.",
+    "http_419": "Ta session a expiré. Recharge la page puis réessaie.",
+    "http_429": "Trop de requêtes. Patiente un instant avant de réessayer.",
+    "generic": "Une erreur est survenue. Réessaie dans quelques instants.",
+    "network": "Impossible de joindre le serveur. Vérifie ta connexion.",
+    "not_found": {
+      "title": "Page introuvable",
+      "text": "Cette adresse ne correspond à aucune page. Vérifie le lien ou repars de l’accueil."
+    },
+    "server_error": {
+      "title": "Erreur serveur",
+      "heading": "Une erreur est survenue",
+      "text": "Le serveur n’a pas pu traiter ta demande. Recharge la page dans quelques instants."
+    }
+  },
+  "theme": {
+    "toggle": "Basculer le thème clair/sombre",
+    "to_light": "Passer en thème clair",
+    "to_dark": "Passer en thème sombre"
+  },
+  "locale": {
+    "switch": "Switch to English",
+    "short": "EN"
+  },
+  "status": {
+    "vulnerable": "Vulnérable",
+    "deprecated": "Dépréciée",
+    "major": "Majeure en retard",
+    "abandoned": "Abandonnée",
+    "minor": "Mineure",
+    "ok": "À jour",
+    "unsupported": "Non supportée",
+    "error": "Erreur"
+  },
+  "severity": {
+    "critical": "Sévérité critique",
+    "high": "Sévérité élevée",
+    "moderate": "Sévérité modérée",
+    "low": "Sévérité faible",
+    "unknown": "Sévérité inconnue"
+  },
+  "score": {
+    "label": "Score de santé : {score} sur 100"
+  },
+  "app_layout": {
+    "main_nav": "Navigation principale",
+    "projects": "Mes projets",
+    "logout": "Se déconnecter"
+  },
+  "auth_layout": {
+    "tagline": "Tes projets vérifiés chaque jour. Tu es prévenu quand quelque chose change.",
+    "alerts_label": "Exemples d’alertes",
+    "alerts": {
+      "vulnerable": "Nouvelle faille sur axios dans mon-api",
+      "major": "vite 7.0.0 publiée, tu es en 5.4.2",
+      "deprecated": "request est déprécié"
+    }
+  },
+  "login": {
+    "title": "Connexion",
+    "subtitle": "Retrouve le suivi de tes projets.",
+    "email": "Email",
+    "email_placeholder": "toi@exemple.com",
+    "password": "Mot de passe",
+    "submitting": "Connexion…",
+    "no_account": "Pas encore de compte ?"
+  },
+  "signup": {
+    "title": "Créer un compte",
+    "subtitle": "Suis tes projets et sois alerté des nouvelles failles.",
+    "full_name": "Nom (facultatif)",
+    "full_name_placeholder": "Ada Lovelace",
+    "email": "Email",
+    "email_placeholder": "toi@exemple.com",
+    "password": "Mot de passe",
+    "password_placeholder": "8 caractères minimum",
+    "password_confirmation": "Confirme le mot de passe",
+    "submitting": "Création…",
+    "submit": "Créer mon compte",
+    "has_account": "Déjà un compte ?"
+  },
+  "projects": {
+    "title": "Mes projets",
+    "empty_title": "Aucun projet pour l’instant",
+    "empty_text": "L’enregistrement de projets arrive bientôt. En attendant, tu peux analyser un package.json ponctuellement."
+  },
+  "analyze": {
+    "title": "Analyser un package.json",
+    "intro": "Colle le contenu de ton package.json ou dépose le fichier. Rien n’est enregistré et aucun compte n’est nécessaire.",
+    "file_too_large": "Ce fichier dépasse 100 Ko. Vérifie qu’il s’agit bien d’un package.json.",
+    "content_label": "Contenu du package.json",
+    "content_hint": "Tu peux aussi déposer le fichier ici. 100 Ko et 200 dépendances au maximum.",
+    "drop_here": "Dépose ton package.json",
+    "use_sample": "Utiliser un exemple",
+    "import_file": "Importer un fichier",
+    "submitting": "Analyse en cours…",
+    "submit": "Analyser",
+    "cta_title": "Suis ce projet dans le temps",
+    "cta_text": "Crée un compte pour enregistrer ce projet et être alerté des nouvelles failles.",
+    "empty_title": "Aucune analyse pour l’instant",
+    "empty_text": "Lance une analyse pour voir le score de santé et la liste de tes dépendances, triée par urgence.",
+    "loading": "Analyse en cours. On interroge le registre npm et OSV.dev pour chaque dépendance, cela prend quelques secondes."
+  },
+  "results": {
+    "verdict_good": "Ton projet est en bonne santé.",
+    "verdict_medium": "Quelques dépendances demandent ton attention.",
+    "verdict_bad": "Plusieurs dépendances sont à traiter en priorité.",
+    "score_title": "Score de santé : {score}/100",
+    "analyzed": "{count, plural, one {# dépendance analysée} other {# dépendances analysées}}.",
+    "list_title": "Dépendances, de la plus urgente à la moins urgente",
+    "scope_label": "Type de dépendances",
+    "scope_all": "Toutes",
+    "status_label": "Filtrer par statut",
+    "all_statuses": "Tous les statuts",
+    "caption": "Dépendances analysées, triées par urgence ({count, plural, one {# affichée} other {# affichées}})",
+    "package": "Package",
+    "installed": "Installée",
+    "latest": "Dernière",
+    "status": "Statut",
+    "no_match": "Aucune dépendance ne correspond à ces filtres.",
+    "vulnerability_count": "{count, plural, one {# faille} other {# failles}}",
+    "unsupported_note": "<strong>Non supportée.</strong> Sans lockfile, la version installée est déduite de la plage semver. Les sources git, les fichiers locaux, les URL et les alias <code>npm:</code> ne peuvent pas être analysés et ne comptent pas dans le score.",
+    "error_note": "<strong>Erreur.</strong> Les données de ces packages n’ont pas pu être récupérées (package introuvable ou source indisponible). Relance l’analyse dans quelques minutes. Ils ne comptent pas dans le score.",
+    "vulnerabilities_title": "Failles connues",
+    "osv_link": "(sur OSV.dev, nouvel onglet)",
+    "fixed_in": "Corrigée en <mono>{version}</mono>",
+    "no_fix": "Aucune version corrigée connue pour l’instant."
+  },
+  "landing": {
+    "title": "Veille de dépendances npm",
+    "nav": {
+      "label": "Sections de la page",
+      "problem": "Le problème",
+      "how_it_works": "Comment ça marche",
+      "features": "Fonctionnalités",
+      "preview": "Aperçu"
+    },
+    "hero": {
+      "title": "Tes dépendances sont-elles à jour et sûres ?",
+      "intro": "Importe le <code>package.json</code> de ton projet : tu vois en quelques secondes ce qui est vulnérable, obsolète ou abandonné. Ensuite, on te prévient quand ça change.",
+      "analyze": "Analyser mon package.json",
+      "note": "Sans compte pour essayer. Seul le package.json est lu, jamais ton code.",
+      "example": "Exemple d’analyse",
+      "diagnostics": {
+        "axios": "CVE-2021-3749, corrigée en 0.21.2",
+        "request": "Plus maintenu depuis 2020",
+        "react_router": "5.3.4 vers 7.1.1",
+        "express": "4.21.2 disponible",
+        "zod": "Dernière version"
+      },
+      "summary": "<strong>Score de santé 63/100.</strong> Commence par axios : une faille connue touche ta version."
+    },
+    "problem": {
+      "title": "Maintenir ses dépendances, c’est un travail à part entière",
+      "description": "Un projet JavaScript moyen embarque des dizaines de packages. Les suivre à la main ne tient pas sur la durée.",
+      "aging": {
+        "title": "Tes dépendances vieillissent sans prévenir",
+        "description": "Les versions majeures s’enchaînent pendant que tu travailles sur autre chose. Le jour où tu dois mettre à jour, le retard est devenu un chantier.",
+        "symptom": "react-router-dom 5.3.4, deux versions majeures de retard"
+      },
+      "vulnerabilities": {
+        "title": "Les failles sont découvertes après coup",
+        "description": "Une CVE est publiée sur un package que tu utilises. Sans outil de veille, tu l’apprends des semaines plus tard, parfois par un utilisateur.",
+        "symptom": "axios 0.21.1, CVE-2021-3749 de sévérité élevée"
+      },
+      "changelogs": {
+        "title": "Les changelogs sont trop longs à lire",
+        "description": "Savoir si une mise à jour casse quelque chose demande de parcourir des dizaines de releases, une par une.",
+        "symptom": "next 13 vers 15, plus de 300 releases à parcourir"
+      }
+    },
+    "how_it_works": {
+      "title": "Trois étapes, quelques secondes",
+      "import": {
+        "title": "Importe ton package.json",
+        "description": "Colle son contenu ou dépose le fichier. Rien d’autre n’est lu."
+      },
+      "read": {
+        "title": "Lis le diagnostic",
+        "description": "Chaque dépendance est comparée au registre npm et à la base de failles OSV. Tu obtiens un score et une liste triée par urgence."
+      },
+      "notify": {
+        "title": "Sois prévenu des changements",
+        "description": "Avec un compte, on vérifie tes projets chaque jour. Nouvelle faille, nouvelle version majeure ou package déprécié : tout arrive dans ton fil."
+      },
+      "alert_title": "Nouvelle faille sur axios",
+      "alert_meta": "mon-api, il y a 2 heures"
+    },
+    "features": {
+      "title": "Ce que tu sais après une analyse",
+      "description": "Les données viennent du registre npm, d’OSV.dev et de GitHub. L’IA ne sert qu’à résumer, jamais à décider.",
+      "score": {
+        "title": "Un score de santé que tu peux expliquer",
+        "description": "Chaque projet part de 100. Chaque problème retire des points, les devDependencies comptent pour moitié."
+      },
+      "vulnerabilities": {
+        "title": "Les failles qui touchent ta version",
+        "description": "Seules les CVE qui concernent la version installée sont remontées, avec leur sévérité et la version corrigée."
+      },
+      "major": {
+        "title": "Les versions majeures en retard",
+        "description": "Tu vois l’écart entre ta version et la dernière publiée."
+      },
+      "changelogs": {
+        "title": "Des changelogs résumés",
+        "description": "L’IA résume les releases : changements cassants, action recommandée et effort estimé. Les données, elles, viennent toujours de npm, OSV et GitHub."
+      },
+      "feed": {
+        "title": "Un fil « Ce qui a changé »",
+        "description": "Les nouvelles failles, versions majeures et dépréciations de tous tes projets, du plus récent au plus ancien."
+      },
+      "penalties_caption": "Barème du score de santé",
+      "penalties": {
+        "severe_vulnerability": "Faille critique ou élevée",
+        "mild_vulnerability": "Faille modérée ou faible",
+        "deprecated": "Package déprécié",
+        "major": "Version majeure en retard",
+        "abandoned": "Aucune publication depuis un an",
+        "minor": "Version mineure en retard"
+      },
+      "fixed_in": "corrigée en 0.21.2",
+      "to": "vers",
+      "summary_example": "Mettre à jour vers <mono>1.7.9</mono>, effort faible."
+    },
+    "preview": {
+      "title": "Un tableau de bord trié par urgence",
+      "description": "Les problèmes les plus graves en haut, pour savoir quoi corriger en premier.",
+      "label": "Maquette du tableau de bord : le projet mon-api, score 63, avec axios vulnérable en tête de liste.",
+      "new_project": "Nouveau projet",
+      "feed": "Ce qui a changé",
+      "projects": "Projets",
+      "last_analysis": "Dernière analyse il y a 2 heures",
+      "rerun": "Relancer l’analyse"
+    },
+    "cta": {
+      "title": "Crée ton compte pour suivre tes projets",
+      "text": "Tes projets sont vérifiés chaque jour. Tu es prévenu dès qu’une faille, une version majeure ou une dépréciation les concerne.",
+      "try": "Essayer sans compte"
+    },
+    "footer": {
+      "tagline": "La veille de tes dépendances npm : vulnérables, obsolètes ou abandonnées.",
+      "label": "Pied de page",
+      "github": "Code source sur GitHub",
+      "copyright": "© {year} package_checker. Données : registre npm, OSV.dev, GitHub."
+    }
+  }
+}
