@@ -8,5 +8,6 @@ export const controllers = {
   Analysis: () => import('#controllers/analysis_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
   Projects: () => import('#controllers/projects_controller'),
+  Releases: () => import('#controllers/releases_controller'),
   Session: () => import('#controllers/session_controller'),
 }

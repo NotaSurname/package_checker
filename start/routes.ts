@@ -14,8 +14,11 @@ const NewAccountController = () => import('#controllers/new_account_controller')
 const ProjectsController = () => import('#controllers/projects_controller')
 const AnalysisController = () => import('#controllers/analysis_controller')
 const AccountController = () => import('#controllers/account_controller')
+const ReleasesController = () => import('#controllers/releases_controller')
 
 router.where('uuid', router.matchers.uuid())
+router.where('packageUuid', router.matchers.uuid())
+router.where('releaseUuid', router.matchers.uuid())
 
 router.on('/').renderInertia('home', {}).as('home')
 router.get('/analyze', [AnalysisController, 'show']).as('analyze')
@@ -41,6 +44,13 @@ router
     router.get('/projects/:uuid/edit', [ProjectsController, 'edit']).as('projects.edit')
     router.post('/projects/:uuid/edit', [ProjectsController, 'update']).as('projects.update')
     router.delete('/projects/:uuid/delete', [ProjectsController, 'destroy']).as('projects.destroy')
+
+    router
+      .get('/projects/:uuid/packages/:packageUuid/releases', [ReleasesController, 'index'])
+      .as('releases.index')
+    router
+      .post('/projects/:uuid/releases/:releaseUuid/summary', [ReleasesController, 'summarize'])
+      .as('releases.summarize')
 
     router.get('/account', [AccountController, 'show']).as('account.show')
     router.post('/account/password', [AccountController, 'updatePassword']).as('account.password')

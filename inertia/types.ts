@@ -47,6 +47,25 @@ export type AnalysisData = {
   dependencies: AnalyzedDependencyData[]
 }
 
+export type Effort = 'low' | 'medium' | 'high'
+
+/**
+ * Miroir de `ReleaseData` (app/services/release_service.ts).
+ */
+export type ReleaseData = {
+  uuid: string
+  version: string
+  isMajor: boolean
+  publishedAt: string | null
+  changelog: string | null
+  summary: {
+    summary: string
+    breakingChanges: string
+    recommendedAction: string
+    effort: Effort
+  } | null
+}
+
 export type ProjectData = {
   uuid: string
   name: string

@@ -98,6 +98,18 @@ const routes = {
     tokens: [[0,"projects"],[1,"uuid"],[0,"delete"]],
     types: placeholder as Registry['projects.destroy']['types'],
   },
+  'releases.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/projects/:uuid/packages/:packageUuid/releases',
+    tokens: [[0,"projects"],[1,"uuid"],[0,"packages"],[1,"packageUuid"],[0,"releases"]],
+    types: placeholder as Registry['releases.index']['types'],
+  },
+  'releases.summarize': {
+    methods: ["POST"],
+    pattern: '/projects/:uuid/releases/:releaseUuid/summary',
+    tokens: [[0,"projects"],[1,"uuid"],[0,"releases"],[1,"releaseUuid"],[0,"summary"]],
+    types: placeholder as Registry['releases.summarize']['types'],
+  },
   'account.show': {
     methods: ["GET","HEAD"],
     pattern: '/account',
