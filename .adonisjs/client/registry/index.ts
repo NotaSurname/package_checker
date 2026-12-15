@@ -110,6 +110,24 @@ const routes = {
     tokens: [[0,"projects"],[1,"uuid"],[0,"releases"],[1,"releaseUuid"],[0,"summary"]],
     types: placeholder as Registry['releases.summarize']['types'],
   },
+  'feed': {
+    methods: ["GET","HEAD"],
+    pattern: '/feed',
+    tokens: [[0,"feed"]],
+    types: placeholder as Registry['feed']['types'],
+  },
+  'feed.read_all': {
+    methods: ["POST"],
+    pattern: '/feed/read-all',
+    tokens: [[0,"feed"],[0,"read-all"]],
+    types: placeholder as Registry['feed.read_all']['types'],
+  },
+  'feed.read': {
+    methods: ["POST"],
+    pattern: '/feed/:uuid/read',
+    tokens: [[0,"feed"],[1,"uuid"],[0,"read"]],
+    types: placeholder as Registry['feed.read']['types'],
+  },
   'account.show': {
     methods: ["GET","HEAD"],
     pattern: '/account',

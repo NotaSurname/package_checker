@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { FolderGit2, LogOut, Menu, Plus, UserRound, X } from 'lucide-react'
+import { ArrowLeft, FolderGit2, LogOut, Menu, Newspaper, Plus, UserRound, X } from 'lucide-react'
 import { Link } from '@adonisjs/inertia/react'
 import { router, usePage } from '@inertiajs/react'
 import Logo from '~/ui/components/logo'
@@ -30,6 +30,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   }, [isOpen])
 
   const projects = props.projects ?? []
+  const unreadEvents = props.unreadEvents ?? 0
   const linkStyles = (isActive: boolean) =>
     `${NAV_LINK_STYLES} ${
       isActive
@@ -52,6 +53,22 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         >
           <FolderGit2 aria-hidden className="size-4" />
           Mes projets
+        </Link>
+        <Link
+          route="feed"
+          aria-current={url.startsWith('/feed') ? 'page' : undefined}
+          className={`${linkStyles(url.startsWith('/feed'))} justify-between`}
+        >
+          <span className="flex items-center gap-2.5">
+            <Newspaper aria-hidden className="size-4" />
+            Ce qui a changé
+          </span>
+          {unreadEvents > 0 && (
+            <span className="rounded-full bg-ink px-1.5 text-xs font-semibold tabular-nums text-white dark:bg-stone-100 dark:text-neutral-950">
+              {unreadEvents}
+              <span className="sr-only"> non lus</span>
+            </span>
+          )}
         </Link>
 
         <p className="mt-5 px-3 pb-1 text-xs font-semibold text-muted dark:text-stone-400">
@@ -91,6 +108,10 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       </nav>
 
       <div className="mt-auto flex flex-col gap-3 border-t border-line pt-4 dark:border-white/10">
+        <Link route="home" className={linkStyles(false)}>
+          <ArrowLeft aria-hidden className="size-4 shrink-0" />
+          Retour à l’accueil
+        </Link>
         <Link
           route="account.show"
           aria-current={url === '/account' ? 'page' : undefined}

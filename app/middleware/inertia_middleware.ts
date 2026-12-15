@@ -1,5 +1,6 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import type { NextFn } from '@adonisjs/core/types/http'
+import Event from '#models/event'
 import Project from '#models/project'
 import UserTransformer from '#transformers/user_transformer'
 import BaseInertiaMiddleware from '@adonisjs/inertia/inertia_middleware'
@@ -36,6 +37,16 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
           .where('userUuid', auth.user.uuid)
           .orderBy('createdAt', 'asc')
         return projects.map(({ uuid, name, healthScore }) => ({ uuid, name, healthScore }))
+      },
+      unreadEvents: async () => {
+        if (!auth?.user) return 0
+        const userUuid = auth.user.uuid
+        const result = await Event.query()
+          .whereHas('project', (query) => query.where('userUuid', userUuid))
+          .whereNull('readAt')
+          .count('* as total')
+          .first()
+        return Number(result?.$extras.total ?? 0)
       },
     }
   }
