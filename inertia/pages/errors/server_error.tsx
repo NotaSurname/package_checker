@@ -3,14 +3,14 @@ import Button from '~/ui/components/button'
 
 export default function ServerError() {
   return (
-    <main className="flex min-h-full flex-col items-center justify-center gap-3 bg-white px-4 text-center dark:bg-neutral-950">
+    <main className="flex min-h-full flex-col items-center justify-center gap-3 px-4 text-center">
       <Head title="Erreur serveur" />
-      <p className="font-mono text-sm text-red-500">500</p>
-      <h1 className="text-2xl font-semibold text-neutral-900 sm:text-3xl dark:text-white">
+      <p className="font-mono text-6xl font-medium text-line dark:text-white/15">500</p>
+      <h1 className="text-3xl font-extrabold tracking-tight text-ink dark:text-white">
         Une erreur est survenue
       </h1>
-      <p className="text-neutral-600 dark:text-stone-400">
-        Réessaie dans quelques instants. Si le problème persiste, reviens plus tard.
+      <p className="max-w-md text-muted dark:text-stone-400">
+        Le serveur n’a pas pu traiter ta demande. Recharge la page dans quelques instants.
       </p>
       <Button route="home" className="mt-3">
         Retour à l’accueil
