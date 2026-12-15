@@ -16,7 +16,7 @@ export type NpmPackage = {
   repositoryUrl: string | null
 }
 
-// shortcut: fetches the full registry document (can weigh several MB), no cache yet; add the `packages` table cache (6h) in phase 2
+// shortcut: fetches the full registry document (can weigh several MB); results are cached 6h in `packages` by package_analyzer
 export async function fetchNpmPackage(name: string): Promise<NpmPackage> {
   const doc = await fetchJson<RegistryDocument>(
     `https://registry.npmjs.org/${name.replace('/', '%2F')}`

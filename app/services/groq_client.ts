@@ -30,7 +30,7 @@ Réponds uniquement avec un objet JSON contenant :
 Ne t'appuie que sur le texte du changelog fourni, n'invente rien.`
 
 export function getModel() {
-  return env.get('GROQ_MODEL') ?? 'llama-3.3-70b-versatile'
+  return env.get('GROQ_MODEL') ?? 'openai/gpt-oss-120b'
 }
 
 /**

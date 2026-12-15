@@ -38,7 +38,7 @@ async function savePackageCache(result: AnalysisResult, trx: TransactionClientCo
       deprecated: !!dependency.deprecatedMessage,
       deprecatedMessage: dependency.deprecatedMessage,
       repositoryUrl: dependency.repositoryUrl,
-      lastCheckedAt: now,
+      ...(result.refreshed?.includes(dependency.name) ? { lastCheckedAt: now } : {}),
     })),
     { client: trx }
   )
@@ -77,9 +77,10 @@ async function savePackageCache(result: AnalysisResult, trx: TransactionClientCo
  */
 export async function scanProject(
   packageJson: PackageJson,
-  project: { userUuid: string; name: string } | Project
+  project: { userUuid: string; name: string } | Project,
+  { fresh = false }: { fresh?: boolean } = {}
 ) {
-  const result = await analyzePackageJson(packageJson)
+  const result = await analyzePackageJson(packageJson, { fresh })
 
   return db.transaction(async (trx) => {
     const uuidByName = await savePackageCache(result, trx)

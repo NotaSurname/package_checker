@@ -97,7 +97,8 @@ export async function scanAllProjects() {
             isDev,
           }))
         ),
-        project
+        project,
+        { fresh: true }
       )
     } catch (error) {
       stats.failed++

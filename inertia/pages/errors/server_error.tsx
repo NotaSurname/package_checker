@@ -12,9 +12,12 @@ export default function ServerError() {
       <p className="max-w-md text-muted dark:text-stone-400">
         Le serveur n’a pas pu traiter ta demande. Recharge la page dans quelques instants.
       </p>
-      <Button route="home" className="mt-3">
-        Retour à l’accueil
-      </Button>
+      <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+        <Button onClick={() => window.location.reload()}>Réessayer</Button>
+        <Button route="home" variant="secondary">
+          Retour à l’accueil
+        </Button>
+      </div>
     </main>
   )
 }
