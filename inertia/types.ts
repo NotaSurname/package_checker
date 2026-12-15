@@ -27,6 +27,7 @@ export type VulnerabilityData = {
 }
 
 export type AnalyzedDependencyData = {
+  packageUuid?: string
   name: string
   versionRange: string
   isDev: boolean
@@ -34,6 +35,7 @@ export type AnalyzedDependencyData = {
   latestVersion: string | null
   lastPublishedAt: string | null
   deprecatedMessage: string | null
+  repositoryUrl: string | null
   status: DependencyStatus
   worstSeverity: Severity | null
   vulnerabilities: VulnerabilityData[]
@@ -43,6 +45,52 @@ export type AnalysisData = {
   healthScore: number
   counts: Record<DependencyStatus, number>
   dependencies: AnalyzedDependencyData[]
+}
+
+export type Effort = 'low' | 'medium' | 'high'
+
+/**
+ * Miroir de `ReleaseData` (app/services/release_service.ts).
+ */
+export type ReleaseData = {
+  uuid: string
+  version: string
+  isMajor: boolean
+  publishedAt: string | null
+  changelog: string | null
+  summary: {
+    summary: string
+    breakingChanges: string
+    recommendedAction: string
+    effort: Effort
+  } | null
+}
+
+export type EventType = 'new_cve' | 'new_major' | 'deprecated'
+
+/**
+ * Miroir de `EventPayload` (app/models/event.ts).
+ */
+export type EventPayload =
+  | { osvId: string; severity: Severity; summary: string; fixedVersion: string | null }
+  | { version: string; previousVersion: string | null }
+  | { message: string | null }
+
+export type FeedEventData = {
+  uuid: string
+  type: EventType
+  payload: EventPayload
+  createdAt: string
+  isRead: boolean
+  packageName: string
+  project: { uuid: string; name: string }
+}
+
+export type ProjectData = {
+  uuid: string
+  name: string
+  lastScannedAt: string | null
+  nextRescanAt: string | null
 }
 
 /**

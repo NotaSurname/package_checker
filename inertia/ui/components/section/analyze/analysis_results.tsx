@@ -1,13 +1,15 @@
 import { useState } from 'react'
-import { Info } from 'lucide-react'
-import type { AnalysisData, DependencyStatus } from '~/types'
+import { Info, Sparkles } from 'lucide-react'
+import type { AnalysisData, AnalyzedDependencyData, DependencyStatus } from '~/types'
 import ScoreRing from '~/ui/components/score_ring'
 import StatusBadge, { STATUS_CONFIG } from '~/ui/components/status_badge'
 import StatusDistribution from '~/ui/components/status_distribution'
 import VulnerabilityList from '~/ui/components/section/analyze/vulnerability_list'
+import DependencyPanel from '~/ui/components/section/analyze/dependency_panel'
 
 type Props = {
   result: AnalysisData
+  projectUuid?: string
 }
 
 type Scope = 'all' | 'prod' | 'dev'
@@ -38,10 +40,11 @@ function getVerdict(score: number) {
   return 'Plusieurs dépendances sont à traiter en priorité.'
 }
 
-export default function AnalysisResults({ result }: Props) {
+export default function AnalysisResults({ result, projectUuid }: Props) {
   const { healthScore, counts, dependencies } = result
   const [scope, setScope] = useState<Scope>('all')
   const [status, setStatus] = useState<DependencyStatus | null>(null)
+  const [selected, setSelected] = useState<AnalyzedDependencyData | null>(null)
 
   const visible = dependencies.filter(
     (dependency) =>
@@ -73,9 +76,16 @@ export default function AnalysisResults({ result }: Props) {
 
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <h3 className="text-xl font-bold tracking-tight text-ink dark:text-white">
-            Dépendances, de la plus urgente à la moins urgente
-          </h3>
+          <div className="flex flex-col gap-1">
+            <h3 className="text-xl font-bold tracking-tight text-ink dark:text-white">
+              Dépendances, de la plus urgente à la moins urgente
+            </h3>
+            <p className="text-sm text-muted dark:text-stone-400">
+              {projectUuid
+                ? 'Clique sur un package pour voir ses failles, ses releases et leur résumé IA.'
+                : 'Clique sur un package pour voir son détail.'}
+            </p>
+          </div>
 
           <div
             role="group"
@@ -159,7 +169,14 @@ export default function AnalysisResults({ result }: Props) {
                     className="border-b border-line/70 last:border-0 hover:bg-paper/70 dark:border-white/5 dark:hover:bg-white/3"
                   >
                     <th scope="row" className="px-4 py-3 text-left font-normal sm:px-6">
-                      <span className="font-mono text-ink dark:text-white">{dependency.name}</span>
+                      <button
+                        type="button"
+                        onClick={() => setSelected(dependency)}
+                        aria-haspopup="dialog"
+                        className="cursor-pointer rounded text-left font-mono text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ink dark:text-white dark:decoration-white/25 dark:hover:decoration-white"
+                      >
+                        {dependency.name}
+                      </button>
                       {dependency.isDev && (
                         <span className="ml-2 rounded border border-line px-1.5 py-0.5 font-mono text-xs text-muted dark:border-white/10 dark:text-stone-400">
                           dev
@@ -180,6 +197,42 @@ export default function AnalysisResults({ result }: Props) {
                     <td className="px-4 py-3 sm:px-6">
                       <div className="flex flex-wrap items-center gap-2">
                         <StatusBadge status={dependency.status} />
+                        {dependency.status === 'unsupported' && (
+                          <span className="group relative inline-flex">
+                            <button
+                              type="button"
+                              aria-describedby={`unsupported-${dependency.name}`}
+                              aria-label="Pourquoi non supportée ?"
+                              className="flex size-6 cursor-help items-center justify-center rounded-full text-muted hover:text-ink dark:text-stone-400 dark:hover:text-white"
+                            >
+                              <Info aria-hidden className="size-4" />
+                            </button>
+                            <span
+                              role="tooltip"
+                              id={`unsupported-${dependency.name}`}
+                              className="pointer-events-none invisible absolute bottom-full right-0 z-10 mb-2 w-64 rounded-lg bg-ink px-3 py-2 text-xs text-white opacity-0 shadow-lg transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 dark:bg-stone-100 dark:text-neutral-950"
+                            >
+                              Sans lockfile, la version installée est déduite de la plage semver.
+                              Une source git, un fichier local, une URL ou un alias npm: ne peut pas
+                              être analysé et ne compte pas dans le score.
+                            </span>
+                          </span>
+                        )}
+                        {projectUuid &&
+                          dependency.latestVersion &&
+                          dependency.installedVersion &&
+                          dependency.latestVersion !== dependency.installedVersion && (
+                            <button
+                              type="button"
+                              onClick={() => setSelected(dependency)}
+                              aria-haspopup="dialog"
+                              className="inline-flex min-h-7 cursor-pointer items-center gap-1 rounded-md border border-line px-2 text-xs font-medium text-ink transition-colors hover:border-ink/30 hover:bg-paper dark:border-white/15 dark:text-stone-200 dark:hover:bg-white/10"
+                            >
+                              <Sparkles aria-hidden className="size-3.5" />
+                              Résumé IA
+                              <span className="sr-only"> des releases de {dependency.name}</span>
+                            </button>
+                          )}
                         {dependency.vulnerabilities.length > 0 && (
                           <a
                             href={`#failles-${dependency.name}`}
@@ -230,6 +283,12 @@ export default function AnalysisResults({ result }: Props) {
       </div>
 
       <VulnerabilityList dependencies={dependencies} />
+
+      <DependencyPanel
+        dependency={selected}
+        projectUuid={projectUuid}
+        onClose={() => setSelected(null)}
+      />
     </section>
   )
 }

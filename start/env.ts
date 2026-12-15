@@ -38,4 +38,12 @@ export default await Env.create(new URL('../', import.meta.url), {
   |----------------------------------------------------------
   */
   LIMITER_STORE: Env.schema.enum(['database', 'memory'] as const),
+
+  // Groq (résumés IA) et GitHub (releases), facultatifs : l'app fonctionne sans
+  GROQ_API_KEY: Env.schema.secret.optional(),
+  GROQ_MODEL: Env.schema.string.optional(),
+  GITHUB_TOKEN: Env.schema.secret.optional(),
+
+  // Mot de passe du compte de démo créé par `node ace db:seed`
+  DEMO_PASSWORD: Env.schema.secret.optional(),
 })

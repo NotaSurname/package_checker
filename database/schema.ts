@@ -6,6 +6,123 @@
 
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
+import type { Effort } from '#models/ai_summary'
+import type { EventPayload, EventType } from '#models/event'
+import type { Ecosystem } from '#models/package'
+import type { DependencyStatus } from '#services/dependency_rules'
+import type { AffectedRange } from '#models/vulnerability'
+import type { Severity } from '#services/osv_client'
+
+export class AiSummarySchema extends BaseModel {
+  static $columns = ['breakingChanges', 'createdAt', 'effort', 'model', 'recommendedAction', 'releaseUuid', 'summary', 'updatedAt', 'uuid'] as const
+  $columns = AiSummarySchema.$columns
+  @column()
+  declare breakingChanges: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare effort: Effort
+  @column()
+  declare model: string
+  @column()
+  declare recommendedAction: string
+  @column()
+  declare releaseUuid: string
+  @column()
+  declare summary: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime
+  @column({ isPrimary: true })
+  declare uuid: string
+}
+
+export class EventSchema extends BaseModel {
+  static $columns = ['createdAt', 'packageUuid', 'payload', 'projectUuid', 'readAt', 'type', 'uuid'] as const
+  $columns = EventSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare packageUuid: string
+  @column()
+  declare payload: EventPayload
+  @column()
+  declare projectUuid: string
+  @column.dateTime()
+  declare readAt: DateTime | null
+  @column()
+  declare type: EventType
+  @column({ isPrimary: true })
+  declare uuid: string
+}
+
+export class PackageSchema extends BaseModel {
+  static $columns = ['createdAt', 'deprecated', 'deprecatedMessage', 'ecosystem', 'lastCheckedAt', 'lastPublishedAt', 'latestVersion', 'name', 'repositoryUrl', 'updatedAt', 'uuid'] as const
+  $columns = PackageSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare deprecated: boolean
+  @column()
+  declare deprecatedMessage: string | null
+  @column()
+  declare ecosystem: Ecosystem
+  @column.dateTime()
+  declare lastCheckedAt: DateTime | null
+  @column.dateTime()
+  declare lastPublishedAt: DateTime | null
+  @column()
+  declare latestVersion: string | null
+  @column()
+  declare name: string
+  @column()
+  declare repositoryUrl: string | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime
+  @column({ isPrimary: true })
+  declare uuid: string
+}
+
+export class ProjectDependencySchema extends BaseModel {
+  static $columns = ['createdAt', 'installedVersion', 'isDev', 'packageUuid', 'projectUuid', 'status', 'updatedAt', 'uuid', 'versionRange'] as const
+  $columns = ProjectDependencySchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare installedVersion: string | null
+  @column()
+  declare isDev: boolean
+  @column()
+  declare packageUuid: string
+  @column()
+  declare projectUuid: string
+  @column()
+  declare status: DependencyStatus
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime
+  @column({ isPrimary: true })
+  declare uuid: string
+  @column()
+  declare versionRange: string
+}
+
+export class ProjectSchema extends BaseModel {
+  static $columns = ['createdAt', 'healthScore', 'lastScannedAt', 'name', 'updatedAt', 'userUuid', 'uuid'] as const
+  $columns = ProjectSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare healthScore: number | null
+  @column.dateTime()
+  declare lastScannedAt: DateTime | null
+  @column()
+  declare name: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime
+  @column()
+  declare userUuid: string
+  @column({ isPrimary: true })
+  declare uuid: string
+}
 
 export class RateLimitSchema extends BaseModel {
   static $columns = ['expire', 'key', 'points'] as const
@@ -18,8 +135,29 @@ export class RateLimitSchema extends BaseModel {
   declare points: number
 }
 
+export class ReleaseSchema extends BaseModel {
+  static $columns = ['changelog', 'createdAt', 'isMajor', 'packageUuid', 'publishedAt', 'updatedAt', 'uuid', 'version'] as const
+  $columns = ReleaseSchema.$columns
+  @column()
+  declare changelog: string | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare isMajor: boolean
+  @column()
+  declare packageUuid: string
+  @column.dateTime()
+  declare publishedAt: DateTime | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime
+  @column({ isPrimary: true })
+  declare uuid: string
+  @column()
+  declare version: string
+}
+
 export class UserSchema extends BaseModel {
-  static $columns = ['createdAt', 'email', 'fullName', 'id', 'password', 'updatedAt'] as const
+  static $columns = ['createdAt', 'email', 'fullName', 'password', 'updatedAt', 'uuid'] as const
   $columns = UserSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
@@ -27,10 +165,35 @@ export class UserSchema extends BaseModel {
   declare email: string
   @column()
   declare fullName: string | null
-  @column({ isPrimary: true })
-  declare id: number
   @column({ serializeAs: null })
   declare password: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })
-  declare updatedAt: DateTime | null
+  declare updatedAt: DateTime
+  @column({ isPrimary: true })
+  declare uuid: string
+}
+
+export class VulnerabilitySchema extends BaseModel {
+  static $columns = ['affectedRanges', 'createdAt', 'fixedVersion', 'osvId', 'packageUuid', 'severity', 'summary', 'updatedAt', 'url', 'uuid'] as const
+  $columns = VulnerabilitySchema.$columns
+  @column()
+  declare affectedRanges: AffectedRange[]
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare fixedVersion: string | null
+  @column()
+  declare osvId: string
+  @column()
+  declare packageUuid: string
+  @column()
+  declare severity: Severity
+  @column()
+  declare summary: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime
+  @column()
+  declare url: string
+  @column({ isPrimary: true })
+  declare uuid: string
 }

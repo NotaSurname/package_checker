@@ -1,17 +1,20 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { FolderGit2, LogOut, Menu, X } from 'lucide-react'
+import { ArrowLeft, FolderGit2, LogOut, Menu, Newspaper, Plus, UserRound, X } from 'lucide-react'
 import { Link } from '@adonisjs/inertia/react'
 import { router, usePage } from '@inertiajs/react'
 import Logo from '~/ui/components/logo'
+import Button from '~/ui/components/button'
 import ThemeToggle from '~/ui/components/theme_toggle'
 import FlashToasts from '~/ui/components/flash_toasts'
 
 const NAV_LINK_STYLES =
   'flex min-h-10 items-center gap-2.5 rounded-lg px-3 text-sm font-medium transition-colors'
 
+const SCORE_DOT = (score: number) =>
+  score >= 80 ? 'bg-emerald-500' : score >= 50 ? 'bg-amber-500' : 'bg-red-600'
+
 /**
  * Layout de la zone connectée : sidebar à gauche, repliée derrière un bouton sur mobile.
- * Les projets, « Nouveau projet » et le fil arriveront avec la phase 5.
  */
 export default function AppLayout({ children }: { children: ReactNode }) {
   const { props, url } = usePage()
@@ -26,32 +29,99 @@ export default function AppLayout({ children }: { children: ReactNode }) {
     return () => document.removeEventListener('keydown', closeOnEscape)
   }, [isOpen])
 
+  const projects = props.projects ?? []
+  const unreadEvents = props.unreadEvents ?? 0
+  const linkStyles = (isActive: boolean) =>
+    `${NAV_LINK_STYLES} ${
+      isActive
+        ? 'bg-white text-ink shadow-sm dark:bg-white/10 dark:text-white'
+        : 'text-muted hover:bg-ink/5 hover:text-ink dark:text-stone-400 dark:hover:bg-white/5 dark:hover:text-white'
+    }`
+
   const sidebar = (
-    <div className="flex h-full flex-col gap-6 p-4">
-      <nav aria-label="Navigation principale" className="flex flex-col gap-1">
+    <div className="flex min-h-0 flex-1 flex-col gap-6 p-4">
+      <Button route="projects.create" size="sm" fullWidth>
+        <Plus />
+        Nouveau projet
+      </Button>
+
+      <nav aria-label="Navigation principale" className="flex min-h-0 flex-col gap-1">
         <Link
           route="projects.index"
-          aria-current={url.startsWith('/projects') ? 'page' : undefined}
-          className={`${NAV_LINK_STYLES} ${
-            url.startsWith('/projects')
-              ? 'bg-white text-ink shadow-sm dark:bg-white/10 dark:text-white'
-              : 'text-muted hover:bg-ink/5 hover:text-ink dark:text-stone-400 dark:hover:bg-white/5 dark:hover:text-white'
-          }`}
+          aria-current={url === '/projects' ? 'page' : undefined}
+          className={linkStyles(url === '/projects')}
         >
           <FolderGit2 aria-hidden className="size-4" />
           Mes projets
         </Link>
+        <Link
+          route="feed"
+          aria-current={url.startsWith('/feed') ? 'page' : undefined}
+          className={`${linkStyles(url.startsWith('/feed'))} justify-between`}
+        >
+          <span className="flex items-center gap-2.5">
+            <Newspaper aria-hidden className="size-4" />
+            Ce qui a changé
+          </span>
+          {unreadEvents > 0 && (
+            <span className="rounded-full bg-ink px-1.5 text-xs font-semibold tabular-nums text-white dark:bg-stone-100 dark:text-neutral-950">
+              {unreadEvents}
+              <span className="sr-only"> non lus</span>
+            </span>
+          )}
+        </Link>
+
+        <p className="mt-5 px-3 pb-1 text-xs font-semibold text-muted dark:text-stone-400">
+          Projets
+        </p>
+        {projects.length === 0 ? (
+          <p className="px-3 text-sm text-muted dark:text-stone-400">Aucun projet</p>
+        ) : (
+          <ul className="flex min-h-0 flex-col gap-0.5 overflow-y-auto">
+            {projects.map(({ uuid, name, healthScore }) => {
+              const isActive = url.startsWith(`/projects/${uuid}`)
+              return (
+                <li key={uuid}>
+                  <Link
+                    route="projects.show"
+                    routeParams={{ uuid }}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`${linkStyles(isActive)} justify-between`}
+                  >
+                    <span className="truncate font-mono">{name}</span>
+                    {healthScore !== null && (
+                      <span className="flex shrink-0 items-center gap-1.5 text-xs tabular-nums">
+                        <span
+                          aria-hidden
+                          className={`size-1.5 rounded-full ${SCORE_DOT(healthScore)}`}
+                        />
+                        <span className="sr-only">score</span>
+                        {healthScore}
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        )}
       </nav>
 
       <div className="mt-auto flex flex-col gap-3 border-t border-line pt-4 dark:border-white/10">
-        {props.user && (
-          <p
-            className="truncate px-3 text-sm text-muted dark:text-stone-400"
-            title={props.user.email}
-          >
-            {props.user.email}
-          </p>
-        )}
+        <Link route="home" className={linkStyles(false)}>
+          <ArrowLeft aria-hidden className="size-4 shrink-0" />
+          Retour à l’accueil
+        </Link>
+        <Link
+          route="account.show"
+          aria-current={url === '/account' ? 'page' : undefined}
+          className={linkStyles(url === '/account')}
+        >
+          <UserRound aria-hidden className="size-4 shrink-0" />
+          <span className="min-w-0 truncate" title={props.user?.email}>
+            {props.user?.email ?? 'Mon compte'}
+          </span>
+        </Link>
         <div className="flex items-center justify-between gap-2">
           <button
             type="button"

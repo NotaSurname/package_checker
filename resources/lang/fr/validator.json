@@ -1,0 +1,37 @@
+{
+  "shared": {
+    "messages": {
+      "required": "Le champ {field} est requis.",
+      "string": "Le champ {field} doit être un texte.",
+      "minLength": "Le champ {field} doit contenir au moins {min} caractères.",
+      "maxLength": "Le champ {field} ne doit pas dépasser {max} caractères.",
+      "email": "Le champ {field} doit être une adresse email valide.",
+      "confirmed": "Les champs ne correspondent pas.",
+
+      "email.required": "L’adresse email est requise.",
+      "email.email": "L’adresse email n’est pas valide.",
+      "email.database.unique": "Cette adresse email est déjà utilisée.",
+
+      "password.required": "Le mot de passe est requis.",
+      "password.minLength": "Le mot de passe doit contenir au moins {min} caractères.",
+      "password.maxLength": "Le mot de passe ne doit pas dépasser {max} caractères.",
+
+      "passwordConfirmation.required": "Confirme ton mot de passe.",
+      "passwordConfirmation.confirmed": "Les mots de passe ne correspondent pas.",
+
+      "content.required": "Colle le contenu de ton package.json.",
+      "content.maxLength": "Le package.json ne doit pas dépasser 100 Ko.",
+      "content.invalidJson": "Le contenu n’est pas un JSON valide.",
+      "content.invalidDependencies": "Les champs dependencies et devDependencies sont mal formés.",
+      "content.noDependencies": "Le package.json ne contient aucune dépendance.",
+      "content.tooManyDependencies": "Le package.json contient plus de {max} dépendances."
+    },
+    "fields": {
+      "fullName": "nom",
+      "email": "email",
+      "password": "mot de passe",
+      "passwordConfirmation": "confirmation du mot de passe",
+      "content": "package.json"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "analyze": {
+    "too_many_attempts": "Tu as atteint la limite de 5 analyses par tranche de 10 minutes. Réessaie dans {minutes} min."
+  },
+  "signup": {
+    "too_many_attempts": "Trop de comptes créés. Réessaie dans {minutes, plural, one {# minute} other {# minutes}}.",
+    "welcome": "Bienvenue sur package_checker !"
+  },
+  "login": {
+    "too_many_attempts": "Trop de tentatives. Réessaie dans {seconds, plural, one {# seconde} other {# secondes}}.",
+    "invalid_credentials": "Email ou mot de passe incorrect."
+  }
+}

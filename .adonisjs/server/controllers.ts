@@ -4,8 +4,11 @@
  */
 
 export const controllers = {
+  Account: () => import('#controllers/account_controller'),
   Analysis: () => import('#controllers/analysis_controller'),
+  Feed: () => import('#controllers/feed_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
   Projects: () => import('#controllers/projects_controller'),
+  Releases: () => import('#controllers/releases_controller'),
   Session: () => import('#controllers/session_controller'),
 }
