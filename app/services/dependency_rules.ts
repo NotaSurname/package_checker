@@ -1,5 +1,5 @@
 import semver from 'semver'
-import type { Severity } from '#services/osv_client'
+import type { AffectedRange, Severity } from '#services/osv_client'
 
 export type DependencyStatus =
   'vulnerable' | 'deprecated' | 'major' | 'abandoned' | 'minor' | 'ok' | 'unsupported' | 'error'
@@ -70,6 +70,39 @@ export function parseDependencies(packageJson: PackageJson): ParsedDependency[] 
     ...toDependencies(packageJson.dependencies, false),
     ...toDependencies(packageJson.devDependencies, true),
   ]
+}
+
+/**
+ * Sans plage exploitable (format inconnu), on garde la faille : OSV l'a déjà associée
+ * à ce package, mieux vaut un faux positif qu'une faille masquée.
+ */
+export function isAffected(ranges: AffectedRange[], version: string): boolean {
+  if (ranges.length === 0) return true
+
+  return ranges.some(({ introduced, fixed, lastAffected }) => {
+    try {
+      if (introduced && introduced !== '0' && semver.lt(version, introduced)) return false
+      if (fixed) return semver.lt(version, fixed)
+      if (lastAffected) return semver.lte(version, lastAffected)
+      return true
+    } catch {
+      return true
+    }
+  })
+}
+
+/**
+ * Reconstruit un package.json minimal à partir des dépendances enregistrées,
+ * pour relancer l'analyse d'un projet sans garder le fichier d'origine.
+ */
+export function toPackageJson(
+  dependencies: { name: string; versionRange: string; isDev: boolean }[]
+): PackageJson {
+  const packageJson: Required<PackageJson> = { dependencies: {}, devDependencies: {} }
+  for (const { name, versionRange, isDev } of dependencies) {
+    packageJson[isDev ? 'devDependencies' : 'dependencies'][name] = versionRange
+  }
+  return packageJson
 }
 
 export function getWorstSeverity(severities: Severity[]): Severity | null {

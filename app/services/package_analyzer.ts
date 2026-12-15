@@ -14,6 +14,10 @@ import {
 } from '#services/dependency_rules'
 
 export type AnalyzedDependency = {
+  /**
+   * Présent seulement pour un projet enregistré (sert à charger les releases).
+   */
+  packageUuid?: string
   name: string
   versionRange: string
   isDev: boolean
@@ -21,6 +25,7 @@ export type AnalyzedDependency = {
   latestVersion: string | null
   lastPublishedAt: string | null
   deprecatedMessage: string | null
+  repositoryUrl: string | null
   status: DependencyStatus
   worstSeverity: Severity | null
   vulnerabilities: Vulnerability[]
@@ -93,6 +98,7 @@ export async function analyzePackageJson(packageJson: PackageJson): Promise<Anal
         latestVersion: npm?.latestVersion ?? null,
         lastPublishedAt: npm?.lastPublishedAt?.toISOString() ?? null,
         deprecatedMessage: npm?.deprecatedMessage ?? null,
+        repositoryUrl: npm?.repositoryUrl ?? null,
         status,
         worstSeverity: flags?.worstSeverity ?? null,
         vulnerabilities: vulns ?? [],
