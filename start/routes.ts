@@ -15,6 +15,7 @@ const ProjectsController = () => import('#controllers/projects_controller')
 const AnalysisController = () => import('#controllers/analysis_controller')
 const AccountController = () => import('#controllers/account_controller')
 const ReleasesController = () => import('#controllers/releases_controller')
+const FeedController = () => import('#controllers/feed_controller')
 
 router.where('uuid', router.matchers.uuid())
 router.where('packageUuid', router.matchers.uuid())
@@ -51,6 +52,10 @@ router
     router
       .post('/projects/:uuid/releases/:releaseUuid/summary', [ReleasesController, 'summarize'])
       .as('releases.summarize')
+
+    router.get('/feed', [FeedController, 'index']).as('feed')
+    router.post('/feed/read-all', [FeedController, 'markAllRead']).as('feed.read_all')
+    router.post('/feed/:uuid/read', [FeedController, 'markRead']).as('feed.read')
 
     router.get('/account', [AccountController, 'show']).as('account.show')
     router.post('/account/password', [AccountController, 'updatePassword']).as('account.password')

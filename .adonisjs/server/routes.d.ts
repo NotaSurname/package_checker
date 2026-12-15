@@ -21,6 +21,9 @@ export type ScannedRoutes = {
     'projects.destroy': { paramsTuple: [ParamValue]; params: {'uuid': ParamValue} }
     'releases.index': { paramsTuple: [ParamValue,ParamValue]; params: {'uuid': ParamValue,'packageUuid': ParamValue} }
     'releases.summarize': { paramsTuple: [ParamValue,ParamValue]; params: {'uuid': ParamValue,'releaseUuid': ParamValue} }
+    'feed': { paramsTuple?: []; params?: {} }
+    'feed.read_all': { paramsTuple?: []; params?: {} }
+    'feed.read': { paramsTuple: [ParamValue]; params: {'uuid': ParamValue} }
     'account.show': { paramsTuple?: []; params?: {} }
     'account.password': { paramsTuple?: []; params?: {} }
     'account.destroy': { paramsTuple?: []; params?: {} }
@@ -36,6 +39,7 @@ export type ScannedRoutes = {
     'projects.show': { paramsTuple: [ParamValue]; params: {'uuid': ParamValue} }
     'projects.edit': { paramsTuple: [ParamValue]; params: {'uuid': ParamValue} }
     'releases.index': { paramsTuple: [ParamValue,ParamValue]; params: {'uuid': ParamValue,'packageUuid': ParamValue} }
+    'feed': { paramsTuple?: []; params?: {} }
     'account.show': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
@@ -48,6 +52,7 @@ export type ScannedRoutes = {
     'projects.show': { paramsTuple: [ParamValue]; params: {'uuid': ParamValue} }
     'projects.edit': { paramsTuple: [ParamValue]; params: {'uuid': ParamValue} }
     'releases.index': { paramsTuple: [ParamValue,ParamValue]; params: {'uuid': ParamValue,'packageUuid': ParamValue} }
+    'feed': { paramsTuple?: []; params?: {} }
     'account.show': { paramsTuple?: []; params?: {} }
   }
   POST: {
@@ -58,6 +63,8 @@ export type ScannedRoutes = {
     'projects.rescan': { paramsTuple: [ParamValue]; params: {'uuid': ParamValue} }
     'projects.update': { paramsTuple: [ParamValue]; params: {'uuid': ParamValue} }
     'releases.summarize': { paramsTuple: [ParamValue,ParamValue]; params: {'uuid': ParamValue,'releaseUuid': ParamValue} }
+    'feed.read_all': { paramsTuple?: []; params?: {} }
+    'feed.read': { paramsTuple: [ParamValue]; params: {'uuid': ParamValue} }
     'account.password': { paramsTuple?: []; params?: {} }
     'logout': { paramsTuple?: []; params?: {} }
   }

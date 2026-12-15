@@ -66,6 +66,26 @@ export type ReleaseData = {
   } | null
 }
 
+export type EventType = 'new_cve' | 'new_major' | 'deprecated'
+
+/**
+ * Miroir de `EventPayload` (app/models/event.ts).
+ */
+export type EventPayload =
+  | { osvId: string; severity: Severity; summary: string; fixedVersion: string | null }
+  | { version: string; previousVersion: string | null }
+  | { message: string | null }
+
+export type FeedEventData = {
+  uuid: string
+  type: EventType
+  payload: EventPayload
+  createdAt: string
+  isRead: boolean
+  packageName: string
+  project: { uuid: string; name: string }
+}
+
 export type ProjectData = {
   uuid: string
   name: string

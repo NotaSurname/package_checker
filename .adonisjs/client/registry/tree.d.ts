@@ -28,6 +28,10 @@ export interface ApiDefinition {
     index: typeof routes['releases.index']
     summarize: typeof routes['releases.summarize']
   }
+  feed: typeof routes['feed'] & {
+    readAll: typeof routes['feed.read_all']
+    read: typeof routes['feed.read']
+  }
   account: {
     show: typeof routes['account.show']
     password: typeof routes['account.password']
