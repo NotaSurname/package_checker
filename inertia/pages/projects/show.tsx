@@ -103,7 +103,7 @@ export default function ProjectShow({ project, report }: Props) {
             l’analyser.
           </div>
         ) : (
-          <AnalysisResults result={report} />
+          <AnalysisResults result={report} projectUuid={project.uuid} />
         )}
       </div>
 

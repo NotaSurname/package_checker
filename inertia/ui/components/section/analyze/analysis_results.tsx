@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Info } from 'lucide-react'
+import { Info, Sparkles } from 'lucide-react'
 import type { AnalysisData, AnalyzedDependencyData, DependencyStatus } from '~/types'
 import ScoreRing from '~/ui/components/score_ring'
 import StatusBadge, { STATUS_CONFIG } from '~/ui/components/status_badge'
@@ -9,6 +9,7 @@ import DependencyPanel from '~/ui/components/section/analyze/dependency_panel'
 
 type Props = {
   result: AnalysisData
+  projectUuid?: string
 }
 
 type Scope = 'all' | 'prod' | 'dev'
@@ -39,7 +40,7 @@ function getVerdict(score: number) {
   return 'Plusieurs dépendances sont à traiter en priorité.'
 }
 
-export default function AnalysisResults({ result }: Props) {
+export default function AnalysisResults({ result, projectUuid }: Props) {
   const { healthScore, counts, dependencies } = result
   const [scope, setScope] = useState<Scope>('all')
   const [status, setStatus] = useState<DependencyStatus | null>(null)
@@ -80,7 +81,9 @@ export default function AnalysisResults({ result }: Props) {
               Dépendances, de la plus urgente à la moins urgente
             </h3>
             <p className="text-sm text-muted dark:text-stone-400">
-              Clique sur un package pour voir son détail.
+              {projectUuid
+                ? 'Clique sur un package pour voir ses failles, ses releases et leur résumé IA.'
+                : 'Clique sur un package pour voir son détail.'}
             </p>
           </div>
 
@@ -194,6 +197,21 @@ export default function AnalysisResults({ result }: Props) {
                     <td className="px-4 py-3 sm:px-6">
                       <div className="flex flex-wrap items-center gap-2">
                         <StatusBadge status={dependency.status} />
+                        {projectUuid &&
+                          dependency.latestVersion &&
+                          dependency.installedVersion &&
+                          dependency.latestVersion !== dependency.installedVersion && (
+                            <button
+                              type="button"
+                              onClick={() => setSelected(dependency)}
+                              aria-haspopup="dialog"
+                              className="inline-flex min-h-7 cursor-pointer items-center gap-1 rounded-md border border-line px-2 text-xs font-medium text-ink transition-colors hover:border-ink/30 hover:bg-paper dark:border-white/15 dark:text-stone-200 dark:hover:bg-white/10"
+                            >
+                              <Sparkles aria-hidden className="size-3.5" />
+                              Résumé IA
+                              <span className="sr-only"> des releases de {dependency.name}</span>
+                            </button>
+                          )}
                         {dependency.vulnerabilities.length > 0 && (
                           <a
                             href={`#failles-${dependency.name}`}
@@ -245,7 +263,11 @@ export default function AnalysisResults({ result }: Props) {
 
       <VulnerabilityList dependencies={dependencies} />
 
-      <DependencyPanel dependency={selected} onClose={() => setSelected(null)} />
+      <DependencyPanel
+        dependency={selected}
+        projectUuid={projectUuid}
+        onClose={() => setSelected(null)}
+      />
     </section>
   )
 }

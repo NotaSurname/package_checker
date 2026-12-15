@@ -24,6 +24,10 @@ export interface ApiDefinition {
     update: typeof routes['projects.update']
     destroy: typeof routes['projects.destroy']
   }
+  releases: {
+    index: typeof routes['releases.index']
+    summarize: typeof routes['releases.summarize']
+  }
   account: {
     show: typeof routes['account.show']
     password: typeof routes['account.password']

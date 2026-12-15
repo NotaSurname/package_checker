@@ -3,9 +3,11 @@ import type { AnalyzedDependencyData } from '~/types'
 import Modal from '~/ui/components/modal'
 import StatusBadge from '~/ui/components/status_badge'
 import VulnerabilityItems from '~/ui/components/section/analyze/vulnerability_items'
+import ReleaseList from '~/ui/components/section/analyze/release_list'
 
 type Props = {
   dependency: AnalyzedDependencyData | null
+  projectUuid?: string
   onClose: () => void
 }
 
@@ -41,7 +43,7 @@ function toRepositoryUrl(raw: string | null) {
   return url.startsWith('https://') ? url : null
 }
 
-export default function DependencyPanel({ dependency, onClose }: Props) {
+export default function DependencyPanel({ dependency, projectUuid, onClose }: Props) {
   const repositoryUrl = toRepositoryUrl(dependency?.repositoryUrl ?? null)
 
   return (
@@ -67,6 +69,29 @@ export default function DependencyPanel({ dependency, onClose }: Props) {
             <dt className="text-muted dark:text-stone-400">Type</dt>
             <dd className="font-mono">{dependency.isDev ? 'devDependencies' : 'dependencies'}</dd>
           </dl>
+
+          <section aria-labelledby="panel-releases" className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1">
+              <h3 id="panel-releases" className="font-bold tracking-tight">
+                Releases depuis ta version
+              </h3>
+              <p className="text-sm text-muted dark:text-stone-400">
+                « Résumer avec l’IA » résume une release : changements cassants, action recommandée
+                et effort.
+              </p>
+            </div>
+            {projectUuid && dependency.packageUuid ? (
+              <ReleaseList
+                key={dependency.packageUuid}
+                projectUuid={projectUuid}
+                packageUuid={dependency.packageUuid}
+              />
+            ) : (
+              <p className="text-sm text-muted dark:text-stone-400">
+                Enregistre ce package.json comme projet pour voir les releases et leur résumé IA.
+              </p>
+            )}
+          </section>
 
           {dependency.deprecatedMessage && (
             <p className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-900 dark:text-amber-200">
@@ -126,15 +151,6 @@ export default function DependencyPanel({ dependency, onClose }: Props) {
                   : 'Pas de vérification possible sans version installée.'}
               </p>
             )}
-          </section>
-
-          <section aria-labelledby="panel-releases" className="flex flex-col gap-2">
-            <h3 id="panel-releases" className="font-bold tracking-tight">
-              Releases et résumé IA
-            </h3>
-            <p className="text-sm text-muted dark:text-stone-400">
-              Changelog et résumé indisponibles pour le moment.
-            </p>
           </section>
         </div>
       )}
