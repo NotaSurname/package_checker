@@ -2,6 +2,7 @@ import { useRef, useState, type ChangeEvent, type DragEvent } from 'react'
 import { FileJson, Upload } from 'lucide-react'
 import Button from '~/ui/components/button'
 import Textarea from '~/ui/components/textarea'
+import useTranslation from '~/hooks/use_translation'
 
 type Props = {
   value: string
@@ -36,28 +37,29 @@ const isStringRecord = (value: unknown) =>
 /**
  * Mêmes règles que `packageJsonRule` (app/validators/analysis.ts), pour signaler
  * un fichier invalide dès l'import au lieu d'attendre l'envoi du formulaire.
+ * Renvoie la clé de traduction de l'erreur.
  */
-function validatePackageJson(content: string): string | null {
+function validatePackageJson(content: string): { key: string; count?: number } | null {
   let parsed: unknown
   try {
     parsed = JSON.parse(content)
   } catch {
-    return 'Ce contenu n’est pas un JSON valide. Vérifie qu’il s’agit bien d’un package.json complet.'
+    return { key: 'package_field.invalid_json' }
   }
   if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
-    return 'Ce contenu n’est pas un JSON valide. Vérifie qu’il s’agit bien d’un package.json complet.'
+    return { key: 'package_field.invalid_json' }
   }
 
   const { dependencies = {}, devDependencies = {} } = parsed as Record<string, unknown>
   if (!isStringRecord(dependencies) || !isStringRecord(devDependencies)) {
-    return 'Les champs dependencies et devDependencies sont mal formés.'
+    return { key: 'package_field.invalid_dependencies' }
   }
 
   const count =
     Object.keys(dependencies as object).length + Object.keys(devDependencies as object).length
-  if (count === 0) return 'Ce package.json ne contient aucune dépendance à analyser.'
+  if (count === 0) return { key: 'package_field.no_dependencies' }
   if (count > LIMITS.dependencies) {
-    return `Ce package.json contient ${count} dépendances, la limite est de ${LIMITS.dependencies}.`
+    return { key: 'package_field.too_many_dependencies', count }
   }
   return null
 }
@@ -71,30 +73,34 @@ export default function PackageJsonField({
   required = true,
   disabled = false,
 }: Props) {
+  const { t } = useTranslation()
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [isDragging, setIsDragging] = useState(false)
+
+  const reportInvalid = (content: string) => {
+    const invalid = validatePackageJson(content)
+    if (invalid) onError(t(invalid.key, { count: invalid.count ?? 0, max: LIMITS.dependencies }))
+  }
 
   const loadFile = async (file: File | undefined) => {
     if (!file) return
     if (file.size > LIMITS.contentBytes) {
-      onError('Ce fichier dépasse 100 Ko. Vérifie qu’il s’agit bien d’un package.json.')
+      onError(t('analyze.file_too_large'))
       return
     }
     if (!file.name.endsWith('.json')) {
-      onError(`« ${file.name} » n’est pas un fichier .json. Importe le package.json de ton projet.`)
+      onError(t('package_field.not_json_file', { name: file.name }))
       return
     }
 
     const content = await file.text()
     onChange(content)
-    const message = validatePackageJson(content)
-    if (message) onError(message)
+    reportInvalid(content)
   }
 
   const handleBlur = () => {
     if (!value.trim()) return
-    const message = validatePackageJson(value)
-    if (message) onError(message)
+    reportInvalid(value)
   }
 
   const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -119,7 +125,7 @@ export default function PackageJsonField({
           disabled={disabled}
         >
           <Upload />
-          Importer un fichier
+          {t('analyze.import_file')}
         </Button>
       </div>
 
@@ -134,13 +140,13 @@ export default function PackageJsonField({
       >
         <Textarea
           id="content"
-          labelPlaceholder="Contenu du package.json"
+          labelPlaceholder={t('analyze.content_label')}
           placeholder={PLACEHOLDER}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onBlur={handleBlur}
           error={error}
-          hint="Tu peux aussi déposer le fichier ici. 100 Ko et 200 dépendances au maximum."
+          hint={t('analyze.content_hint')}
           required={required}
           rows={rows}
           className="font-mono text-sm leading-6"
@@ -151,7 +157,7 @@ export default function PackageJsonField({
             className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-center gap-2 font-semibold text-ink dark:text-white"
           >
             <FileJson className="size-5" />
-            Dépose ton package.json
+            {t('analyze.drop_here')}
           </p>
         )}
       </div>

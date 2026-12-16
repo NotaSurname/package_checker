@@ -5,12 +5,14 @@ import type { InertiaProps } from '~/types'
 import Button from '~/ui/components/button'
 import Input from '~/ui/components/input'
 import PackageJsonField from '~/ui/components/package_json_field'
+import useTranslation from '~/hooks/use_translation'
 
 type Props = InertiaProps<{ project: { uuid: string; name: string } }>
 
 const LIMITS = { name: 100 }
 
 export default function ProjectEdit({ project }: Props) {
+  const { t } = useTranslation()
   const { data, setData, post, processing, errors, setError, clearErrors } = useForm({
     name: project.name,
     content: '',
@@ -23,17 +25,14 @@ export default function ProjectEdit({ project }: Props) {
 
   return (
     <>
-      <Head title={`Modifier ${project.name}`} />
+      <Head title={t('projects.edit.head_title', { name: project.name })} />
 
       <div className="flex max-w-3xl flex-col gap-8">
         <div className="flex flex-col gap-2">
           <h1 className="text-3xl font-extrabold tracking-tight text-ink dark:text-white">
-            Modifier le projet
+            {t('projects.edit.title')}
           </h1>
-          <p className="text-muted dark:text-stone-400">
-            Importe un nouveau package.json pour remplacer la liste des dépendances et relancer
-            l’analyse. Laisse le champ vide pour seulement renommer le projet.
-          </p>
+          <p className="text-muted dark:text-stone-400">{t('projects.edit.intro')}</p>
         </div>
 
         <form
@@ -45,7 +44,7 @@ export default function ProjectEdit({ project }: Props) {
           <Input
             id="name"
             type="text"
-            labelPlaceholder="Nom du projet"
+            labelPlaceholder={t('projects.create.name_label')}
             autoComplete="off"
             value={data.name}
             onChange={(e) => {
@@ -71,18 +70,18 @@ export default function ProjectEdit({ project }: Props) {
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-end">
             {processing && data.content.trim() && (
               <p role="status" className="text-sm text-muted sm:mr-auto dark:text-stone-400">
-                On interroge npm et OSV.dev pour chaque dépendance, cela prend quelques secondes.
+                {t('projects.create.scanning')}
               </p>
             )}
             <Button variant="secondary" route="projects.show" routeParams={{ uuid: project.uuid }}>
-              Annuler
+              {t('common.cancel')}
             </Button>
             <Button type="submit" disabled={processing || !data.name.trim()}>
               {processing
-                ? 'Enregistrement…'
+                ? t('common.saving')
                 : data.content.trim()
-                  ? 'Remplacer et analyser'
-                  : 'Enregistrer'}
+                  ? t('projects.edit.submit_replace')
+                  : t('projects.edit.submit_save')}
             </Button>
           </div>
         </form>

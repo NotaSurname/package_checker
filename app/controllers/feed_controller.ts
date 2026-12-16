@@ -49,12 +49,12 @@ export default class FeedController {
     return response.redirect().back()
   }
 
-  async markAllRead({ response, auth, session }: HttpContext) {
+  async markAllRead({ response, auth, session, i18n }: HttpContext) {
     await ownedEvents(auth.getUserOrFail().uuid)
       .whereNull('readAt')
       .update({ read_at: DateTime.now().toSQL() })
 
-    session.flash('success', 'Tous les événements sont marqués comme lus.')
+    session.flash('success', i18n.t('flash.feed.all_read'))
     return response.redirect().back()
   }
 }

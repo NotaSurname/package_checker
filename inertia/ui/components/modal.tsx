@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import useTranslation from '~/hooks/use_translation'
 
 type Props = {
   isOpen: boolean
@@ -30,6 +31,7 @@ export default function Modal({
   footer,
   position = 'center',
 }: Props) {
+  const { t } = useTranslation()
   const dialogRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -58,7 +60,7 @@ export default function Modal({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Fermer"
+          aria-label={t('common.close')}
           className="-mr-2 flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted transition-colors hover:bg-ink/5 hover:text-ink dark:text-stone-400 dark:hover:bg-white/10 dark:hover:text-white"
         >
           <X className="size-5" />

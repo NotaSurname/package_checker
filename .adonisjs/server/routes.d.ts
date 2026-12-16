@@ -25,6 +25,7 @@ export type ScannedRoutes = {
     'feed.read_all': { paramsTuple?: []; params?: {} }
     'feed.read': { paramsTuple: [ParamValue]; params: {'uuid': ParamValue} }
     'account.show': { paramsTuple?: []; params?: {} }
+    'account.profile': { paramsTuple?: []; params?: {} }
     'account.password': { paramsTuple?: []; params?: {} }
     'account.destroy': { paramsTuple?: []; params?: {} }
     'logout': { paramsTuple?: []; params?: {} }
@@ -65,6 +66,7 @@ export type ScannedRoutes = {
     'releases.summarize': { paramsTuple: [ParamValue,ParamValue]; params: {'uuid': ParamValue,'releaseUuid': ParamValue} }
     'feed.read_all': { paramsTuple?: []; params?: {} }
     'feed.read': { paramsTuple: [ParamValue]; params: {'uuid': ParamValue} }
+    'account.profile': { paramsTuple?: []; params?: {} }
     'account.password': { paramsTuple?: []; params?: {} }
     'logout': { paramsTuple?: []; params?: {} }
   }

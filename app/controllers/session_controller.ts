@@ -10,7 +10,7 @@ export default class SessionController {
     return inertia.render('auth/login', {})
   }
 
-  async store({ request, response, auth, session }: HttpContext) {
+  async store({ request, response, auth, session, i18n }: HttpContext) {
     const { email, password } = await request.validateUsing(loginValidator)
 
     const loginLimiter = limiter.use({
@@ -29,7 +29,7 @@ export default class SessionController {
       if (error) {
         session.flash(
           'error',
-          `Trop de tentatives. Réessaie dans ${error.response.availableIn} secondes.`
+          i18n.t('flash.login.too_many_attempts', { seconds: error.response.availableIn })
         )
         return response.redirect().back()
       }
@@ -38,7 +38,7 @@ export default class SessionController {
     } catch (error) {
       if (!(error instanceof errors.E_INVALID_CREDENTIALS)) throw error
 
-      session.flash('error', 'Email ou mot de passe incorrect.')
+      session.flash('error', i18n.t('flash.login.invalid_credentials'))
       return response.redirect().back()
     }
 

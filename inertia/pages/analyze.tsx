@@ -2,6 +2,7 @@ import { type FormEvent } from 'react'
 import { Head, router, useForm, usePage } from '@inertiajs/react'
 import DemoLayout from '~/layouts/demo'
 import type { AnalysisData, InertiaProps } from '~/types'
+import useTranslation from '~/hooks/use_translation'
 import Button from '~/ui/components/button'
 import PackageJsonField, { PENDING_PACKAGE_JSON_KEY } from '~/ui/components/package_json_field'
 import AnalysisResults from '~/ui/components/section/analyze/analysis_results'
@@ -29,6 +30,7 @@ const SAMPLE = `{
 
 export default function Analyze({ result }: Props) {
   const { props } = usePage()
+  const { t } = useTranslation()
   const { data, setData, post, processing, errors, setError, clearErrors } = useForm({
     content: '',
   })
@@ -47,17 +49,14 @@ export default function Analyze({ result }: Props) {
 
   return (
     <>
-      <Head title="Analyser un package.json" />
+      <Head title={t('analyze.title')} />
 
       <div className="flex flex-col gap-10">
         <div className="flex max-w-2xl flex-col gap-2">
           <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl dark:text-white">
-            Analyser un package.json
+            {t('analyze.title')}
           </h1>
-          <p className="text-muted dark:text-stone-400">
-            Colle le contenu de ton package.json ou dépose le fichier. Rien n’est enregistré et
-            aucun compte n’est nécessaire.
-          </p>
+          <p className="text-muted dark:text-stone-400">{t('analyze.intro')}</p>
         </div>
 
         {props.user && (
@@ -65,12 +64,9 @@ export default function Analyze({ result }: Props) {
             role="status"
             className="flex flex-col items-start gap-3 rounded-xl border border-line bg-white p-4 sm:flex-row sm:items-center sm:justify-between dark:border-white/10 dark:bg-white/5"
           >
-            <p className="text-sm text-ink dark:text-stone-200">
-              Tu es connecté : cette analyse ne sera pas enregistrée. Crée un projet pour la
-              retrouver et la suivre dans le temps.
-            </p>
+            <p className="text-sm text-ink dark:text-stone-200">{t('analyze.logged_in_note')}</p>
             <Button route="projects.create" variant="secondary" size="sm">
-              Nouveau projet
+              {t('common.new_project')}
             </Button>
           </div>
         )}
@@ -102,11 +98,11 @@ export default function Analyze({ result }: Props) {
               }}
               disabled={processing}
             >
-              Utiliser un exemple
+              {t('analyze.use_sample')}
             </Button>
 
             <Button type="submit" disabled={processing || !data.content.trim()}>
-              {processing ? 'Analyse en cours…' : 'Analyser'}
+              {processing ? t('analyze.submitting') : t('analyze.submit')}
             </Button>
           </div>
         </form>
@@ -119,30 +115,27 @@ export default function Analyze({ result }: Props) {
 
             <div className="flex flex-col items-start gap-4 rounded-2xl bg-ink p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8 dark:bg-stone-100 dark:text-neutral-950">
               <div className="flex flex-col gap-1">
-                <p className="text-lg font-bold">Suis ce projet dans le temps</p>
+                <p className="text-lg font-bold">{t('analyze.cta_title')}</p>
                 <p className="text-white/75 dark:text-neutral-950/75">
-                  {props.user
-                    ? 'Enregistre ce package.json comme projet pour être alerté des nouvelles failles.'
-                    : 'Crée un compte pour enregistrer ce projet et être alerté des nouvelles failles.'}
+                  {props.user ? t('analyze.cta_text_user') : t('analyze.cta_text')}
                 </p>
               </div>
               {props.user ? (
                 <Button variant="inverse" onClick={saveAsProject} disabled={!data.content.trim()}>
-                  Enregistrer comme projet
+                  {t('analyze.save_as_project')}
                 </Button>
               ) : (
                 <Button route="signup" variant="inverse">
-                  Créer un compte
+                  {t('common.signup')}
                 </Button>
               )}
             </div>
           </>
         ) : (
           <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-line p-10 text-center dark:border-white/15">
-            <p className="font-semibold text-ink dark:text-white">Aucune analyse pour l’instant</p>
+            <p className="font-semibold text-ink dark:text-white">{t('analyze.empty_title')}</p>
             <p className="max-w-sm text-sm text-muted dark:text-stone-400">
-              Lance une analyse pour voir le score de santé et la liste de tes dépendances, triée
-              par urgence.
+              {t('analyze.empty_text')}
             </p>
           </div>
         )}

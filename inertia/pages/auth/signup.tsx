@@ -5,37 +5,38 @@ import AuthLayout from '~/layouts/auth'
 import Input from '~/ui/components/input'
 import Button from '~/ui/components/button'
 import FormAlert from '~/ui/components/form_alert'
+import useTranslation from '~/hooks/use_translation'
 
 const FIELDS = [
   {
     name: 'fullName',
-    label: 'Nom (facultatif)',
+    label: 'signup.full_name',
     type: 'text',
-    placeholder: 'Ada Lovelace',
+    placeholder: 'signup.full_name_placeholder',
     autoComplete: 'name',
     required: false,
   },
   {
     name: 'email',
-    label: 'Email',
+    label: 'signup.email',
     type: 'email',
-    placeholder: 'toi@exemple.com',
+    placeholder: 'signup.email_placeholder',
     autoComplete: 'email',
     required: true,
   },
   {
     name: 'password',
-    label: 'Mot de passe',
+    label: 'signup.password',
     type: 'password',
-    placeholder: '8 caractères minimum',
+    placeholder: 'signup.password_placeholder',
     autoComplete: 'new-password',
     required: true,
   },
   {
     name: 'passwordConfirmation',
-    label: 'Confirme le mot de passe',
+    label: 'signup.password_confirmation',
     type: 'password',
-    placeholder: '••••••••',
+    placeholder: null,
     autoComplete: 'new-password',
     required: true,
   },
@@ -43,6 +44,7 @@ const FIELDS = [
 
 export default function Signup() {
   const { flash } = usePage()
+  const { t } = useTranslation()
 
   const { data, setData, post, processing, errors, clearErrors, reset } = useForm({
     fullName: '',
@@ -58,15 +60,13 @@ export default function Signup() {
 
   return (
     <>
-      <Head title="Créer un compte" />
+      <Head title={t('signup.title')} />
 
       <div className="mb-8 flex flex-col gap-2">
         <h1 className="text-3xl font-extrabold tracking-tight text-ink dark:text-white">
-          Créer un compte
+          {t('signup.title')}
         </h1>
-        <p className="text-muted dark:text-stone-400">
-          Suis tes projets et sois alerté des nouvelles failles.
-        </p>
+        <p className="text-muted dark:text-stone-400">{t('signup.subtitle')}</p>
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
@@ -77,8 +77,8 @@ export default function Signup() {
             key={name}
             id={name}
             type={type}
-            labelPlaceholder={label}
-            placeholder={placeholder}
+            labelPlaceholder={t(label)}
+            placeholder={placeholder ? t(placeholder) : '••••••••'}
             autoComplete={autoComplete}
             value={data[name]}
             onChange={(e) => {
@@ -91,17 +91,17 @@ export default function Signup() {
         ))}
 
         <Button type="submit" fullWidth disabled={processing} className="mt-2">
-          {processing ? 'Création…' : 'Créer mon compte'}
+          {processing ? t('signup.submitting') : t('signup.submit')}
         </Button>
       </form>
 
       <p className="mt-8 text-sm text-muted dark:text-stone-400">
-        Déjà un compte ?{' '}
+        {t('signup.has_account')}{' '}
         <Link
           route="login"
           className="rounded font-semibold text-ink underline underline-offset-4 dark:text-white"
         >
-          Se connecter
+          {t('common.login')}
         </Link>
       </p>
     </>

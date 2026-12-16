@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Sparkles } from 'lucide-react'
 import type { Effort, ReleaseData } from '~/types'
 import Button from '~/ui/components/button'
+import useTranslation from '~/hooks/use_translation'
 
 type Props = {
   projectUuid: string
@@ -12,14 +13,6 @@ type State =
   | { status: 'loading' }
   | { status: 'error' }
   | { status: 'ready'; available: boolean; releases: ReleaseData[] }
-
-const DATE_FORMAT = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium' })
-
-const EFFORT_LABELS: Record<Effort, string> = {
-  low: 'Effort faible',
-  medium: 'Effort moyen',
-  high: 'Effort élevé',
-}
 
 const EFFORT_STYLES: Record<Effort, string> = {
   low: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
@@ -33,6 +26,7 @@ function getXsrfToken() {
 }
 
 function ReleaseItem({ release, projectUuid }: { release: ReleaseData; projectUuid: string }) {
+  const { t, locale } = useTranslation()
   const [summary, setSummary] = useState(release.summary)
   const [isSummarizing, setIsSummarizing] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -46,10 +40,10 @@ function ReleaseItem({ release, projectUuid }: { release: ReleaseData; projectUu
         headers: { 'accept': 'application/json', 'x-xsrf-token': getXsrfToken() },
       })
       const body = await response.json()
-      if (!response.ok) setError(body.message ?? 'Résumé indisponible pour le moment.')
+      if (!response.ok) setError(body.message ?? t('releases.summary_unavailable'))
       else setSummary(body)
     } catch {
-      setError('Impossible de joindre le serveur. Vérifie ta connexion.')
+      setError(t('errors.network'))
     } finally {
       setIsSummarizing(false)
     }
@@ -61,12 +55,14 @@ function ReleaseItem({ release, projectUuid }: { release: ReleaseData; projectUu
         <span className="font-mono font-medium">{release.version}</span>
         {release.isMajor && (
           <span className="rounded-md bg-violet-500/10 px-2 py-0.5 text-xs font-semibold text-violet-700 dark:text-violet-300">
-            Version majeure
+            {t('releases.major')}
           </span>
         )}
         {release.publishedAt && (
           <span className="text-sm text-muted dark:text-stone-400">
-            {DATE_FORMAT.format(new Date(release.publishedAt))}
+            {new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(
+              new Date(release.publishedAt)
+            )}
           </span>
         )}
       </div>
@@ -76,7 +72,7 @@ function ReleaseItem({ release, projectUuid }: { release: ReleaseData; projectUu
           <p>{summary.summary}</p>
           {summary.breakingChanges && (
             <p>
-              <strong className="font-semibold">Changements cassants : </strong>
+              <strong className="font-semibold">{t('releases.breaking')}</strong>
               {summary.breakingChanges}
             </p>
           )}
@@ -85,12 +81,10 @@ function ReleaseItem({ release, projectUuid }: { release: ReleaseData; projectUu
             <span
               className={`rounded-md px-2 py-0.5 text-xs font-semibold ${EFFORT_STYLES[summary.effort]}`}
             >
-              {EFFORT_LABELS[summary.effort]}
+              {t(`releases.effort.${summary.effort}`)}
             </span>
           </p>
-          <p className="text-xs text-muted dark:text-stone-400">
-            Résumé généré par IA à partir du changelog, à vérifier avant de migrer.
-          </p>
+          <p className="text-xs text-muted dark:text-stone-400">{t('releases.ai_disclaimer')}</p>
         </div>
       ) : (
         release.changelog && (
@@ -98,7 +92,7 @@ function ReleaseItem({ release, projectUuid }: { release: ReleaseData; projectUu
             <div>
               <Button variant="secondary" size="sm" onClick={summarize} disabled={isSummarizing}>
                 <Sparkles />
-                {isSummarizing ? 'Résumé en cours…' : 'Résumer avec l’IA'}
+                {isSummarizing ? t('releases.summarizing') : t('releases.summarize')}
               </Button>
             </div>
             {error && (
@@ -113,7 +107,7 @@ function ReleaseItem({ release, projectUuid }: { release: ReleaseData; projectUu
       {release.changelog ? (
         <details className="group text-sm">
           <summary className="w-fit cursor-pointer rounded font-medium text-muted hover:text-ink dark:text-stone-400 dark:hover:text-white">
-            Changelog complet
+            {t('releases.full_changelog')}
           </summary>
           {/* rendu en texte brut, jamais en HTML (MVP §8) */}
           <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-line p-3 font-mono text-xs leading-5 dark:border-white/10">
@@ -121,9 +115,7 @@ function ReleaseItem({ release, projectUuid }: { release: ReleaseData; projectUu
           </pre>
         </details>
       ) : (
-        <p className="text-sm text-muted dark:text-stone-400">
-          Pas de changelog pour cette release.
-        </p>
+        <p className="text-sm text-muted dark:text-stone-400">{t('releases.no_changelog')}</p>
       )}
     </li>
   )
@@ -133,6 +125,7 @@ function ReleaseItem({ release, projectUuid }: { release: ReleaseData; projectUu
  * Monté avec `key={packageUuid}` : changer de package repart d'un état de chargement neuf.
  */
 export default function ReleaseList({ projectUuid, packageUuid }: Props) {
+  const { t } = useTranslation()
   const [state, setState] = useState<State>({ status: 'loading' })
   const [attempt, setAttempt] = useState(0)
 
@@ -151,7 +144,7 @@ export default function ReleaseList({ projectUuid, packageUuid }: Props) {
   if (state.status === 'loading') {
     return (
       <div role="status" className="flex animate-pulse flex-col gap-3">
-        <span className="sr-only">Chargement des releases…</span>
+        <span className="sr-only">{t('releases.loading')}</span>
         <div className="h-5 w-32 rounded bg-line/70 dark:bg-white/10" />
         <div className="h-16 rounded bg-line/70 dark:bg-white/10" />
       </div>
@@ -161,9 +154,7 @@ export default function ReleaseList({ projectUuid, packageUuid }: Props) {
   if (state.status === 'error') {
     return (
       <div className="flex flex-col items-start gap-2">
-        <p className="text-sm text-muted dark:text-stone-400">
-          Impossible de charger les releases pour le moment.
-        </p>
+        <p className="text-sm text-muted dark:text-stone-400">{t('releases.load_error')}</p>
         <Button
           variant="secondary"
           size="sm"
@@ -172,26 +163,18 @@ export default function ReleaseList({ projectUuid, packageUuid }: Props) {
             setAttempt((value) => value + 1)
           }}
         >
-          Réessayer
+          {t('common.retry')}
         </Button>
       </div>
     )
   }
 
   if (!state.available) {
-    return (
-      <p className="text-sm text-muted dark:text-stone-400">
-        Changelog indisponible pour le moment.
-      </p>
-    )
+    return <p className="text-sm text-muted dark:text-stone-400">{t('releases.unavailable')}</p>
   }
 
   if (state.releases.length === 0) {
-    return (
-      <p className="text-sm text-muted dark:text-stone-400">
-        Aucune release publiée sur GitHub entre ta version et la dernière.
-      </p>
-    )
+    return <p className="text-sm text-muted dark:text-stone-400">{t('releases.none')}</p>
   }
 
   return (

@@ -4,23 +4,25 @@ import { FolderPlus, Plus } from 'lucide-react'
 import AppLayout from '~/layouts/app'
 import Button from '~/ui/components/button'
 import ScoreRing from '~/ui/components/score_ring'
+import useTranslation from '~/hooks/use_translation'
 
 export default function ProjectsIndex() {
   const { props } = usePage()
+  const { t } = useTranslation()
   const projects = props.projects ?? []
 
   return (
     <>
-      <Head title="Mes projets" />
+      <Head title={t('projects.title')} />
 
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-3xl font-extrabold tracking-tight text-ink dark:text-white">
-          Mes projets
+          {t('projects.title')}
         </h1>
         {projects.length > 0 && (
           <Button route="projects.create" size="sm">
             <Plus />
-            Nouveau projet
+            {t('common.new_project')}
           </Button>
         )}
       </div>
@@ -28,13 +30,12 @@ export default function ProjectsIndex() {
       {projects.length === 0 ? (
         <div className="mt-8 flex flex-col items-center gap-3 rounded-lg border border-dashed border-line p-10 text-center dark:border-white/15">
           <FolderPlus aria-hidden className="size-8 text-muted dark:text-stone-500" />
-          <p className="font-semibold text-ink dark:text-white">Aucun projet pour l’instant</p>
+          <p className="font-semibold text-ink dark:text-white">{t('projects.empty_title')}</p>
           <p className="max-w-sm text-sm text-muted dark:text-stone-400">
-            Crée ton premier projet en important son package.json. Tu verras son score de santé et
-            ses dépendances triées par urgence.
+            {t('projects.empty_text')}
           </p>
           <Button route="projects.create" className="mt-2">
-            Créer mon premier projet
+            {t('projects.create_first')}
           </Button>
         </div>
       ) : (

@@ -6,13 +6,12 @@ import type { AnalysisData, InertiaProps, ProjectData } from '~/types'
 import Button from '~/ui/components/button'
 import DeleteModal from '~/ui/components/delete_modal'
 import AnalysisResults from '~/ui/components/section/analyze/analysis_results'
+import useTranslation from '~/hooks/use_translation'
 
 type Props = InertiaProps<{ project: ProjectData; report: AnalysisData }>
 
-const DATE_FORMAT = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeStyle: 'short' })
-const TIME_FORMAT = new Intl.DateTimeFormat('fr-FR', { timeStyle: 'short' })
-
 export default function ProjectShow({ project, report }: Props) {
+  const { t, locale } = useTranslation()
   const [isRescanning, setIsRescanning] = useState(false)
   const [isDeleteOpen, setIsDeleteOpen] = useState(false)
   const [isDeleting, setIsDeleting] = useState(false)
@@ -61,13 +60,22 @@ export default function ProjectShow({ project, report }: Props) {
             </h1>
             <p role="status" aria-live="polite" className="text-sm text-muted dark:text-stone-400">
               {isRescanning
-                ? 'Analyse en cours…'
+                ? t('analyze.submitting')
                 : project.lastScannedAt
-                  ? `Dernière analyse le ${DATE_FORMAT.format(new Date(project.lastScannedAt))}`
-                  : 'Pas encore analysé'}
-              {!isRescanning && isCoolingDown && (
-                <>. Prochaine analyse possible à {TIME_FORMAT.format(nextRescanAt)}.</>
-              )}
+                  ? t('projects.show.last_scanned', {
+                      date: new Intl.DateTimeFormat(locale, {
+                        dateStyle: 'long',
+                        timeStyle: 'short',
+                      }).format(new Date(project.lastScannedAt)),
+                    })
+                  : t('projects.show.not_scanned')}
+              {!isRescanning &&
+                isCoolingDown &&
+                t('projects.show.next_rescan', {
+                  time: new Intl.DateTimeFormat(locale, { timeStyle: 'short' }).format(
+                    nextRescanAt
+                  ),
+                })}
             </p>
           </div>
 
@@ -79,7 +87,7 @@ export default function ProjectShow({ project, report }: Props) {
               disabled={isRescanning || isCoolingDown}
             >
               <RefreshCw className={isRescanning ? 'animate-spin' : ''} />
-              {isRescanning ? 'Analyse…' : 'Relancer l’analyse'}
+              {isRescanning ? t('projects.show.rescanning') : t('projects.show.rescan')}
             </Button>
             <Button
               variant="secondary"
@@ -88,19 +96,18 @@ export default function ProjectShow({ project, report }: Props) {
               routeParams={{ uuid: project.uuid }}
             >
               <FileUp />
-              Mettre à jour le package.json
+              {t('projects.show.update_package')}
             </Button>
             <Button variant="ghost" size="sm" onClick={() => setIsDeleteOpen(true)}>
               <Trash2 />
-              Supprimer
+              {t('projects.show.delete')}
             </Button>
           </div>
         </div>
 
         {report.dependencies.length === 0 ? (
           <div className="rounded-lg border border-dashed border-line p-10 text-center text-muted dark:border-white/15 dark:text-stone-400">
-            Ce projet n’a aucune dépendance enregistrée. Mets à jour son package.json pour
-            l’analyser.
+            {t('projects.show.no_dependencies')}
           </div>
         ) : (
           <AnalysisResults result={report} projectUuid={project.uuid} />

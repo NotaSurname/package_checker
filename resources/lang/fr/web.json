@@ -8,7 +8,13 @@
     "analyze_package": "Analyser un package.json",
     "open_menu": "Ouvrir le menu",
     "close_menu": "Fermer le menu",
-    "data_sources": "Données issues du registre npm, d’OSV.dev et de GitHub."
+    "data_sources": "Données issues du registre npm, d’OSV.dev et de GitHub.",
+    "new_project": "Nouveau projet",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "retry": "Réessayer",
+    "saving": "Enregistrement…",
+    "new_tab": "(nouvel onglet)"
   },
   "errors": {
     "http_403": "Tu n’as pas accès à cette ressource.",
@@ -29,11 +35,15 @@
   "theme": {
     "toggle": "Basculer le thème clair/sombre",
     "to_light": "Passer en thème clair",
-    "to_dark": "Passer en thème sombre"
+    "to_dark": "Passer en thème sombre",
+    "label": "Thème",
+    "light": "Clair",
+    "dark": "Sombre"
   },
   "locale": {
     "switch": "Switch to English",
-    "short": "EN"
+    "short": "EN",
+    "label": "Langue"
   },
   "status": {
     "vulnerable": "Vulnérable",
@@ -58,7 +68,13 @@
   "app_layout": {
     "main_nav": "Navigation principale",
     "projects": "Mes projets",
-    "logout": "Se déconnecter"
+    "logout": "Se déconnecter",
+    "feed": "Ce qui a changé",
+    "unread": "{count, plural, one {non lu} other {non lus}}",
+    "projects_heading": "Projets",
+    "no_projects": "Aucun projet",
+    "score": "score",
+    "account": "Mon compte"
   },
   "auth_layout": {
     "tagline": "Tes projets vérifiés chaque jour. Tu es prévenu quand quelque chose change.",
@@ -95,7 +111,32 @@
   "projects": {
     "title": "Mes projets",
     "empty_title": "Aucun projet pour l’instant",
-    "empty_text": "L’enregistrement de projets arrive bientôt. En attendant, tu peux analyser un package.json ponctuellement."
+    "empty_text": "Crée ton premier projet en important son package.json. Tu verras son score de santé et ses dépendances triées par urgence.",
+    "create_first": "Créer mon premier projet",
+    "create": {
+      "intro": "Donne un nom à ton projet et importe son package.json. L’analyse démarre dès que tu valides.",
+      "name_label": "Nom du projet",
+      "name_placeholder": "mon-api",
+      "scanning": "On interroge npm et OSV.dev pour chaque dépendance, cela prend quelques secondes.",
+      "submit": "Créer et analyser"
+    },
+    "edit": {
+      "head_title": "Modifier {name}",
+      "title": "Modifier le projet",
+      "intro": "Importe un nouveau package.json pour remplacer la liste des dépendances et relancer l’analyse. Laisse le champ vide pour seulement renommer le projet.",
+      "submit_replace": "Remplacer et analyser",
+      "submit_save": "Enregistrer"
+    },
+    "show": {
+      "last_scanned": "Dernière analyse le {date}",
+      "not_scanned": "Pas encore analysé",
+      "next_rescan": ". Prochaine analyse possible à {time}.",
+      "rescanning": "Analyse…",
+      "rescan": "Relancer l’analyse",
+      "update_package": "Mettre à jour le package.json",
+      "delete": "Supprimer",
+      "no_dependencies": "Ce projet n’a aucune dépendance enregistrée. Mets à jour son package.json pour l’analyser."
+    }
   },
   "analyze": {
     "title": "Analyser un package.json",
@@ -112,7 +153,10 @@
     "cta_text": "Crée un compte pour enregistrer ce projet et être alerté des nouvelles failles.",
     "empty_title": "Aucune analyse pour l’instant",
     "empty_text": "Lance une analyse pour voir le score de santé et la liste de tes dépendances, triée par urgence.",
-    "loading": "Analyse en cours. On interroge le registre npm et OSV.dev pour chaque dépendance, cela prend quelques secondes."
+    "loading": "Analyse en cours. On interroge le registre npm et OSV.dev pour chaque dépendance, cela prend quelques secondes.",
+    "logged_in_note": "Tu es connecté : cette analyse ne sera pas enregistrée. Crée un projet pour la retrouver et la suivre dans le temps.",
+    "cta_text_user": "Enregistre ce package.json comme projet pour être alerté des nouvelles failles.",
+    "save_as_project": "Enregistrer comme projet"
   },
   "results": {
     "verdict_good": "Ton projet est en bonne santé.",
@@ -137,7 +181,13 @@
     "vulnerabilities_title": "Failles connues",
     "osv_link": "(sur OSV.dev, nouvel onglet)",
     "fixed_in": "Corrigée en <mono>{version}</mono>",
-    "no_fix": "Aucune version corrigée connue pour l’instant."
+    "no_fix": "Aucune version corrigée connue pour l’instant.",
+    "hint_project": "Clique sur un package pour voir ses failles, ses releases et leur résumé IA.",
+    "hint": "Clique sur un package pour voir son détail.",
+    "unsupported_why": "Pourquoi non supportée ?",
+    "unsupported_tooltip": "Sans lockfile, la version installée est déduite de la plage semver. Une source git, un fichier local, une URL ou un alias npm: ne peut pas être analysé et ne compte pas dans le score.",
+    "ai_summary": "Résumé IA",
+    "ai_summary_sr": " des releases de {name}"
   },
   "landing": {
     "title": "Veille de dépendances npm",
@@ -256,5 +306,100 @@
       "github": "Code source sur GitHub",
       "copyright": "© {year} package_checker. Données : registre npm, OSV.dev, GitHub."
     }
+  },
+  "package_field": {
+    "invalid_json": "Ce contenu n’est pas un JSON valide. Vérifie qu’il s’agit bien d’un package.json complet.",
+    "invalid_dependencies": "Les champs dependencies et devDependencies sont mal formés.",
+    "no_dependencies": "Ce package.json ne contient aucune dépendance à analyser.",
+    "too_many_dependencies": "Ce package.json contient {count} dépendances, la limite est de {max}.",
+    "not_json_file": "« {name} » n’est pas un fichier .json. Importe le package.json de ton projet."
+  },
+  "account": {
+    "title": "Mon compte",
+    "connected_as": "Connecté avec <strong>{email}</strong>",
+    "profile_title": "Profil",
+    "full_name": "Nom complet",
+    "full_name_placeholder": "Ada Lovelace",
+    "full_name_hint": "Laisse vide pour ne pas afficher de nom.",
+    "profile_submit": "Enregistrer",
+    "change_password": "Changer de mot de passe",
+    "current_password": "Mot de passe actuel",
+    "new_password": "Nouveau mot de passe",
+    "new_password_hint": "8 caractères minimum.",
+    "confirm_new_password": "Confirme le nouveau mot de passe",
+    "submit": "Changer le mot de passe",
+    "delete_title": "Supprimer mon compte",
+    "delete_text": "Ton compte, tous tes projets et leur historique sont supprimés définitivement.",
+    "delete_password": "Confirme avec ton mot de passe"
+  },
+  "delete_modal": {
+    "deleting": "Suppression…",
+    "project": {
+      "title": "Supprimer le projet « {name} » ?",
+      "description": "Ses dépendances et son historique d’événements seront supprimés. Cette action est définitive.",
+      "confirm": "Supprimer le projet"
+    },
+    "account": {
+      "title": "Supprimer ton compte ?",
+      "description": "Ton compte, tous tes projets et leur historique seront supprimés définitivement. Cette action est irréversible.",
+      "confirm": "Supprimer mon compte"
+    }
+  },
+  "feed": {
+    "title": "Ce qui a changé",
+    "description": "Nouvelles failles, versions majeures et dépréciations de tous tes projets.",
+    "mark_all_read": "Tout marquer comme lu",
+    "empty_title": "Rien de nouveau pour l’instant",
+    "empty_text": "Tes projets sont vérifiés chaque jour. Les changements qui les concernent apparaîtront ici.",
+    "unread": "Non lu :",
+    "mark_read": "Marquer comme lu",
+    "pagination": "Pagination",
+    "newer": "Plus récents",
+    "older": "Plus anciens",
+    "page": "Page {current} sur {last}",
+    "new_cve_title": "Nouvelle faille sur {name}",
+    "new_cve_detail": "{id}, {severity}. {summary}",
+    "fixed_in": " Corrigée en {version}.",
+    "new_major_title": "{name} {version} est sortie",
+    "new_major_detail": "Nouvelle version majeure : vérifie les changements cassants avant de migrer.",
+    "deprecated_title": "{name} est déprécié",
+    "deprecated_detail": "Le package n’est plus maintenu."
+  },
+  "panel": {
+    "installed_version": "Version installée",
+    "latest_version": "Dernière version",
+    "last_published": "Dernière publication",
+    "type": "Type",
+    "releases_title": "Releases depuis ta version",
+    "releases_hint": "« Résumer avec l’IA » résume une release : changements cassants, action recommandée et effort.",
+    "releases_need_project": "Enregistre ce package.json comme projet pour voir les releases et leur résumé IA.",
+    "unsupported": "Cette dépendance ne pointe pas vers une version du registre npm (source git, fichier local, URL ou alias). Elle ne peut pas être analysée et ne compte pas dans le score.",
+    "error": "Les données de ce package n’ont pas pu être récupérées. Relance l’analyse dans quelques minutes.",
+    "npm_page": "Page npm",
+    "repository": "Dépôt du code",
+    "no_vulnerabilities": "Aucune faille connue pour la version {version}.",
+    "no_version": "Pas de vérification possible sans version installée."
+  },
+  "releases": {
+    "major": "Version majeure",
+    "breaking": "Changements cassants : ",
+    "effort": {
+      "low": "Effort faible",
+      "medium": "Effort moyen",
+      "high": "Effort élevé"
+    },
+    "ai_disclaimer": "Résumé généré par IA à partir du changelog, à vérifier avant de migrer.",
+    "summarizing": "Résumé en cours…",
+    "summarize": "Résumer avec l’IA",
+    "summary_unavailable": "Résumé indisponible pour le moment.",
+    "full_changelog": "Changelog complet",
+    "no_changelog": "Pas de changelog pour cette release.",
+    "loading": "Chargement des releases…",
+    "load_error": "Impossible de charger les releases pour le moment.",
+    "unavailable": "Changelog indisponible pour le moment.",
+    "none": "Aucune release publiée sur GitHub entre ta version et la dernière."
+  },
+  "preferences": {
+    "title": "Préférences"
   }
 }

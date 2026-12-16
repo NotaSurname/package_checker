@@ -1,4 +1,5 @@
 import { Head } from '@inertiajs/react'
+import useTranslation from '~/hooks/use_translation'
 import FlashToasts from '~/ui/components/flash_toasts'
 import Navbar from '~/ui/components/section/landing/navbar'
 import Hero from '~/ui/components/section/landing/hero'
@@ -10,9 +11,11 @@ import Cta from '~/ui/components/section/landing/cta'
 import Footer from '~/ui/components/section/landing/footer'
 
 export default function Home() {
+  const { t } = useTranslation()
+
   return (
     <div className="min-h-full">
-      <Head title="Veille de dépendances npm" />
+      <Head title={t('landing.title')} />
       <Navbar />
       <main>
         <Hero />

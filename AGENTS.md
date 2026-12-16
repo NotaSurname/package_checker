@@ -9,7 +9,10 @@ nouveau code, même si du code existant (généré par le starter kit) fait autr
 - **Backend** : AdonisJS 7 (TypeScript, ESM), Lucid ORM, VineJS, sessions + auth `web`.
 - **Frontend** : Inertia + React 19, Tailwind CSS v4 (plugin `@tailwindcss/vite`), `lucide-react` pour les icônes.
 - **Outils** : Prettier (`@adonisjs/prettier-config`), ESLint, `npm run typecheck`.
-- Les textes visibles par l'utilisateur, les messages flash et les messages de validation sont **en français**.
+- Le site est traduit avec `@adonisjs/i18n` (FR par défaut, EN) : aucun texte visible n'est écrit en dur.
+  Les traductions sont dans `resources/lang/{fr,en}/` : `web.json` (front), `flash.json`, `validator.json`.
+- Côté serveur : `i18n.t('flash.xxx')` depuis le `HttpContext`. Côté front : `const { t, rich } = useTranslation()`
+  (`~/hooks/use_translation`), avec les clés de `web.json` sans le préfixe `web.`.
 - Le code (noms de variables, fonctions, fichiers) est **en anglais**.
 
 ## Nommage
@@ -78,21 +81,10 @@ nouveau code, même si du code existant (généré par le starter kit) fait autr
 - Les chaînes ont toujours `.trim()` et des bornes `minLength` / `maxLength` explicites, alignées sur les colonnes de la DB.
 - Les tableaux ont `.minLength(1).maxLength(n).distinct()`.
 - Le contrôle d'unicité se fait avec `.unique(async (db, value, field) => ...)`. Pour un update, on passe l'uuid via `vine.withMetaData<{ userUuid: string }>()` et `{ meta: { userUuid } }` dans le controller.
-- Les **messages sont en français**, via `SimpleMessagesProvider`, déclaré dans une constante puis assigné :
-  ```ts
-  export const userValidatorMessages = new SimpleMessagesProvider(
-    {
-      'required': 'Le champ {{ field }} est requis.',
-      'minLength': 'Le champ {{ field }} doit contenir au moins {{ min }} caractères.',
-      'maxLength': 'Le champ {{ field }} ne doit pas dépasser {{ max }} caractères.',
-      'email.unique': 'Cet email est déjà utilisé.',
-    },
-    { email: 'email', password: 'mot de passe' } // noms de champs en français
-  )
-  createUserValidator.messagesProvider = userValidatorMessages
-  updateUserValidator.messagesProvider = userValidatorMessages
-  ```
-  Ordre des messages : d'abord les messages génériques par règle, puis ceux propres à un champ (`champ.regle`, `champ.*.regle`).
+- Les messages passent par `@adonisjs/i18n` (pas de `SimpleMessagesProvider`) : ils sont dans
+  `resources/lang/{fr,en}/validator.json`, sous `shared.messages` (syntaxe ICU : `{field}`, `{min}`)
+  et `shared.fields` pour les noms de champs. D'abord les messages génériques par règle, puis ceux
+  propres à un champ (`champ.regle`). Une règle custom passe un message anglais par défaut à `field.report`.
 
 ### Models (`app/models`)
 

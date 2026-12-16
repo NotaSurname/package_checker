@@ -4,12 +4,14 @@ import { usePage } from '@inertiajs/react'
 import Logo from '~/ui/components/logo'
 import Button from '~/ui/components/button'
 import ThemeToggle from '~/ui/components/theme_toggle'
+import LocaleSwitcher from '~/ui/components/locale_switcher'
+import useTranslation from '~/hooks/use_translation'
 
 const ANCHORS = [
-  { href: '#probleme', label: 'Le problème' },
-  { href: '#fonctionnement', label: 'Comment ça marche' },
-  { href: '#fonctionnalites', label: 'Fonctionnalités' },
-  { href: '#apercu', label: 'Aperçu' },
+  { href: '#probleme', label: 'landing.nav.problem' },
+  { href: '#fonctionnement', label: 'landing.nav.how_it_works' },
+  { href: '#fonctionnalites', label: 'landing.nav.features' },
+  { href: '#apercu', label: 'landing.nav.preview' },
 ]
 
 const ANCHOR_STYLES =
@@ -17,19 +19,20 @@ const ANCHOR_STYLES =
 
 export default function Navbar() {
   const { props } = usePage()
+  const { t } = useTranslation()
   const [isOpen, setIsOpen] = useState(false)
 
   const actions = props.user ? (
     <Button route="projects.index" size="sm">
-      Mon dashboard
+      {t('common.dashboard')}
     </Button>
   ) : (
     <>
       <Button route="login" variant="ghost" size="sm">
-        Se connecter
+        {t('common.login')}
       </Button>
       <Button route="signup" size="sm">
-        Créer un compte
+        {t('common.signup')}
       </Button>
     </>
   )
@@ -39,21 +42,22 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Logo />
 
-        <nav aria-label="Sections de la page" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label={t('landing.nav.label')} className="hidden items-center gap-7 lg:flex">
           {ANCHORS.map(({ href, label }) => (
             <a key={href} href={href} className={ANCHOR_STYLES}>
-              {label}
+              {t(label)}
             </a>
           ))}
         </nav>
 
         <div className="flex items-center gap-1 sm:gap-2">
+          <LocaleSwitcher />
           <ThemeToggle />
           <div className="hidden items-center gap-2 sm:flex">{actions}</div>
           <button
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
-            aria-label={isOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-label={isOpen ? t('common.close_menu') : t('common.open_menu')}
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
             className="flex size-10 cursor-pointer items-center justify-center rounded-lg text-muted transition-colors hover:bg-ink/5 sm:hidden dark:text-stone-200 dark:hover:bg-white/10"
@@ -75,7 +79,7 @@ export default function Navbar() {
               className={`${ANCHOR_STYLES} py-2.5`}
               onClick={() => setIsOpen(false)}
             >
-              {label}
+              {t(label)}
             </a>
           ))}
           <div className="mt-2 flex flex-col gap-2 [&>a]:w-full">{actions}</div>

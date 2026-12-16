@@ -134,6 +134,12 @@ const routes = {
     tokens: [[0,"account"]],
     types: placeholder as Registry['account.show']['types'],
   },
+  'account.profile': {
+    methods: ["POST"],
+    pattern: '/account/profile',
+    tokens: [[0,"account"],[0,"profile"]],
+    types: placeholder as Registry['account.profile']['types'],
+  },
   'account.password': {
     methods: ["POST"],
     pattern: '/account/password',

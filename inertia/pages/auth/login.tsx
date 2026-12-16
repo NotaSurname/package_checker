@@ -5,9 +5,11 @@ import AuthLayout from '~/layouts/auth'
 import Input from '~/ui/components/input'
 import Button from '~/ui/components/button'
 import FormAlert from '~/ui/components/form_alert'
+import useTranslation from '~/hooks/use_translation'
 
 export default function Login() {
   const { flash } = usePage()
+  const { t } = useTranslation()
 
   const { data, setData, post, processing, errors, clearErrors } = useForm({
     email: '',
@@ -21,13 +23,13 @@ export default function Login() {
 
   return (
     <>
-      <Head title="Connexion" />
+      <Head title={t('login.title')} />
 
       <div className="mb-8 flex flex-col gap-2">
         <h1 className="text-3xl font-extrabold tracking-tight text-ink dark:text-white">
-          Connexion
+          {t('login.title')}
         </h1>
-        <p className="text-muted dark:text-stone-400">Retrouve le suivi de tes projets.</p>
+        <p className="text-muted dark:text-stone-400">{t('login.subtitle')}</p>
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
@@ -36,8 +38,8 @@ export default function Login() {
         <Input
           id="email"
           type="email"
-          labelPlaceholder="Email"
-          placeholder="toi@exemple.com"
+          labelPlaceholder={t('login.email')}
+          placeholder={t('login.email_placeholder')}
           autoComplete="email"
           value={data.email}
           onChange={(e) => {
@@ -50,7 +52,7 @@ export default function Login() {
         <Input
           id="password"
           type="password"
-          labelPlaceholder="Mot de passe"
+          labelPlaceholder={t('login.password')}
           placeholder="••••••••"
           autoComplete="current-password"
           value={data.password}
@@ -62,17 +64,17 @@ export default function Login() {
         />
 
         <Button type="submit" fullWidth disabled={processing} className="mt-2">
-          {processing ? 'Connexion…' : 'Se connecter'}
+          {processing ? t('login.submitting') : t('common.login')}
         </Button>
       </form>
 
       <p className="mt-8 text-sm text-muted dark:text-stone-400">
-        Pas encore de compte ?{' '}
+        {t('login.no_account')}{' '}
         <Link
           route="signup"
           className="rounded font-semibold text-ink underline underline-offset-4 dark:text-white"
         >
-          Créer un compte
+          {t('common.signup')}
         </Link>
       </p>
     </>

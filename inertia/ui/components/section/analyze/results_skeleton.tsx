@@ -1,13 +1,14 @@
+import useTranslation from '~/hooks/use_translation'
+
 const ROWS = 6
 const BLOCK = 'rounded bg-line/70 dark:bg-white/10'
 
 export default function ResultsSkeleton() {
+  const { t } = useTranslation()
+
   return (
     <div role="status" aria-live="polite" className="flex flex-col gap-8">
-      <p className="text-sm text-muted dark:text-stone-400">
-        Analyse en cours. On interroge le registre npm et OSV.dev pour chaque dépendance, cela prend
-        quelques secondes.
-      </p>
+      <p className="text-sm text-muted dark:text-stone-400">{t('analyze.loading')}</p>
 
       <div className="flex animate-pulse flex-col gap-6 rounded-2xl border border-line bg-white p-4 sm:p-6 dark:border-white/10 dark:bg-white/3">
         <div className="flex items-center gap-5">

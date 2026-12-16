@@ -3,6 +3,7 @@ import SectionHeading from '~/ui/components/section/landing/section_heading'
 import ScoreRing from '~/ui/components/score_ring'
 import StatusBadge, { type DependencyStatus } from '~/ui/components/status_badge'
 import StatusDistribution from '~/ui/components/status_distribution'
+import useTranslation from '~/hooks/use_translation'
 
 type PreviewDependency = {
   name: string
@@ -29,6 +30,8 @@ const PROJECTS = [
 ]
 
 export default function Preview() {
+  const { t } = useTranslation()
+
   return (
     <section
       id="apercu"
@@ -38,13 +41,13 @@ export default function Preview() {
       <div className="mx-auto flex max-w-6xl flex-col gap-12">
         <SectionHeading
           id="apercu-title"
-          title="Un tableau de bord trié par urgence"
-          description="Les problèmes les plus graves en haut, pour savoir quoi corriger en premier."
+          title={t('landing.preview.title')}
+          description={t('landing.preview.description')}
         />
 
         <div
           role="img"
-          aria-label="Maquette du tableau de bord : le projet mon-api, score 63, avec axios vulnérable en tête de liste."
+          aria-label={t('landing.preview.label')}
           className="flex overflow-hidden rounded-2xl border border-line bg-paper shadow-[0_24px_60px_-30px_rgb(21_27_40/0.35)] dark:border-white/10 dark:bg-neutral-900 dark:shadow-black/50"
         >
           <div
@@ -53,19 +56,19 @@ export default function Preview() {
           >
             <span className="mb-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-ink px-3 py-2 text-sm font-semibold text-white dark:bg-stone-100 dark:text-neutral-950">
               <Plus className="size-4" />
-              Nouveau projet
+              {t('landing.preview.new_project')}
             </span>
             <span className="flex items-center justify-between rounded-lg px-3 py-1.5 text-sm text-muted dark:text-stone-400">
               <span className="inline-flex items-center gap-2">
                 <Newspaper className="size-4" />
-                Ce qui a changé
+                {t('landing.preview.feed')}
               </span>
               <span className="rounded-full bg-ink px-1.5 text-xs font-semibold text-white dark:bg-stone-100 dark:text-neutral-950">
                 3
               </span>
             </span>
             <span className="mt-4 px-3 pb-1 text-xs font-semibold text-muted dark:text-stone-400">
-              Projets
+              {t('landing.preview.projects')}
             </span>
             {PROJECTS.map(({ name, score, active }) => (
               <span
@@ -88,13 +91,13 @@ export default function Preview() {
                 <div>
                   <p className="font-mono text-lg font-medium text-ink dark:text-white">mon-api</p>
                   <p className="text-sm text-muted dark:text-stone-400">
-                    Dernière analyse il y a 2 heures
+                    {t('landing.preview.last_analysis')}
                   </p>
                 </div>
               </div>
               <span className="inline-flex w-fit items-center gap-2 rounded-lg border border-line px-3 py-1.5 text-sm font-semibold text-ink dark:border-white/15 dark:text-stone-200">
                 <RefreshCw className="size-4" />
-                Relancer l’analyse
+                {t('landing.preview.rerun')}
               </span>
             </div>
 
@@ -106,10 +109,10 @@ export default function Preview() {
               <table className="w-full min-w-md text-left text-sm">
                 <thead className="text-xs text-muted dark:text-stone-400">
                   <tr className="border-b border-line dark:border-white/10">
-                    <th className="py-2 pr-4 font-semibold">Package</th>
-                    <th className="py-2 pr-4 font-semibold">Installée</th>
-                    <th className="py-2 pr-4 font-semibold">Dernière</th>
-                    <th className="py-2 font-semibold">Statut</th>
+                    <th className="py-2 pr-4 font-semibold">{t('results.package')}</th>
+                    <th className="py-2 pr-4 font-semibold">{t('results.installed')}</th>
+                    <th className="py-2 pr-4 font-semibold">{t('results.latest')}</th>
+                    <th className="py-2 font-semibold">{t('results.status')}</th>
                   </tr>
                 </thead>
                 <tbody>

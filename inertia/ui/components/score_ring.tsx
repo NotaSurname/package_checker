@@ -1,3 +1,5 @@
+import useTranslation from '~/hooks/use_translation'
+
 type Props = {
   score: number
   size?: 'sm' | 'md' | 'lg'
@@ -13,12 +15,13 @@ const RADIUS = 42
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
 export default function ScoreRing({ score, size = 'md' }: Props) {
+  const { t } = useTranslation()
   const color = score >= 80 ? 'text-emerald-500' : score >= 50 ? 'text-amber-500' : 'text-red-600'
 
   return (
     <div
       role="img"
-      aria-label={`Score de santé : ${score} sur 100`}
+      aria-label={t('score.label', { score })}
       className={`relative shrink-0 ${SIZE_STYLES[size]}`}
     >
       <svg viewBox="0 0 100 100" className="size-full -rotate-90">
