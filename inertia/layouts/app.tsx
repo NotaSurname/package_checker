@@ -4,8 +4,9 @@ import { Link } from '@adonisjs/inertia/react'
 import { router, usePage } from '@inertiajs/react'
 import Logo from '~/ui/components/logo'
 import Button from '~/ui/components/button'
-import ThemeToggle from '~/ui/components/theme_toggle'
 import FlashToasts from '~/ui/components/flash_toasts'
+import PreferencesMenu from '~/ui/components/preferences_menu'
+import useTranslation from '~/hooks/use_translation'
 
 const NAV_LINK_STYLES =
   'flex min-h-10 items-center gap-2.5 rounded-lg px-3 text-sm font-medium transition-colors'
@@ -18,6 +19,7 @@ const SCORE_DOT = (score: number) =>
  */
 export default function AppLayout({ children }: { children: ReactNode }) {
   const { props, url } = usePage()
+  const { t } = useTranslation()
   const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => router.on('navigate', () => setIsOpen(false)), [])
@@ -42,17 +44,17 @@ export default function AppLayout({ children }: { children: ReactNode }) {
     <div className="flex min-h-0 flex-1 flex-col gap-6 p-4">
       <Button route="projects.create" size="sm" fullWidth>
         <Plus />
-        Nouveau projet
+        {t('common.new_project')}
       </Button>
 
-      <nav aria-label="Navigation principale" className="flex min-h-0 flex-col gap-1">
+      <nav aria-label={t('app_layout.main_nav')} className="flex min-h-0 flex-col gap-1">
         <Link
           route="projects.index"
           aria-current={url === '/projects' ? 'page' : undefined}
           className={linkStyles(url === '/projects')}
         >
           <FolderGit2 aria-hidden className="size-4" />
-          Mes projets
+          {t('app_layout.projects')}
         </Link>
         <Link
           route="feed"
@@ -61,21 +63,23 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         >
           <span className="flex items-center gap-2.5">
             <Newspaper aria-hidden className="size-4" />
-            Ce qui a changé
+            {t('app_layout.feed')}
           </span>
           {unreadEvents > 0 && (
             <span className="rounded-full bg-ink px-1.5 text-xs font-semibold tabular-nums text-white dark:bg-stone-100 dark:text-neutral-950">
               {unreadEvents}
-              <span className="sr-only"> non lus</span>
+              <span className="sr-only"> {t('app_layout.unread', { count: unreadEvents })}</span>
             </span>
           )}
         </Link>
 
         <p className="mt-5 px-3 pb-1 text-xs font-semibold text-muted dark:text-stone-400">
-          Projets
+          {t('app_layout.projects_heading')}
         </p>
         {projects.length === 0 ? (
-          <p className="px-3 text-sm text-muted dark:text-stone-400">Aucun projet</p>
+          <p className="px-3 text-sm text-muted dark:text-stone-400">
+            {t('app_layout.no_projects')}
+          </p>
         ) : (
           <ul className="flex min-h-0 flex-col gap-0.5 overflow-y-auto">
             {projects.map(({ uuid, name, healthScore }) => {
@@ -95,7 +99,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                           aria-hidden
                           className={`size-1.5 rounded-full ${SCORE_DOT(healthScore)}`}
                         />
-                        <span className="sr-only">score</span>
+                        <span className="sr-only">{t('app_layout.score')}</span>
                         {healthScore}
                       </span>
                     )}
@@ -110,7 +114,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       <div className="mt-auto flex flex-col gap-3 border-t border-line pt-4 dark:border-white/10">
         <Link route="home" className={linkStyles(false)}>
           <ArrowLeft aria-hidden className="size-4 shrink-0" />
-          Retour à l’accueil
+          {t('common.back_home')}
         </Link>
         <Link
           route="account.show"
@@ -119,20 +123,18 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         >
           <UserRound aria-hidden className="size-4 shrink-0" />
           <span className="min-w-0 truncate" title={props.user?.email}>
-            {props.user?.email ?? 'Mon compte'}
+            {props.user?.email ?? t('app_layout.account')}
           </span>
         </Link>
-        <div className="flex items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={() => router.post('/logout')}
-            className={`${NAV_LINK_STYLES} cursor-pointer text-muted hover:bg-ink/5 hover:text-ink dark:text-stone-400 dark:hover:bg-white/5 dark:hover:text-white`}
-          >
-            <LogOut aria-hidden className="size-4" />
-            Se déconnecter
-          </button>
-          <ThemeToggle />
-        </div>
+        <PreferencesMenu />
+        <button
+          type="button"
+          onClick={() => router.post('/logout')}
+          className={`${NAV_LINK_STYLES} cursor-pointer text-muted hover:bg-ink/5 hover:text-ink dark:text-stone-400 dark:hover:bg-white/5 dark:hover:text-white`}
+        >
+          <LogOut aria-hidden className="size-4" />
+          {t('app_layout.logout')}
+        </button>
       </div>
     </div>
   )
@@ -152,7 +154,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            aria-label="Ouvrir le menu"
+            aria-label={t('common.open_menu')}
             aria-expanded={isOpen}
             aria-controls="mobile-sidebar"
             className="flex size-10 cursor-pointer items-center justify-center rounded-lg text-muted transition-colors hover:bg-ink/5 dark:text-stone-200 dark:hover:bg-white/10"
@@ -170,7 +172,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         <div className="fixed inset-0 z-50 lg:hidden">
           <button
             type="button"
-            aria-label="Fermer le menu"
+            aria-label={t('common.close_menu')}
             onClick={() => setIsOpen(false)}
             className="absolute inset-0 cursor-pointer bg-ink/40 dark:bg-black/60"
           />
@@ -183,7 +185,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                aria-label="Fermer le menu"
+                aria-label={t('common.close_menu')}
                 className="flex size-10 cursor-pointer items-center justify-center rounded-lg text-muted hover:bg-ink/5 dark:text-stone-200 dark:hover:bg-white/10"
               >
                 <X className="size-5" />

@@ -1,5 +1,5 @@
-import vine, { SimpleMessagesProvider } from '@vinejs/vine'
-import { PACKAGE_JSON_MESSAGES, packageJsonField } from '#validators/analysis'
+import vine from '@vinejs/vine'
+import { packageJsonField } from '#validators/analysis'
 
 /**
  * Unique par utilisateur. En édition, `projectUuid` exclut le projet lui-même.
@@ -33,20 +33,3 @@ export const updateProjectValidator = vine
     name: nameRule(),
     content: packageJsonField().optional(),
   })
-
-export const projectValidatorMessages = new SimpleMessagesProvider(
-  {
-    'required': 'Le champ {{ field }} est requis.',
-    'string': 'Le champ {{ field }} doit être un texte.',
-    'minLength': 'Le champ {{ field }} doit contenir au moins {{ min }} caractères.',
-    'maxLength': 'Le champ {{ field }} ne doit pas dépasser {{ max }} caractères.',
-
-    'name.required': 'Donne un nom à ton projet.',
-    'name.database.unique': 'Tu as déjà un projet avec ce nom.',
-    ...PACKAGE_JSON_MESSAGES,
-  },
-  { name: 'nom', content: 'package.json' }
-)
-
-createProjectValidator.messagesProvider = projectValidatorMessages
-updateProjectValidator.messagesProvider = projectValidatorMessages

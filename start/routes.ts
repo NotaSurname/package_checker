@@ -58,6 +58,7 @@ router
     router.post('/feed/:uuid/read', [FeedController, 'markRead']).as('feed.read')
 
     router.get('/account', [AccountController, 'show']).as('account.show')
+    router.post('/account/profile', [AccountController, 'updateProfile']).as('account.profile')
     router.post('/account/password', [AccountController, 'updatePassword']).as('account.password')
     router.delete('/account/delete', [AccountController, 'destroy']).as('account.destroy')
     router.post('/logout', [SessionController, 'destroy']).as('logout')

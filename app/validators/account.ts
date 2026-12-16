@@ -1,4 +1,8 @@
-import vine, { SimpleMessagesProvider } from '@vinejs/vine'
+import vine from '@vinejs/vine'
+
+export const updateProfileValidator = vine.create({
+  fullName: vine.string().trim().minLength(2).maxLength(255).optional(),
+})
 
 export const updatePasswordValidator = vine.create({
   currentPassword: vine.string(),
@@ -11,24 +15,3 @@ export const updatePasswordValidator = vine.create({
 export const deleteAccountValidator = vine.create({
   password: vine.string(),
 })
-
-export const accountValidatorMessages = new SimpleMessagesProvider(
-  {
-    'required': 'Le champ {{ field }} est requis.',
-    'string': 'Le champ {{ field }} doit être un texte.',
-    'minLength': 'Le champ {{ field }} doit contenir au moins {{ min }} caractères.',
-    'maxLength': 'Le champ {{ field }} ne doit pas dépasser {{ max }} caractères.',
-    'confirmed': 'Les deux mots de passe ne correspondent pas.',
-
-    'currentPassword.required': 'Saisis ton mot de passe actuel.',
-    'password.required': 'Saisis ton mot de passe.',
-  },
-  {
-    currentPassword: 'mot de passe actuel',
-    password: 'mot de passe',
-    passwordConfirmation: 'confirmation',
-  }
-)
-
-updatePasswordValidator.messagesProvider = accountValidatorMessages
-deleteAccountValidator.messagesProvider = accountValidatorMessages

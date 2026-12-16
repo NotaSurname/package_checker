@@ -1,5 +1,6 @@
 import type { DependencyStatus } from '~/types'
 import { STATUS_CONFIG } from '~/ui/components/status_badge'
+import useTranslation from '~/hooks/use_translation'
 
 type Props = {
   counts: Partial<Record<DependencyStatus, number>>
@@ -22,6 +23,7 @@ const ORDER: DependencyStatus[] = [
  * la couleur seule ne suffit pas (contraste < 3:1 pour certains statuts sur fond clair).
  */
 export default function StatusDistribution({ counts, className = '' }: Props) {
+  const { t } = useTranslation()
   const entries = ORDER.map((status) => ({ status, count: counts[status] ?? 0 }))
   const total = entries.reduce((sum, { count }) => sum + count, 0)
   const visible = entries.filter(({ count }) => count > 0)
@@ -35,7 +37,7 @@ export default function StatusDistribution({ counts, className = '' }: Props) {
           visible.map(({ status, count }) => (
             <span
               key={status}
-              title={`${STATUS_CONFIG[status].label} : ${count}`}
+              title={`${t(`status.${status}`)} : ${count}`}
               style={{ flexGrow: count }}
               className={`basis-0 first:rounded-l-full last:rounded-r-full ${STATUS_CONFIG[status].swatch}`}
             />
@@ -52,7 +54,7 @@ export default function StatusDistribution({ counts, className = '' }: Props) {
                 aria-hidden
                 className={`size-2 rounded-full ${count === 0 ? 'bg-line dark:bg-white/15' : STATUS_CONFIG[status].swatch}`}
               />
-              <dt className="text-muted dark:text-stone-400">{STATUS_CONFIG[status].label}</dt>
+              <dt className="text-muted dark:text-stone-400">{t(`status.${status}`)}</dt>
               <dd
                 className={`tabular-nums ${count === 0 ? 'text-muted dark:text-stone-400' : 'font-semibold text-ink dark:text-white'}`}
               >

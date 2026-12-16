@@ -34,6 +34,7 @@ export interface ApiDefinition {
   }
   account: {
     show: typeof routes['account.show']
+    profile: typeof routes['account.profile']
     password: typeof routes['account.password']
     destroy: typeof routes['account.destroy']
   }

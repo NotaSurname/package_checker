@@ -1,5 +1,6 @@
 import { test } from '@japa/runner'
 import { errors } from '@vinejs/vine'
+import i18nManager from '@adonisjs/i18n/services/main'
 import { analyzeValidator } from '#validators/analysis'
 
 const manyDependencies = Object.fromEntries(
@@ -41,11 +42,27 @@ test.group('analyzeValidator', () => {
     ])
     .run(async ({ assert }, [, content, message]) => {
       try {
-        await analyzeValidator.validate({ content })
+        await analyzeValidator.validate(
+          { content },
+          { messagesProvider: i18nManager.locale('fr').createMessagesProvider() }
+        )
         assert.fail('should have thrown')
       } catch (error) {
         if (!(error instanceof errors.E_VALIDATION_ERROR)) throw error
         assert.equal(error.messages[0].message, message)
       }
     })
+
+  test('translates the messages in english', async ({ assert }) => {
+    try {
+      await analyzeValidator.validate(
+        { content: '{ "name": "app" }' },
+        { messagesProvider: i18nManager.locale('en').createMessagesProvider() }
+      )
+      assert.fail('should have thrown')
+    } catch (error) {
+      if (!(error instanceof errors.E_VALIDATION_ERROR)) throw error
+      assert.equal(error.messages[0].message, 'The package.json has no dependencies.')
+    }
+  })
 })

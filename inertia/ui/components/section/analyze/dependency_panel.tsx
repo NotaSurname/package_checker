@@ -4,6 +4,7 @@ import Modal from '~/ui/components/modal'
 import StatusBadge from '~/ui/components/status_badge'
 import VulnerabilityItems from '~/ui/components/section/analyze/vulnerability_items'
 import ReleaseList from '~/ui/components/section/analyze/release_list'
+import useTranslation from '~/hooks/use_translation'
 
 type Props = {
   dependency: AnalyzedDependencyData | null
@@ -11,23 +12,22 @@ type Props = {
   onClose: () => void
 }
 
-const DATE_FORMAT = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' })
-const RELATIVE_FORMAT = new Intl.RelativeTimeFormat('fr-FR', { numeric: 'auto' })
 const DAY_MS = 24 * 60 * 60 * 1000
 
 const LINK_STYLES =
   'inline-flex items-center gap-1.5 rounded text-sm font-medium text-ink underline underline-offset-4 hover:opacity-80 dark:text-white'
 
-function formatPublishedAt(iso: string) {
+function formatPublishedAt(iso: string, locale: string) {
+  const relativeFormat = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' })
   const date = new Date(iso)
   const days = Math.round((date.getTime() - Date.now()) / DAY_MS)
   const relative =
     Math.abs(days) < 60
-      ? RELATIVE_FORMAT.format(days, 'day')
+      ? relativeFormat.format(days, 'day')
       : Math.abs(days) < 730
-        ? RELATIVE_FORMAT.format(Math.round(days / 30), 'month')
-        : RELATIVE_FORMAT.format(Math.round(days / 365), 'year')
-  return `${DATE_FORMAT.format(date)} (${relative})`
+        ? relativeFormat.format(Math.round(days / 30), 'month')
+        : relativeFormat.format(Math.round(days / 365), 'year')
+  return `${new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(date)} (${relative})`
 }
 
 /**
@@ -44,6 +44,7 @@ function toRepositoryUrl(raw: string | null) {
 }
 
 export default function DependencyPanel({ dependency, projectUuid, onClose }: Props) {
+  const { t, locale } = useTranslation()
   const repositoryUrl = toRepositoryUrl(dependency?.repositoryUrl ?? null)
 
   return (
@@ -51,34 +52,33 @@ export default function DependencyPanel({ dependency, projectUuid, onClose }: Pr
       {dependency && (
         <div className="flex flex-col gap-8">
           <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
-            <dt className="text-muted dark:text-stone-400">Statut</dt>
+            <dt className="text-muted dark:text-stone-400">{t('results.status')}</dt>
             <dd>
               <StatusBadge status={dependency.status} />
             </dd>
-            <dt className="text-muted dark:text-stone-400">Version installée</dt>
+            <dt className="text-muted dark:text-stone-400">{t('panel.installed_version')}</dt>
             <dd className="font-mono">
               {dependency.installedVersion ?? '–'}{' '}
               <span className="text-muted dark:text-stone-400">({dependency.versionRange})</span>
             </dd>
-            <dt className="text-muted dark:text-stone-400">Dernière version</dt>
+            <dt className="text-muted dark:text-stone-400">{t('panel.latest_version')}</dt>
             <dd className="font-mono">{dependency.latestVersion ?? '–'}</dd>
-            <dt className="text-muted dark:text-stone-400">Dernière publication</dt>
+            <dt className="text-muted dark:text-stone-400">{t('panel.last_published')}</dt>
             <dd>
-              {dependency.lastPublishedAt ? formatPublishedAt(dependency.lastPublishedAt) : '–'}
+              {dependency.lastPublishedAt
+                ? formatPublishedAt(dependency.lastPublishedAt, locale)
+                : '–'}
             </dd>
-            <dt className="text-muted dark:text-stone-400">Type</dt>
+            <dt className="text-muted dark:text-stone-400">{t('panel.type')}</dt>
             <dd className="font-mono">{dependency.isDev ? 'devDependencies' : 'dependencies'}</dd>
           </dl>
 
           <section aria-labelledby="panel-releases" className="flex flex-col gap-4">
             <div className="flex flex-col gap-1">
               <h3 id="panel-releases" className="font-bold tracking-tight">
-                Releases depuis ta version
+                {t('panel.releases_title')}
               </h3>
-              <p className="text-sm text-muted dark:text-stone-400">
-                « Résumer avec l’IA » résume une release : changements cassants, action recommandée
-                et effort.
-              </p>
+              <p className="text-sm text-muted dark:text-stone-400">{t('panel.releases_hint')}</p>
             </div>
             {projectUuid && dependency.packageUuid ? (
               <ReleaseList
@@ -88,7 +88,7 @@ export default function DependencyPanel({ dependency, projectUuid, onClose }: Pr
               />
             ) : (
               <p className="text-sm text-muted dark:text-stone-400">
-                Enregistre ce package.json comme projet pour voir les releases et leur résumé IA.
+                {t('panel.releases_need_project')}
               </p>
             )}
           </section>
@@ -100,17 +100,11 @@ export default function DependencyPanel({ dependency, projectUuid, onClose }: Pr
           )}
 
           {dependency.status === 'unsupported' && (
-            <p className="text-sm text-muted dark:text-stone-400">
-              Cette dépendance ne pointe pas vers une version du registre npm (source git, fichier
-              local, URL ou alias). Elle ne peut pas être analysée et ne compte pas dans le score.
-            </p>
+            <p className="text-sm text-muted dark:text-stone-400">{t('panel.unsupported')}</p>
           )}
 
           {dependency.status === 'error' && (
-            <p className="text-sm text-muted dark:text-stone-400">
-              Les données de ce package n’ont pas pu être récupérées. Relance l’analyse dans
-              quelques minutes.
-            </p>
+            <p className="text-sm text-muted dark:text-stone-400">{t('panel.error')}</p>
           )}
 
           <div className="flex flex-wrap gap-x-5 gap-y-2">
@@ -120,9 +114,9 @@ export default function DependencyPanel({ dependency, projectUuid, onClose }: Pr
               rel="noopener noreferrer"
               className={LINK_STYLES}
             >
-              Page npm
+              {t('panel.npm_page')}
               <ExternalLink aria-hidden className="size-3.5" />
-              <span className="sr-only">(nouvel onglet)</span>
+              <span className="sr-only">{t('common.new_tab')}</span>
             </a>
             {repositoryUrl && (
               <a
@@ -131,24 +125,24 @@ export default function DependencyPanel({ dependency, projectUuid, onClose }: Pr
                 rel="noopener noreferrer"
                 className={LINK_STYLES}
               >
-                Dépôt du code
+                {t('panel.repository')}
                 <ExternalLink aria-hidden className="size-3.5" />
-                <span className="sr-only">(nouvel onglet)</span>
+                <span className="sr-only">{t('common.new_tab')}</span>
               </a>
             )}
           </div>
 
           <section aria-labelledby="panel-vulnerabilities" className="flex flex-col gap-4">
             <h3 id="panel-vulnerabilities" className="font-bold tracking-tight">
-              Failles connues
+              {t('results.vulnerabilities_title')}
             </h3>
             {dependency.vulnerabilities.length > 0 ? (
               <VulnerabilityItems vulnerabilities={dependency.vulnerabilities} />
             ) : (
               <p className="text-sm text-muted dark:text-stone-400">
                 {dependency.installedVersion
-                  ? `Aucune faille connue pour la version ${dependency.installedVersion}.`
-                  : 'Pas de vérification possible sans version installée.'}
+                  ? t('panel.no_vulnerabilities', { version: dependency.installedVersion })
+                  : t('panel.no_version')}
               </p>
             )}
           </section>

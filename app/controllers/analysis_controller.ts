@@ -8,7 +8,7 @@ export default class AnalysisController {
     return inertia.render('analyze', { result: null })
   }
 
-  async store({ request, response, session, inertia }: HttpContext) {
+  async store({ request, response, session, inertia, i18n }: HttpContext) {
     const { content } = await request.validateUsing(analyzeValidator)
 
     const analyzeLimiter = limiter.use({ requests: 5, duration: '10 mins' })
@@ -18,10 +18,7 @@ export default class AnalysisController {
 
     if (!result) {
       const minutes = Math.ceil((await analyzeLimiter.availableIn(key)) / 60)
-      session.flash(
-        'error',
-        `Tu as atteint la limite de 5 analyses par tranche de 10 minutes. Réessaie dans ${minutes} min.`
-      )
+      session.flash('error', i18n.t('flash.analyze.too_many_attempts', { minutes }))
       return response.redirect().back()
     }
 

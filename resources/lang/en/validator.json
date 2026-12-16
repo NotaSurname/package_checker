@@ -7,31 +7,32 @@
       "maxLength": "The {field} field must not exceed {max} characters.",
       "email": "The {field} field must be a valid email address.",
       "confirmed": "The fields do not match.",
-
       "email.required": "The email address is required.",
       "email.email": "The email address is not valid.",
       "email.database.unique": "This email address is already in use.",
-
       "password.required": "The password is required.",
       "password.minLength": "The password must be at least {min} characters long.",
       "password.maxLength": "The password must not exceed {max} characters.",
-
       "passwordConfirmation.required": "Confirm your password.",
       "passwordConfirmation.confirmed": "The passwords do not match.",
-
       "content.required": "Paste the content of your package.json.",
       "content.maxLength": "The package.json must not exceed 100 KB.",
       "content.invalidJson": "The content is not valid JSON.",
       "content.invalidDependencies": "The dependencies and devDependencies fields are malformed.",
       "content.noDependencies": "The package.json has no dependencies.",
-      "content.tooManyDependencies": "The package.json has more than {max} dependencies."
+      "content.tooManyDependencies": "The package.json has more than {max} dependencies.",
+      "currentPassword.required": "Enter your current password.",
+      "name.required": "Give your project a name.",
+      "name.database.unique": "You already have a project with this name."
     },
     "fields": {
       "fullName": "name",
       "email": "email",
       "password": "password",
       "passwordConfirmation": "password confirmation",
-      "content": "package.json"
+      "content": "package.json",
+      "currentPassword": "current password",
+      "name": "name"
     }
   }
 }

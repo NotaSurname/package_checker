@@ -6,13 +6,14 @@ import { CircleAlert, CircleCheck } from 'lucide-react'
 import { TuyauProvider } from '@adonisjs/inertia/react'
 import { resolvePageComponent } from '@adonisjs/inertia/helpers'
 import { createInertiaApp, router, type ResolvedComponent } from '@inertiajs/react'
+import { LocaleProvider, loadMessages, translate } from '~/hooks/use_translation'
 
 const appName = import.meta.env.VITE_APP_NAME || 'package_checker'
 
-const HTTP_ERROR_MESSAGES: Record<number, string> = {
-  403: "Tu n'as pas accès à cette ressource.",
-  419: 'Ta session a expiré. Recharge la page puis réessaie.',
-  429: 'Trop de requêtes. Patiente un instant avant de réessayer.',
+const HTTP_ERROR_KEYS: Record<number, string> = {
+  403: 'errors.http_403',
+  419: 'errors.http_419',
+  429: 'errors.http_429',
 }
 
 /**
@@ -22,17 +23,17 @@ const HTTP_ERROR_MESSAGES: Record<number, string> = {
  */
 router.on('httpException', (event) => {
   const { status } = event.detail.response
-  const message = HTTP_ERROR_MESSAGES[status]
+  const key = HTTP_ERROR_KEYS[status]
 
-  if (!message && import.meta.env.DEV) return
+  if (!key && import.meta.env.DEV) return
 
   event.preventDefault()
-  toast.error(message ?? 'Une erreur est survenue. Réessaie dans quelques instants.')
+  toast.error(translate(key ?? 'errors.generic'))
 })
 
 router.on('networkError', (event) => {
   event.preventDefault()
-  toast.error('Impossible de joindre le serveur. Vérifie ta connexion.')
+  toast.error(translate('errors.network'))
 })
 
 const TOAST_STYLES =
@@ -47,10 +48,15 @@ createInertiaApp({
     )
     return page.default
   },
-  setup({ el, App, props }) {
+  async setup({ el, App, props }) {
+    const { locale } = props.initialPage.props
+    const messages = await loadMessages(locale)
+
     createRoot(el).render(
       <TuyauProvider client={client}>
-        <App {...props} />
+        <LocaleProvider initialLocale={locale} initialMessages={messages}>
+          <App {...props} />
+        </LocaleProvider>
         <Toaster
           position="top-center"
           toastOptions={{

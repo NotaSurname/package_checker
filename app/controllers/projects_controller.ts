@@ -35,7 +35,7 @@ export default class ProjectsController {
     return inertia.render('projects/create', {})
   }
 
-  async store({ request, response, auth, session }: HttpContext) {
+  async store({ request, response, auth, session, i18n }: HttpContext) {
     const user = auth.getUserOrFail()
     const { name, content } = await request.validateUsing(createProjectValidator, {
       meta: { userUuid: user.uuid },
@@ -49,15 +49,15 @@ export default class ProjectsController {
 
       if (!project) {
         const minutes = Math.ceil((await scanLimiter().availableIn(key)) / 60)
-        session.flash('error', `Trop d’analyses d’affilée. Réessaie dans ${minutes} min.`)
+        session.flash('error', i18n.t('flash.projects.too_many_scans', { minutes }))
         return response.redirect().back()
       }
 
-      session.flash('success', `Projet « ${project.name} » créé et analysé.`)
+      session.flash('success', i18n.t('flash.projects.created', { name: project.name }))
       return response.redirect().toRoute('projects.show', { uuid: project.uuid })
     } catch (error) {
       logger.error({ err: error }, 'project creation failed')
-      session.flash('error', 'L’analyse a échoué. Réessaie dans quelques instants.')
+      session.flash('error', i18n.t('flash.projects.scan_failed'))
       return response.redirect().back()
     }
   }
@@ -77,13 +77,13 @@ export default class ProjectsController {
   }
 
   async rescan(ctx: HttpContext) {
-    const { response, session } = ctx
+    const { response, session, i18n } = ctx
     const project = await findOwnedProject(ctx)
 
     const nextRescanAt = project.lastScannedAt?.plus(RESCAN_COOLDOWN)
     if (nextRescanAt && nextRescanAt > DateTime.now()) {
       const minutes = Math.ceil(nextRescanAt.diffNow('minutes').minutes)
-      session.flash('error', `Ce projet vient d’être analysé. Réessaie dans ${minutes} min.`)
+      session.flash('error', i18n.t('flash.projects.rescan_cooldown', { minutes }))
       return response.redirect().back()
     }
 
@@ -97,10 +97,10 @@ export default class ProjectsController {
         }))
       )
       await scanProject(packageJson, project)
-      session.flash('success', 'Analyse relancée, les résultats sont à jour.')
+      session.flash('success', i18n.t('flash.projects.rescanned'))
     } catch (error) {
       logger.error({ err: error, project: project.uuid }, 'project rescan failed')
-      session.flash('error', 'L’analyse a échoué. Réessaie dans quelques instants.')
+      session.flash('error', i18n.t('flash.projects.scan_failed'))
     }
 
     return response.redirect().back()
@@ -114,7 +114,7 @@ export default class ProjectsController {
   }
 
   async update(ctx: HttpContext) {
-    const { request, response, session, auth } = ctx
+    const { request, response, session, auth, i18n } = ctx
     const project = await findOwnedProject(ctx)
     const { name, content } = await request.validateUsing(updateProjectValidator, {
       meta: { userUuid: project.userUuid, projectUuid: project.uuid },
@@ -124,7 +124,7 @@ export default class ProjectsController {
 
     if (!content) {
       await project.save()
-      session.flash('success', 'Projet renommé.')
+      session.flash('success', i18n.t('flash.projects.renamed'))
       return response.redirect().toRoute('projects.show', { uuid: project.uuid })
     }
 
@@ -133,16 +133,16 @@ export default class ProjectsController {
       const scanned = await scanLimiter().attempt(key, () => scanProject(content, project))
       if (!scanned) {
         const minutes = Math.ceil((await scanLimiter().availableIn(key)) / 60)
-        session.flash('error', `Trop d’analyses d’affilée. Réessaie dans ${minutes} min.`)
+        session.flash('error', i18n.t('flash.projects.too_many_scans', { minutes }))
         return response.redirect().back()
       }
     } catch (error) {
       logger.error({ err: error, project: project.uuid }, 'project update failed')
-      session.flash('error', 'L’analyse a échoué. Réessaie dans quelques instants.')
+      session.flash('error', i18n.t('flash.projects.scan_failed'))
       return response.redirect().back()
     }
 
-    session.flash('success', 'package.json mis à jour et projet réanalysé.')
+    session.flash('success', i18n.t('flash.projects.updated'))
     return response.redirect().toRoute('projects.show', { uuid: project.uuid })
   }
 
@@ -150,7 +150,7 @@ export default class ProjectsController {
     const project = await findOwnedProject(ctx)
     await project.delete()
 
-    ctx.session.flash('success', `Projet « ${project.name} » supprimé.`)
+    ctx.session.flash('success', ctx.i18n.t('flash.projects.deleted', { name: project.name }))
     return ctx.response.redirect().toRoute('projects.index')
   }
 }

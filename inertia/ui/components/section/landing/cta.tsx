@@ -1,9 +1,11 @@
 import { Link } from '@adonisjs/inertia/react'
 import { usePage } from '@inertiajs/react'
 import Button from '~/ui/components/button'
+import useTranslation from '~/hooks/use_translation'
 
 export default function Cta() {
   const { props } = usePage()
+  const { t } = useTranslation()
 
   return (
     <section aria-labelledby="cta-title" className="px-4 py-20 sm:px-6 md:py-28">
@@ -13,29 +15,26 @@ export default function Cta() {
             id="cta-title"
             className="text-3xl font-extrabold tracking-tight text-balance sm:text-4xl"
           >
-            Crée ton compte pour suivre tes projets
+            {t('landing.cta.title')}
           </h2>
-          <p className="text-lg text-white/75 dark:text-neutral-950/75">
-            Tes projets sont vérifiés chaque jour. Tu es prévenu dès qu’une faille, une version
-            majeure ou une dépréciation les concerne.
-          </p>
+          <p className="text-lg text-white/75 dark:text-neutral-950/75">{t('landing.cta.text')}</p>
         </div>
 
         <div className="flex shrink-0 flex-col items-start gap-4 sm:flex-row sm:items-center">
           {props.user ? (
             <Button route="projects.index" variant="inverse" size="lg">
-              Mon dashboard
+              {t('common.dashboard')}
             </Button>
           ) : (
             <Button route="signup" variant="inverse" size="lg">
-              Créer un compte
+              {t('common.signup')}
             </Button>
           )}
           <Link
             route="analyze"
             className="rounded-md font-semibold underline decoration-white/40 underline-offset-4 hover:decoration-white focus-visible:outline-white dark:decoration-neutral-950/40 dark:focus-visible:outline-neutral-950 dark:hover:decoration-neutral-950"
           >
-            Essayer sans compte
+            {t('landing.cta.try')}
           </Link>
         </div>
       </div>

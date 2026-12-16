@@ -9,5 +9,31 @@
   "login": {
     "too_many_attempts": "Trop de tentatives. Réessaie dans {seconds, plural, one {# seconde} other {# secondes}}.",
     "invalid_credentials": "Email ou mot de passe incorrect."
+  },
+  "projects": {
+    "too_many_scans": "Trop d’analyses d’affilée. Réessaie dans {minutes} min.",
+    "created": "Projet « {name} » créé et analysé.",
+    "scan_failed": "L’analyse a échoué. Réessaie dans quelques instants.",
+    "rescan_cooldown": "Ce projet vient d’être analysé. Réessaie dans {minutes} min.",
+    "rescanned": "Analyse relancée, les résultats sont à jour.",
+    "renamed": "Projet renommé.",
+    "updated": "package.json mis à jour et projet réanalysé.",
+    "deleted": "Projet « {name} » supprimé."
+  },
+  "releases": {
+    "too_many_summaries": "Trop de résumés demandés. Réessaie dans {minutes} min.",
+    "ai_quota": "Quota IA atteint, réessaie dans quelques minutes.",
+    "no_changelog": "Cette release n’a pas de changelog à résumer.",
+    "unavailable": "Résumé indisponible pour le moment."
+  },
+  "account": {
+    "wrong_current_password": "Ton mot de passe actuel est incorrect.",
+    "profile_updated": "Profil mis à jour.",
+    "password_updated": "Mot de passe modifié.",
+    "wrong_password": "Mot de passe incorrect, ton compte n’a pas été supprimé.",
+    "deleted": "Ton compte et toutes tes données ont été supprimés."
+  },
+  "feed": {
+    "all_read": "Tous les événements sont marqués comme lus."
   }
 }

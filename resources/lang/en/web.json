@@ -8,7 +8,13 @@
     "analyze_package": "Analyze a package.json",
     "open_menu": "Open menu",
     "close_menu": "Close menu",
-    "data_sources": "Data from the npm registry, OSV.dev and GitHub."
+    "data_sources": "Data from the npm registry, OSV.dev and GitHub.",
+    "new_project": "New project",
+    "cancel": "Cancel",
+    "close": "Close",
+    "retry": "Try again",
+    "saving": "Saving…",
+    "new_tab": "(new tab)"
   },
   "errors": {
     "http_403": "You don’t have access to this resource.",
@@ -29,11 +35,15 @@
   "theme": {
     "toggle": "Toggle light/dark theme",
     "to_light": "Switch to light theme",
-    "to_dark": "Switch to dark theme"
+    "to_dark": "Switch to dark theme",
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark"
   },
   "locale": {
     "switch": "Passer en français",
-    "short": "FR"
+    "short": "FR",
+    "label": "Language"
   },
   "status": {
     "vulnerable": "Vulnerable",
@@ -58,7 +68,13 @@
   "app_layout": {
     "main_nav": "Main navigation",
     "projects": "My projects",
-    "logout": "Log out"
+    "logout": "Log out",
+    "feed": "What changed",
+    "unread": "unread",
+    "projects_heading": "Projects",
+    "no_projects": "No projects",
+    "score": "score",
+    "account": "My account"
   },
   "auth_layout": {
     "tagline": "Your projects checked every day. You get notified when something changes.",
@@ -95,7 +111,32 @@
   "projects": {
     "title": "My projects",
     "empty_title": "No projects yet",
-    "empty_text": "Saving projects is coming soon. In the meantime, you can analyze a package.json on demand."
+    "empty_text": "Create your first project by importing its package.json. You’ll see its health score and its dependencies sorted by urgency.",
+    "create_first": "Create my first project",
+    "create": {
+      "intro": "Name your project and import its package.json. The analysis starts as soon as you submit.",
+      "name_label": "Project name",
+      "name_placeholder": "my-api",
+      "scanning": "We query npm and OSV.dev for each dependency, this takes a few seconds.",
+      "submit": "Create and analyze"
+    },
+    "edit": {
+      "head_title": "Edit {name}",
+      "title": "Edit project",
+      "intro": "Import a new package.json to replace the dependency list and run the analysis again. Leave the field empty to only rename the project.",
+      "submit_replace": "Replace and analyze",
+      "submit_save": "Save"
+    },
+    "show": {
+      "last_scanned": "Last analyzed on {date}",
+      "not_scanned": "Not analyzed yet",
+      "next_rescan": ". Next analysis possible at {time}.",
+      "rescanning": "Analyzing…",
+      "rescan": "Run analysis again",
+      "update_package": "Update the package.json",
+      "delete": "Delete",
+      "no_dependencies": "This project has no saved dependencies. Update its package.json to analyze it."
+    }
   },
   "analyze": {
     "title": "Analyze a package.json",
@@ -112,7 +153,10 @@
     "cta_text": "Create an account to save this project and get alerted about new vulnerabilities.",
     "empty_title": "No analysis yet",
     "empty_text": "Run an analysis to see the health score and the list of your dependencies, sorted by urgency.",
-    "loading": "Analyzing. We query the npm registry and OSV.dev for each dependency, this takes a few seconds."
+    "loading": "Analyzing. We query the npm registry and OSV.dev for each dependency, this takes a few seconds.",
+    "logged_in_note": "You are logged in: this analysis won’t be saved. Create a project to find it again and track it over time.",
+    "cta_text_user": "Save this package.json as a project to get alerted about new vulnerabilities.",
+    "save_as_project": "Save as project"
   },
   "results": {
     "verdict_good": "Your project is in good health.",
@@ -137,7 +181,13 @@
     "vulnerabilities_title": "Known vulnerabilities",
     "osv_link": "(on OSV.dev, new tab)",
     "fixed_in": "Fixed in <mono>{version}</mono>",
-    "no_fix": "No fixed version known yet."
+    "no_fix": "No fixed version known yet.",
+    "hint_project": "Click a package to see its vulnerabilities, its releases and their AI summary.",
+    "hint": "Click a package to see its details.",
+    "unsupported_why": "Why unsupported?",
+    "unsupported_tooltip": "Without a lockfile, the installed version is inferred from the semver range. A git source, local file, URL or npm: alias cannot be analyzed and does not count toward the score.",
+    "ai_summary": "AI summary",
+    "ai_summary_sr": " of the {name} releases"
   },
   "landing": {
     "title": "npm dependency monitoring",
@@ -256,5 +306,100 @@
       "github": "Source code on GitHub",
       "copyright": "© {year} package_checker. Data: npm registry, OSV.dev, GitHub."
     }
+  },
+  "package_field": {
+    "invalid_json": "This content is not valid JSON. Make sure it is a complete package.json.",
+    "invalid_dependencies": "The dependencies and devDependencies fields are malformed.",
+    "no_dependencies": "This package.json has no dependencies to analyze.",
+    "too_many_dependencies": "This package.json has {count} dependencies, the limit is {max}.",
+    "not_json_file": "“{name}” is not a .json file. Import your project’s package.json."
+  },
+  "account": {
+    "title": "My account",
+    "connected_as": "Logged in as <strong>{email}</strong>",
+    "profile_title": "Profile",
+    "full_name": "Full name",
+    "full_name_placeholder": "Ada Lovelace",
+    "full_name_hint": "Leave empty to show no name.",
+    "profile_submit": "Save",
+    "change_password": "Change password",
+    "current_password": "Current password",
+    "new_password": "New password",
+    "new_password_hint": "At least 8 characters.",
+    "confirm_new_password": "Confirm the new password",
+    "submit": "Change password",
+    "delete_title": "Delete my account",
+    "delete_text": "Your account, all your projects and their history are permanently deleted.",
+    "delete_password": "Confirm with your password"
+  },
+  "delete_modal": {
+    "deleting": "Deleting…",
+    "project": {
+      "title": "Delete the project “{name}”?",
+      "description": "Its dependencies and event history will be deleted. This action is permanent.",
+      "confirm": "Delete project"
+    },
+    "account": {
+      "title": "Delete your account?",
+      "description": "Your account, all your projects and their history will be permanently deleted. This action cannot be undone.",
+      "confirm": "Delete my account"
+    }
+  },
+  "feed": {
+    "title": "What changed",
+    "description": "New vulnerabilities, major versions and deprecations across all your projects.",
+    "mark_all_read": "Mark all as read",
+    "empty_title": "Nothing new yet",
+    "empty_text": "Your projects are checked every day. Changes that affect them will show up here.",
+    "unread": "Unread:",
+    "mark_read": "Mark as read",
+    "pagination": "Pagination",
+    "newer": "Newer",
+    "older": "Older",
+    "page": "Page {current} of {last}",
+    "new_cve_title": "New vulnerability in {name}",
+    "new_cve_detail": "{id}, {severity}. {summary}",
+    "fixed_in": " Fixed in {version}.",
+    "new_major_title": "{name} {version} is out",
+    "new_major_detail": "New major version: check the breaking changes before upgrading.",
+    "deprecated_title": "{name} is deprecated",
+    "deprecated_detail": "The package is no longer maintained."
+  },
+  "panel": {
+    "installed_version": "Installed version",
+    "latest_version": "Latest version",
+    "last_published": "Last published",
+    "type": "Type",
+    "releases_title": "Releases since your version",
+    "releases_hint": "“Summarize with AI” summarizes a release: breaking changes, recommended action and effort.",
+    "releases_need_project": "Save this package.json as a project to see the releases and their AI summary.",
+    "unsupported": "This dependency doesn’t point to an npm registry version (git source, local file, URL or alias). It cannot be analyzed and does not count toward the score.",
+    "error": "Data for this package could not be retrieved. Run the analysis again in a few minutes.",
+    "npm_page": "npm page",
+    "repository": "Source repository",
+    "no_vulnerabilities": "No known vulnerability for version {version}.",
+    "no_version": "Cannot check without an installed version."
+  },
+  "releases": {
+    "major": "Major version",
+    "breaking": "Breaking changes: ",
+    "effort": {
+      "low": "Low effort",
+      "medium": "Medium effort",
+      "high": "High effort"
+    },
+    "ai_disclaimer": "AI-generated summary based on the changelog, double-check before upgrading.",
+    "summarizing": "Summarizing…",
+    "summarize": "Summarize with AI",
+    "summary_unavailable": "Summary unavailable at the moment.",
+    "full_changelog": "Full changelog",
+    "no_changelog": "No changelog for this release.",
+    "loading": "Loading releases…",
+    "load_error": "Unable to load the releases at the moment.",
+    "unavailable": "Changelog unavailable at the moment.",
+    "none": "No release published on GitHub between your version and the latest one."
+  },
+  "preferences": {
+    "title": "Preferences"
   }
 }

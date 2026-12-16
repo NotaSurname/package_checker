@@ -29,7 +29,7 @@ export default class ReleasesController {
   }
 
   async summarize(ctx: HttpContext) {
-    const { params, response, auth } = ctx
+    const { params, response, auth, i18n } = ctx
     const release = await Release.findOrFail(params.releaseUuid)
     const dependency = await findOwnedDependency(ctx, release.packageUuid)
 
@@ -44,7 +44,7 @@ export default class ReleasesController {
         const minutes = Math.ceil((await summaryLimiter.availableIn(key)) / 60)
         return response
           .status(429)
-          .json({ message: `Trop de résumés demandés. Réessaie dans ${minutes} min.` })
+          .json({ message: i18n.t('flash.releases.too_many_summaries', { minutes }) })
       }
 
       return response.json({
@@ -55,18 +55,14 @@ export default class ReleasesController {
       })
     } catch (error) {
       if (error instanceof AiQuotaError) {
-        return response
-          .status(429)
-          .json({ message: 'Quota IA atteint, réessaie dans quelques minutes.' })
+        return response.status(429).json({ message: i18n.t('flash.releases.ai_quota') })
       }
       if (error instanceof NoChangelogError) {
-        return response
-          .status(422)
-          .json({ message: 'Cette release n’a pas de changelog à résumer.' })
+        return response.status(422).json({ message: i18n.t('flash.releases.no_changelog') })
       }
       if (error instanceof AiUnavailableError) {
         ctx.logger.error({ err: error }, 'AI summary failed')
-        return response.status(503).json({ message: 'Résumé indisponible pour le moment.' })
+        return response.status(503).json({ message: i18n.t('flash.releases.unavailable') })
       }
       throw error
     }

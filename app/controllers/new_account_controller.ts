@@ -8,7 +8,7 @@ export default class NewAccountController {
     return inertia.render('auth/signup', {})
   }
 
-  async store({ request, response, auth, session }: HttpContext) {
+  async store({ request, response, auth, session, i18n }: HttpContext) {
     const { fullName, email, password } = await request.validateUsing(signupValidator)
 
     const signupLimiter = limiter.use({
@@ -21,16 +21,13 @@ export default class NewAccountController {
     })
 
     if (!user) {
-      const seconds = await signupLimiter.availableIn(`signup_${request.ip()}`)
-      session.flash(
-        'error',
-        `Trop de comptes créés. Réessaie dans ${Math.ceil(seconds / 60)} minutes.`
-      )
+      const minutes = Math.ceil((await signupLimiter.availableIn(`signup_${request.ip()}`)) / 60)
+      session.flash('error', i18n.t('flash.signup.too_many_attempts', { minutes }))
       return response.redirect().back()
     }
 
     await auth.use('web').login(user)
-    session.flash('success', 'Bienvenue sur package_checker !')
+    session.flash('success', i18n.t('flash.signup.welcome'))
 
     return response.redirect().toRoute('projects.index')
   }

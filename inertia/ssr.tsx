@@ -3,8 +3,11 @@ import ReactDOMServer from 'react-dom/server'
 import { TuyauProvider } from '@adonisjs/inertia/react'
 import { resolvePageComponent } from '@adonisjs/inertia/helpers'
 import { createInertiaApp, type ResolvedComponent } from '@inertiajs/react'
+import { LocaleProvider, loadMessages } from '~/hooks/use_translation'
 
-export default function render(page: any) {
+export default async function render(page: any) {
+  const messages = await loadMessages(page.props.locale)
+
   return createInertiaApp({
     page,
     render: ReactDOMServer.renderToString,
@@ -18,7 +21,9 @@ export default function render(page: any) {
     setup: ({ App, props }) => {
       return (
         <TuyauProvider client={client}>
-          <App {...props} />
+          <LocaleProvider initialLocale={page.props.locale} initialMessages={messages}>
+            <App {...props} />
+          </LocaleProvider>
         </TuyauProvider>
       )
     },

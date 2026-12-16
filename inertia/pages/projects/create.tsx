@@ -4,10 +4,12 @@ import AppLayout from '~/layouts/app'
 import Button from '~/ui/components/button'
 import Input from '~/ui/components/input'
 import PackageJsonField, { PENDING_PACKAGE_JSON_KEY } from '~/ui/components/package_json_field'
+import useTranslation from '~/hooks/use_translation'
 
 const LIMITS = { name: 100 }
 
 export default function ProjectCreate() {
+  const { t } = useTranslation()
   const { data, setData, post, processing, errors, setError, clearErrors } = useForm({
     name: '',
     content: '',
@@ -30,17 +32,14 @@ export default function ProjectCreate() {
 
   return (
     <>
-      <Head title="Nouveau projet" />
+      <Head title={t('common.new_project')} />
 
       <div className="flex max-w-3xl flex-col gap-8">
         <div className="flex flex-col gap-2">
           <h1 className="text-3xl font-extrabold tracking-tight text-ink dark:text-white">
-            Nouveau projet
+            {t('common.new_project')}
           </h1>
-          <p className="text-muted dark:text-stone-400">
-            Donne un nom à ton projet et importe son package.json. L’analyse démarre dès que tu
-            valides.
-          </p>
+          <p className="text-muted dark:text-stone-400">{t('projects.create.intro')}</p>
         </div>
 
         <form
@@ -52,8 +51,8 @@ export default function ProjectCreate() {
           <Input
             id="name"
             type="text"
-            labelPlaceholder="Nom du projet"
-            placeholder="mon-api"
+            labelPlaceholder={t('projects.create.name_label')}
+            placeholder={t('projects.create.name_placeholder')}
             autoComplete="off"
             value={data.name}
             onChange={(e) => {
@@ -78,17 +77,17 @@ export default function ProjectCreate() {
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-end">
             {processing && (
               <p role="status" className="text-sm text-muted sm:mr-auto dark:text-stone-400">
-                On interroge npm et OSV.dev pour chaque dépendance, cela prend quelques secondes.
+                {t('projects.create.scanning')}
               </p>
             )}
             <Button route="projects.index" variant="secondary">
-              Annuler
+              {t('common.cancel')}
             </Button>
             <Button
               type="submit"
               disabled={processing || !data.name.trim() || !data.content.trim()}
             >
-              {processing ? 'Analyse en cours…' : 'Créer et analyser'}
+              {processing ? t('analyze.submitting') : t('projects.create.submit')}
             </Button>
           </div>
         </form>

@@ -6,6 +6,9 @@ import type { LucideIcon } from 'lucide-react'
 import AppLayout from '~/layouts/app'
 import type { EventType, FeedEventData, InertiaProps } from '~/types'
 import Button from '~/ui/components/button'
+import useTranslation from '~/hooks/use_translation'
+
+type Translate = ReturnType<typeof useTranslation>['t']
 
 type Props = InertiaProps<{
   events: FeedEventData[]
@@ -21,45 +24,40 @@ const EVENT_CONFIG: Record<EventType, { icon: LucideIcon; className: string }> =
   deprecated: { icon: Archive, className: 'bg-amber-500/15 text-amber-800 dark:text-amber-300' },
 }
 
-const SEVERITY_LABELS = {
-  critical: 'critique',
-  high: 'élevée',
-  moderate: 'modérée',
-  low: 'faible',
-  unknown: 'inconnue',
-}
-
-const RELATIVE_FORMAT = new Intl.RelativeTimeFormat('fr-FR', { numeric: 'auto' })
-
-function formatRelative(iso: string) {
+function formatRelative(iso: string, locale: string) {
+  const format = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' })
   const minutes = Math.round((new Date(iso).getTime() - Date.now()) / 60_000)
-  if (Math.abs(minutes) < 60) return RELATIVE_FORMAT.format(minutes, 'minute')
-  if (Math.abs(minutes) < 60 * 24) return RELATIVE_FORMAT.format(Math.round(minutes / 60), 'hour')
-  return RELATIVE_FORMAT.format(Math.round(minutes / (60 * 24)), 'day')
+  if (Math.abs(minutes) < 60) return format.format(minutes, 'minute')
+  if (Math.abs(minutes) < 60 * 24) return format.format(Math.round(minutes / 60), 'hour')
+  return format.format(Math.round(minutes / (60 * 24)), 'day')
 }
 
-function describe({ type, payload, packageName }: FeedEventData) {
+function describe({ type, payload, packageName }: FeedEventData, t: Translate) {
   if (type === 'new_cve' && 'osvId' in payload) {
     return {
-      title: `Nouvelle faille sur ${packageName}`,
-      detail: `${payload.osvId}, sévérité ${SEVERITY_LABELS[payload.severity]}. ${payload.summary}${
-        payload.fixedVersion ? ` Corrigée en ${payload.fixedVersion}.` : ''
-      }`,
+      title: t('feed.new_cve_title', { name: packageName }),
+      detail:
+        t('feed.new_cve_detail', {
+          id: payload.osvId,
+          severity: t(`severity.${payload.severity}`).toLowerCase(),
+          summary: payload.summary,
+        }) + (payload.fixedVersion ? t('feed.fixed_in', { version: payload.fixedVersion }) : ''),
     }
   }
   if (type === 'new_major' && 'version' in payload) {
     return {
-      title: `${packageName} ${payload.version} est sortie`,
-      detail: 'Nouvelle version majeure : vérifie les changements cassants avant de migrer.',
+      title: t('feed.new_major_title', { name: packageName, version: payload.version }),
+      detail: t('feed.new_major_detail'),
     }
   }
   return {
-    title: `${packageName} est déprécié`,
-    detail: ('message' in payload && payload.message) || 'Le package n’est plus maintenu.',
+    title: t('feed.deprecated_title', { name: packageName }),
+    detail: ('message' in payload && payload.message) || t('feed.deprecated_detail'),
   }
 }
 
 export default function Feed({ events, pagination }: Props) {
+  const { t, locale } = useTranslation()
   const [isMarking, setIsMarking] = useState(false)
   const hasUnread = events.some(({ isRead }) => !isRead)
 
@@ -81,17 +79,15 @@ export default function Feed({ events, pagination }: Props) {
 
   return (
     <>
-      <Head title="Ce qui a changé" />
+      <Head title={t('feed.title')} />
 
       <div className="flex max-w-3xl flex-col gap-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-col gap-2">
             <h1 className="text-3xl font-extrabold tracking-tight text-ink dark:text-white">
-              Ce qui a changé
+              {t('feed.title')}
             </h1>
-            <p className="text-muted dark:text-stone-400">
-              Nouvelles failles, versions majeures et dépréciations de tous tes projets.
-            </p>
+            <p className="text-muted dark:text-stone-400">{t('feed.description')}</p>
           </div>
           <Button
             variant="secondary"
@@ -100,23 +96,22 @@ export default function Feed({ events, pagination }: Props) {
             disabled={!hasUnread || isMarking}
           >
             <CheckCheck />
-            {isMarking ? 'Enregistrement…' : 'Tout marquer comme lu'}
+            {isMarking ? t('common.saving') : t('feed.mark_all_read')}
           </Button>
         </div>
 
         {events.length === 0 ? (
           <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-line p-10 text-center dark:border-white/15">
-            <p className="font-semibold text-ink dark:text-white">Rien de nouveau pour l’instant</p>
+            <p className="font-semibold text-ink dark:text-white">{t('feed.empty_title')}</p>
             <p className="max-w-sm text-sm text-muted dark:text-stone-400">
-              Tes projets sont vérifiés chaque jour. Les changements qui les concernent apparaîtront
-              ici.
+              {t('feed.empty_text')}
             </p>
           </div>
         ) : (
           <ul className="flex flex-col divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white dark:divide-white/10 dark:border-white/10 dark:bg-white/3">
             {events.map((event) => {
               const { icon: Icon, className } = EVENT_CONFIG[event.type]
-              const { title, detail } = describe(event)
+              const { title, detail } = describe(event, t)
 
               return (
                 <li
@@ -138,7 +133,7 @@ export default function Feed({ events, pagination }: Props) {
                             aria-hidden
                             className="mt-2 size-2 shrink-0 rounded-full bg-ink dark:bg-white"
                           />
-                          <span className="sr-only">Non lu :</span>
+                          <span className="sr-only">{t('feed.unread')}</span>
                         </>
                       )}
                       <span className="font-semibold text-ink dark:text-white">{title}</span>
@@ -153,7 +148,7 @@ export default function Feed({ events, pagination }: Props) {
                         {event.project.name}
                       </Link>
                       <time dateTime={event.createdAt} className="text-muted dark:text-stone-400">
-                        {formatRelative(event.createdAt)}
+                        {formatRelative(event.createdAt, locale)}
                       </time>
                       {!event.isRead && (
                         <button
@@ -161,7 +156,7 @@ export default function Feed({ events, pagination }: Props) {
                           onClick={() => markRead(event.uuid)}
                           className="cursor-pointer rounded font-medium text-muted underline underline-offset-4 hover:text-ink dark:text-stone-400 dark:hover:text-white"
                         >
-                          Marquer comme lu
+                          {t('feed.mark_read')}
                         </button>
                       )}
                     </p>
@@ -173,17 +168,20 @@ export default function Feed({ events, pagination }: Props) {
         )}
 
         {pagination.lastPage > 1 && (
-          <nav aria-label="Pagination" className="flex items-center justify-between gap-3">
+          <nav
+            aria-label={t('feed.pagination')}
+            className="flex items-center justify-between gap-3"
+          >
             <Button
               variant="secondary"
               size="sm"
               disabled={pagination.currentPage <= 1}
               onClick={() => router.get('/feed', { page: pagination.currentPage - 1 })}
             >
-              Plus récents
+              {t('feed.newer')}
             </Button>
             <span className="text-sm text-muted dark:text-stone-400">
-              Page {pagination.currentPage} sur {pagination.lastPage}
+              {t('feed.page', { current: pagination.currentPage, last: pagination.lastPage })}
             </span>
             <Button
               variant="secondary"
@@ -191,7 +189,7 @@ export default function Feed({ events, pagination }: Props) {
               disabled={pagination.currentPage >= pagination.lastPage}
               onClick={() => router.get('/feed', { page: pagination.currentPage + 1 })}
             >
-              Plus anciens
+              {t('feed.older')}
             </Button>
           </nav>
         )}

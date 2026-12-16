@@ -9,5 +9,31 @@
   "login": {
     "too_many_attempts": "Too many attempts. Try again in {seconds, plural, one {# second} other {# seconds}}.",
     "invalid_credentials": "Incorrect email or password."
+  },
+  "projects": {
+    "too_many_scans": "Too many analyses in a row. Try again in {minutes} min.",
+    "created": "Project “{name}” created and analyzed.",
+    "scan_failed": "The analysis failed. Try again in a few moments.",
+    "rescan_cooldown": "This project was just analyzed. Try again in {minutes} min.",
+    "rescanned": "Analysis restarted, the results are up to date.",
+    "renamed": "Project renamed.",
+    "updated": "package.json updated and project analyzed again.",
+    "deleted": "Project “{name}” deleted."
+  },
+  "releases": {
+    "too_many_summaries": "Too many summaries requested. Try again in {minutes} min.",
+    "ai_quota": "AI quota reached, try again in a few minutes.",
+    "no_changelog": "This release has no changelog to summarize.",
+    "unavailable": "Summary unavailable at the moment."
+  },
+  "account": {
+    "wrong_current_password": "Your current password is incorrect.",
+    "profile_updated": "Profile updated.",
+    "password_updated": "Password updated.",
+    "wrong_password": "Incorrect password, your account was not deleted.",
+    "deleted": "Your account and all your data have been deleted."
+  },
+  "feed": {
+    "all_read": "All events are marked as read."
   }
 }

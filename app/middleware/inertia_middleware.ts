@@ -48,6 +48,10 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
           .first()
         return Number(result?.$extras.total ?? 0)
       },
+      /**
+       * Only the locale: the client bundles its own translations (inertia/hooks/use_translation.tsx).
+       */
+      locale: ctx.inertia.always(ctx.i18n.locale),
     }
   }
 
